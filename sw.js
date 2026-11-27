@@ -1,6 +1,6 @@
-const CACHE='amara-shell-v4';
+const CACHE='amara-shell-v5';
 const BASE=new URL('./',self.location.href);
-const FILES=['./','index.html','manifest.webmanifest?v=9','icon-192.svg?v=9','icon-512.svg?v=9'].map(p=>new URL(p,BASE).href);
+const FILES=['./','index.html','manifest.webmanifest?v=10','icon-192.svg?v=10','icon-512.svg?v=10'].map(p=>new URL(p,BASE).href);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('amara-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{const request=event.request;const url=new URL(request.url);if(request.method!=='GET'||url.origin!==BASE.origin||!url.pathname.startsWith(BASE.pathname))return;if(request.mode==='navigate'){event.respondWith(fetch(new Request(request,{cache:'no-cache'})).then(response=>{if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(new URL('index.html',BASE).href,copy)));}return response;}).catch(()=>caches.match(new URL('index.html',BASE).href)));return;}if(!FILES.includes(url.href))return;event.respondWith(fetch(new Request(request,{cache:'no-cache'})).then(response=>{if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(request,copy)));}return response;}).catch(()=>caches.match(request)));});
