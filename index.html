@@ -1472,11 +1472,53 @@ async function applyMealCareDefaults(){
  if(matching.length)await load();
 }
 
+
+function omegaCareName(name){return /omega\s*3\b|omega\s+tre\b/.test(mergeName(name));}
+function buildOmegaMealHistory(existingPlans,existingEvents){
+ const matches=existingPlans.filter(p=>omegaCareName(p.name));
+ if(matches.length>1)throw Error('Sono presenti più programmi Omega 3; storico non importato per evitare duplicati.');
+ const old=matches[0],start='2026-11-26T12:00',times=validMealTimes(old?.mealTimes)||[...DEFAULT_MEAL_TIMES];
+ const p={...old,id:old?.id||uid(),name:old?.name||'Omega 3',dose:old?.dose||'',start,intervalUnit:'meals',intervalAmount:2,mealTimes:times,mealScheduleSince:old?.mealScheduleSince||new Date().toISOString(),end:old?.end||'',notes:old?.notes||'',active:old?.active??true};
+ delete p.hours;
+ const writes=[];
+ for(let day=new Date('2026-11-26T12:00');dayKey(day)<='2026-12-02';day=dayShift(1,day)){
+  const key=dayKey(day),slots=times.map(t=>Date.parse(key+'T'+t+':00')),completed=key==='2026-12-02'?[0]:[0,1];
+  const rows=existingEvents.filter(e=>e.type==='dose'&&Number.isFinite(Date.parse(e.at))&&dayKey(new Date(e.at))===key&&(e.planId===p.id||(!e.planId&&(omegaCareName(e.title)||omegaCareName(e.data?.product)))));
+  const used=new Set();
+  for(const e of rows){
+   const at=Date.parse(e.at),planned=Date.parse(e.scheduledAt||'');
+   let i=slots.indexOf(planned);
+   if(i<0)i=Math.abs(at-slots[0])<=Math.abs(at-slots[1])?0:1;
+   used.add(i);
+   if(!e.planId)writes.push({...e,planId:p.id,scheduledAt:new Date(slots[i]).toISOString()});
+  }
+  for(const i of completed){
+   if(used.has(i))continue;
+   const at=new Date(slots[i]).toISOString();
+   writes.push({id:'omega-meal-20261202-'+key+'-'+i,type:'dose',at,title:p.name,notes:'Somministrazione confermata retrospettivamente; orario del pasto indicativo.',data:{product:p.name,quantity:p.dose||''},media:[],planId:p.id,scheduledAt:at});
+  }
+ }
+ return {plan:p,writes};
+}
+async function applyOmegaMealHistory(){
+ const marker='care-import:omega-meals-20261202-v1';
+ if(await req('settings','get',marker))return;
+ const {plan,writes}=buildOmegaMealHistory(plans,events);
+ await new Promise((resolve,reject)=>{
+  const tx=db.transaction(['plans','events','settings'],'readwrite');
+  tx.objectStore('plans').put(plan);
+  for(const row of writes)tx.objectStore('events').put(row);
+  tx.objectStore('settings').put({id:marker,at:new Date().toISOString()});
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Annullato'));
+ });
+ await load();
+}
+
 async function enterAccount(a){
  currentAccount=a;db=await openDB(a.dbName);profile=emptyProfile(a.dbName===LEGACY_DB);await load();void protectStorage(true);
  if(a.dbName===LEGACY_DB){
   // The historical migrations are restricted to the explicitly adopted legacy diary.
-  for(const migrate of [applyInitialRoutine,applyInitialExpenses,applyInitialWeights,applyHistoricalMealTypes,applyMealCareDefaults])try{await migrate();}catch(e){console.error(e);}
+  for(const migrate of [applyInitialRoutine,applyInitialExpenses,applyInitialWeights,applyHistoricalMealTypes,applyMealCareDefaults,applyOmegaMealHistory])try{await migrate();}catch(e){console.error(e);}
  }else if(!profile.name){showOnboarding();return;}
  accountSetup=false;authShell(true);page='home';await loadAutoBackup();render();await handleSharedImport();
  if(a.dbName===LEGACY_DB){await handleCareImport();await handleRoutineImport();}void writeAutoBackup();
