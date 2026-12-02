@@ -1,9 +1,9 @@
 {
   "id": "./",
-  "name": "Amara – Il diario di una vita",
-  "short_name": "Amara",
+  "name": "Il diario a quattro zampe",
+  "short_name": "Diario 🐾",
   "lang": "it",
-  "description": "Diario personale di Amara",
+  "description": "Diario personale del tuo cane",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
