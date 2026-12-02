@@ -429,6 +429,20 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .routine-target-swatch{display:inline-block;width:17px;border-top:2px dashed var(--target-color)}
 
 .routine-target-legend .kibble-inline{width:17px;height:17px;flex-shrink:0}.routine-target-legend .routine-goal-check{color:var(--routine-good);font-size:13px;font-weight:800;line-height:1}
+
+.routine-marker-good{--marker-color:var(--routine-good)}
+.routine-marker-warn{--marker-color:var(--routine-warn)}
+.routine-marker-low{--marker-color:var(--routine-low)}
+.routine-marker-ring{fill:var(--paper);fill-opacity:.78;stroke:var(--marker-color);stroke-width:1.75;vector-effect:non-scaling-stroke}
+.routine-rules{margin:5px 0 10px;overflow-x:auto}
+.routine-rules table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.35;color:var(--ink);font-variant-numeric:tabular-nums}
+.routine-rules th,.routine-rules td{padding:4px 3px;text-align:center;border-bottom:1px solid var(--line);white-space:normal}
+.routine-rules th:first-child{text-align:left;font-weight:650}
+.routine-rules .routine-value{color:var(--marker-color);font-weight:700}
+.routine-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--marker-color);margin-right:3px}
+.routine-target-glow,.routine-target-line{stroke:var(--muted)}
+.routine-target-glow{opacity:.07}
+.routine-target-line{opacity:.62}
 </style></head><body><div class="shell"><header><div class="brand"><div class="brand-mark">🐾</div><div><b id="brandName">Il suo diario</b><small>Una vita da ricordare</small></div></div><div class="header-actions"><button class="btn outline" type="button" id="themeToggle" aria-label="Cambia tema">☾</button><button class="btn outline" id="settingsTop" data-nav="settings" aria-label="Impostazioni">⚙</button><button class="btn" id="addTop">＋ Registra</button></div></header><nav class="nav" id="nav" aria-label="Navigazione"></nav><main id="main"><div class="empty">Apertura del diario…</div></main></div><div class="modal" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="closeModal" aria-label="Chiudi">×</button></div><div id="dialogBody"></div></div></div><div class="toast" id="toast" hidden role="status"></div>
 <script>
 'use strict';
@@ -1173,8 +1187,21 @@ function graphActivityIcon(key,x,y,size=19){
  const icon=key==='weight'?'⚖️':statsIcons[key]||'📊';
  return `<text class="graph-activity-emoji" x="${x}" y="${y+size*.34}" text-anchor="middle" font-size="${size}">${icon}</text>`;
 }
-function graphSymbolMarker(d,key,size=19){
- return `<g class="graph-symbol-marker" opacity="${d.value===0?.55:1}"><title>${esc(d.label)}: ${esc(statFmt(d.value))}</title>${graphActivityIcon(key,d.x,d.y,size)}</g>`;
+
+const routineGraphTypes={walks:'walk',poops:'poop',pees:'pee',meals:'meal'};
+const routineStateLabels={good:'Obiettivo raggiunto',warn:'Da completare',low:'Sotto il riferimento'};
+function graphRoutineState(key,value,yesterday=null){return dailyRoutineState(routineGraphTypes[key],value,yesterday);}
+function graphRoutineRing(state,x,y,size,zero=false){
+ if(!state)return '';
+ return `<circle class="routine-marker-ring routine-marker-${state}" data-routine-marker="${state}" cx="${x}" cy="${y}" r="${size*.46}" ${zero?'stroke-dasharray="2 1"':''}/>`;
+}
+function routineMarkerArt(key,x,y,size,value,state,art){
+ if(!state)return art;
+ return `<g class="routine-marked"><title>${esc(routineStateLabels[state])}</title>${graphRoutineRing(state,x,y,size,value===0)}<g opacity="${value===0?.55:1}">${art}</g></g>`;
+}
+
+function graphSymbolMarker(d,key,size=19,state=''){
+ return `<g class="graph-symbol-marker" opacity="${!state&&d.value===0?.55:1}"><title>${esc(d.label)}: ${esc(statFmt(d.value))}</title>${routineMarkerArt(key,d.x,d.y,size,d.value,state,graphActivityIcon(key,d.x,d.y,state?size*.72:size))}</g>`;
 }
 
 
@@ -1189,17 +1216,16 @@ function futureAxisMarkup(day,x,top,bottom,labelY,kind='curve'){
 }
 
 
-const routineGraphTargets={walks:3,poops:3,pees:3,meals:2};
-function routineTargetLines(targets,y,left,right){
- return targets.map(v=>`<g class="routine-target" data-target="${v}"><title>${v===3?'Riferimento passeggiate, cacche e pipì: 3':'Obiettivo pasti: 2 al giorno'}</title><line class="routine-target-glow routine-target-${v}" x1="${left}" y1="${y(v)}" x2="${right}" y2="${y(v)}"/><line class="routine-target-line routine-target-${v}" x1="${left}" y1="${y(v)}" x2="${right}" y2="${y(v)}"/></g>`).join('');
-}
 
+const routineGraphTargets={walks:3,poops:1,pees:2,meals:2};
+function routineTargetLines(targets,y,left,right){
+ return targets.map(v=>`<g class="routine-target" data-target="${v}"><title>Livello di riferimento: ${v}</title><line class="routine-target-glow" x1="${left}" y1="${y(v)}" x2="${right}" y2="${y(v)}"/><line class="routine-target-line" x1="${left}" y1="${y(v)}" x2="${right}" y2="${y(v)}"/></g>`).join('');
+}
 function routineTargetLegend(targets,key='overview'){
  if(!targets.length)return '';
- const labels=key==='overview'?{3:'3 · Riferimento passeggiate, cacche e pipì',2:'2 pasti · Obiettivo raggiunto'}:{3:'3 · Riferimento giornaliero',2:'2 pasti · Obiettivo raggiunto'};
- return '<div class="routine-target-legend">'+targets.map(v=>`<span><i class="routine-target-swatch routine-target-${v}" aria-hidden="true"></i>${v===2?kibbleIcon():''}${labels[v]}${v===2?'<span class="routine-goal-check" aria-label="Obiettivo corretto">✓</span>':''}</span>`).join('')+'</div>';
+ const rows=[['walks','Passeggiate','0–1','2','3+'],['poops','Cacche','0 da 2 giorni','0 oggi','1+'],['pees','Pipì','0','1','2+'],['meals','Pasti','0','1','2+']].filter(r=>key==='overview'||r[0]===key);
+ return `<div class="routine-rules" aria-label="Riferimenti giornalieri"><table><thead><tr><th>Attività</th><th><i class="routine-dot routine-marker-low"></i>Rosso</th><th><i class="routine-dot routine-marker-warn"></i>Giallo</th><th><i class="routine-dot routine-marker-good"></i>Verde</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r[1])}</th>${r.slice(2).map((v,i)=>`<td class="routine-value routine-marker-${['low','warn','good'][i]}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
-
 function statCurve(data,{key='walks',unit='',weight=false,id='trend',futureDay=null,daily=false}={}){
  const points=data.filter(d=>Number.isFinite(d.value)&&(!weight||d.value>0));
  if(!points.length)return empty('Nessun dato da mostrare.','📈');
@@ -1217,7 +1243,7 @@ function statCurve(data,{key='walks',unit='',weight=false,id='trend',futureDay=n
  if(mealGraph)p.forEach((d,i)=>{if(d.extras?.length)labelIndexes.add(i);});
  const niceLabel=d=>d.short||d.label;
  const gradient='stat-grad-'+id;
- return `<div class="stat-curve stat-${statsColors[key]||'leaf'}">${routineTargetLegend(targets,key)}<div class="curve-scroll" ${mealGraph?'data-meal-scroll="true"':''}><svg class="curve-svg" style="min-width:${W}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafico temporale: ${esc(metricNames[key]||'Peso')}"><defs><linearGradient id="${gradient}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".25"/><stop offset="1" stop-color="currentColor" stop-opacity=".025"/></linearGradient></defs>${Array.from({length:5},(_,i)=>{const y=T+ih*i/4,v=max-(max-min)*i/4;return `<line class="curve-grid" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text class="curve-axis" x="${L-7}" y="${y+4}" text-anchor="end">${esc(statFmt(v))}</text>`;}).join('')}${p.length>1?`<path d="${area}" fill="url(#${gradient})"/>`: ''}${routineTargetLines(targets,v=>base-(v-min)/(max-min)*ih,L,W-R)}${p.length>1?`<path d="${line}" class="curve-line" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:''}${p.map((d,i)=>`${mealGraph&&d.value>0?mealGraphMarker(d,base):graphSymbolMarker(d,key,p.length>28?13:19)}${labelIndexes.has(i)?`<text class="curve-axis" x="${d.x}" y="${base+20}" text-anchor="${i===0&&p.length>1?'start':i===p.length-1&&p.length>1&&!futureDay?'end':'middle'}">${esc(niceLabel(d))}</text>`:''}`).join('')}${futureAxisMarkup(futureDay,L+plotInset+plotWidth,T,base,base+20)}</svg></div>${mealGraph?'<div class="meal-graph-totals">'+['wet','produce','starch'].map(k=>'<span>'+mealExtras[k].icon+' '+points.reduce((n,d)=>n+(d.extraCounts?.[k]||0),0)+'</span>').join('')+'</div><div class="tagline">Mini ossicini = crocchette · 🍽️ altro pasto · 🍚 pasta/riso · 🥕 frutta/verdura · 🥫 umido. Le aggiunte formano un piccolo gruppo in basso a destra delle crocchette, nella stessa icona del pasto. Scorri per vedere le date.</div>':''}<div class="curve-values"><span>Ultimo <b>${esc(statFmt(points[points.length-1].value))}${esc(unit)}</b></span><span>Min <b>${esc(statFmt(lo))}${esc(unit)}</b></span><span>Max <b>${esc(statFmt(hi))}${esc(unit)}</b></span></div><details class="curve-data"><summary>Valori del grafico</summary><div class="table-wrap"><table><thead><tr><th>Periodo / data</th><th class="num">Valore</th></tr></thead><tbody>${points.map(d=>`<tr><td>${esc(d.label)}</td><td class="num">${esc(statFmt(d.value))}${esc(unit)}</td></tr>`).join('')}</tbody></table></div></details></div>`;
+ return `<div class="stat-curve stat-${statsColors[key]||'leaf'}">${routineTargetLegend(targets,key)}<div class="curve-scroll" ${mealGraph?'data-meal-scroll="true"':''}><svg class="curve-svg" style="min-width:${W}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafico temporale: ${esc(metricNames[key]||'Peso')}"><defs><linearGradient id="${gradient}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".25"/><stop offset="1" stop-color="currentColor" stop-opacity=".025"/></linearGradient></defs>${Array.from({length:5},(_,i)=>{const y=T+ih*i/4,v=max-(max-min)*i/4;return `<line class="curve-grid" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text class="curve-axis" x="${L-7}" y="${y+4}" text-anchor="end">${esc(statFmt(v))}</text>`;}).join('')}${p.length>1?`<path d="${area}" fill="url(#${gradient})"/>`: ''}${routineTargetLines(targets,v=>base-(v-min)/(max-min)*ih,L,W-R)}${p.length>1?`<path d="${line}" class="curve-line" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:''}${p.map((d,i)=>`${mealGraph&&d.value>0?(daily?routineMarkerArt(key,d.x,d.y,34,d.value,graphRoutineState(key,d.value,d.yesterdayPoops),mealGraphMarker(d,base)):mealGraphMarker(d,base)):graphSymbolMarker(d,key,p.length>28?15:23,daily?graphRoutineState(key,d.value,d.yesterdayPoops):'')}${labelIndexes.has(i)?`<text class="curve-axis" x="${d.x}" y="${base+20}" text-anchor="${i===0&&p.length>1?'start':i===p.length-1&&p.length>1&&!futureDay?'end':'middle'}">${esc(niceLabel(d))}</text>`:''}`).join('')}${futureAxisMarkup(futureDay,L+plotInset+plotWidth,T,base,base+20)}</svg></div>${mealGraph?'<div class="meal-graph-totals">'+['wet','produce','starch'].map(k=>'<span>'+mealExtras[k].icon+' '+points.reduce((n,d)=>n+(d.extraCounts?.[k]||0),0)+'</span>').join('')+'</div><div class="tagline">Mini ossicini = crocchette · 🍽️ altro pasto · 🍚 pasta/riso · 🥕 frutta/verdura · 🥫 umido. Le aggiunte formano un piccolo gruppo in basso a destra delle crocchette, nella stessa icona del pasto. Scorri per vedere le date.</div>':''}<div class="curve-values"><span>Ultimo <b>${esc(statFmt(points[points.length-1].value))}${esc(unit)}</b></span><span>Min <b>${esc(statFmt(lo))}${esc(unit)}</b></span><span>Max <b>${esc(statFmt(hi))}${esc(unit)}</b></span></div><details class="curve-data"><summary>Valori del grafico</summary><div class="table-wrap"><table><thead><tr><th>Periodo / data</th><th class="num">Valore</th></tr></thead><tbody>${points.map(d=>`<tr><td>${esc(d.label)}</td><td class="num">${esc(statFmt(d.value))}${esc(unit)}</td></tr>`).join('')}</tbody></table></div></details></div>`;
 }
 function statDistribution(rows){
  if(!rows.length)return empty('Nessuna registrazione in questo periodo.','📊');
@@ -1234,13 +1260,13 @@ const overviewLanes=[
  {key:'pees',label:'Pipì',icon:'💧',color:'water',dash:'2 4'},
  {key:'meals',label:'Pasti',icon:'',color:'honey',dash:'8 4 2 4'}
 ];
-function overviewGroups(m,meal){
+function overviewGroups(m,meal,daily=false){
  const groups=new Map();
  for(const lane of overviewLanes){
   const value=Number(m[lane.key]||0);
   if(!Number.isFinite(value)||value<0)continue;
   if(!groups.has(value))groups.set(value,[]);
-  groups.get(value).push({...lane,extras:lane.key==='meals'&&value>0?(meal.extras||[]):[],extraCounts:lane.key==='meals'?(meal.extraCounts||{}):{},legacy:lane.key==='meals'&&meal.mealLegacy&&!meal.mealBase});
+  groups.get(value).push({...lane,state:daily?graphRoutineState(lane.key,value,meal.yesterdayPoops):'',extras:lane.key==='meals'&&value>0?(meal.extras||[]):[],extraCounts:lane.key==='meals'?(meal.extraCounts||{}):{},legacy:lane.key==='meals'&&meal.mealLegacy&&!meal.mealBase});
  }
  return [...groups].sort((a,b)=>a[0]-b[0]);
 }
@@ -1257,13 +1283,14 @@ function overviewClusterLayout(group){
  return {size,width,height,items:rows.flatMap((row,r)=>row.map((item,i)=>({...item,x:(i-(row.length-1)/2)*pitch,y:(r-(rows.length-1)/2)*pitch})))};
 }
 function overviewCluster(group,value,x,y,label,maxWidth=52,maxHeight=40){
- if(value===0)return '';
+ if(value===0&&!group.some(l=>l.state))return '';
  const caption=label+' · '+group.map(l=>l.label+': '+value+(l.extras.length?' ('+l.extras.map(k=>mealExtras[k].label+(l.extraCounts[k]>1?' ×'+l.extraCounts[k]:'')).join(', ')+')':'')).join(' · ');
  const layout=overviewClusterLayout(group),factor=Math.min(1,maxWidth/layout.width,maxHeight/layout.height);
  return `<g class="overview-cluster"><title>${esc(caption)}</title><g transform="translate(${x} ${y}) scale(${factor})">${layout.items.map(item=>{
   const {x:cx,y:cy,lane}=item,s=layout.size;
-  if(lane.key==='meals')return mealComposite(cx,cy,s,lane.extras,lane.legacy);
-  return graphActivityIcon(lane.key,cx,cy,Math.min(s,22));
+  const artSize=lane.state?s*.72:s;
+  const art=lane.key==='meals'?mealComposite(cx,cy,artSize,lane.extras,lane.legacy):graphActivityIcon(lane.key,cx,cy,Math.min(artSize,22));
+  return routineMarkerArt(lane.key,cx,cy,s,value,lane.state,art);
  }).join('')}</g></g>`;
 }
 function overviewChart(buckets,bucketMetrics,series){
@@ -1278,7 +1305,7 @@ function overviewChart(buckets,bucketMetrics,series){
  const areas=curves.filter(c=>c.points.length>1).map(({lane,points,path})=>`<path d="${path} L ${points[points.length-1].x} ${base} L ${points[0].x} ${base} Z" fill="url(#overview-grad-${lane.key})"/>`).join('');
  const lines=curves.filter(c=>c.points.length>1).map(({lane,path})=>`<path class="overview-line" d="${path}" stroke="var(--stat-${lane.color})" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9"/>`).join('');
  const clusters=bucketMetrics.map((m,i)=>{
-  const groups=overviewGroups(m,series[i]).filter(([v])=>v>0);
+  const groups=overviewGroups(m,series[i],!grouped).filter(([v])=>v>0||!grouped);
   return groups.map(([v,g],j)=>{
    const previous=j>0?Math.abs(y(v)-y(groups[j-1][0])):Infinity,next=j+1<groups.length?Math.abs(y(v)-y(groups[j+1][0])):Infinity;
    const safeHeight=Math.max(.5,Math.min(40,previous-3.5,next-3.5));
@@ -1298,7 +1325,7 @@ function renderStats(){
  const weights=list.filter(e=>e.type==='weight'&&num(e.data?.kg)>0).slice().sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
  const types=Object.keys(C).map(k=>({label:C[k].label,icon:k==='meal'?kibbleIcon():C[k].icon,value:list.filter(e=>e.type===k).length})).filter(x=>x.value>0);
  const unit=['cost','kibbleCost'].includes(f.metric)?' €':['kibbleKg','grams','distance'].includes(f.metric)?({kibbleKg:' kg',grams:' g',distance:' km'})[f.metric]:'';
- const series=b.map((x,i)=>{const mealRows=list.filter(e=>e.type==='meal'&&inRange(e,x.from,x.to));return {label:x.label,short:new Date(x.from+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'short'}),value:bucketMetrics[i][f.metric],mealBase:mealRows.some(e=>mealKind(e)==='kibble'),mealLegacy:mealRows.length>0&&mealRows.every(e=>mealKind(e)!=='kibble'),extras:Object.keys(mealExtras).filter(k=>mealRows.some(e=>extrasOf(e).includes(k))),extraCounts:Object.fromEntries(Object.keys(mealExtras).map(k=>[k,mealRows.filter(e=>extrasOf(e).includes(k)).length]))};});
+ const series=b.map((x,i)=>{const mealRows=list.filter(e=>e.type==='meal'&&inRange(e,x.from,x.to));return {yesterdayPoops:x.from===x.to?yesterdayPoopCount(events,new Date(x.from+'T12:00')):null,label:x.label,short:new Date(x.from+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'short'}),value:bucketMetrics[i][f.metric],mealBase:mealRows.some(e=>mealKind(e)==='kibble'),mealLegacy:mealRows.length>0&&mealRows.every(e=>mealKind(e)!=='kibble'),extras:Object.keys(mealExtras).filter(k=>mealRows.some(e=>extrasOf(e).includes(k))),extraCounts:Object.fromEntries(Object.keys(mealExtras).map(k=>[k,mealRows.filter(e=>extrasOf(e).includes(k)).length]))};});
  const weightSeries=weights.map(e=>({label:dateText(e.at)+' · '+timeText(e.at),short:new Date(e.at).toLocaleDateString('it-IT',{day:'numeric',month:'short'}),time:Date.parse(e.at),value:num(e.data.kg)}));
  const estimates=list.filter(e=>e.estimated&&!e.acceptedHistory).length;
  return `<div class="stats-page"><div class="page-title stats-intro"><div><h1>Le statistiche di ${esc(profile.name||'il tuo cane')} 🐾</h1><p>Le sue abitudini, giorno dopo giorno.</p></div><span class="stats-decoration" aria-hidden="true">🌿</span></div>${estimates?`<div class="notice">${estimates} eventi indicativi nel periodo, inclusi nei totali.</div>`:''}<div class="stats-filter card"><div class="stats-dates"><label>📅 Dal<input type="date" id="sFrom" value="${esc(f.from)}"></label><label>Al<input type="date" id="sTo" value="${esc(f.to)}"></label></div><div class="stats-ranges">${[['7','7 giorni'],['30','30 giorni'],['90','90 giorni'],['all','Tutto']].map(([k,l])=>`<button class="btn small ${String(days)===k?'secondary':'outline'}" data-range="${k}">${l}</button>`).join('')}</div></div>${!b.length?'<div class="notice">Seleziona un intervallo valido.</div>':`<div class="stats-tiles">${statTile('walks',statFmt(m.walks),'Passeggiate',counterArt('walk'))}${statTile('poops',statFmt(m.poops),'Cacche',counterArt('poop'))}${statTile('pees',statFmt(m.pees),'Pipì',counterArt('pee'))}${statTile('meals',statFmt(m.meals),'Pasti',counterArt('meal'))}${statTile('snacks',statFmt(m.snacks),'Snack',counterArt('snack'))}${statTile('grams',statFmt(m.grams/1000)+' kg','Cibo mangiato')}${statTile('doses',statFmt(m.doses),'Somministrazioni')}${statTile('cost',money(m.cost),'Spese registrate')}${statTile('overview',days+' gg','Riepilogo giornaliero','📊')}</div><section class="section card stats-card"><div class="chart-heading"><h2>📈 Andamento nel tempo</h2><select id="sMetric" aria-label="Indicatore">${Object.entries(metricNames).map(([k,l])=>`<option value="${k}" ${f.metric===k?'selected':''}>${statsIcons[k]||''} ${esc(l)}</option>`).join('')}</select></div><p class="stats-chart-note">${['meals','kibbleKg'].includes(f.metric)?kibbleIcon():statsIcons[f.metric]||'📊'} ${esc(metricNames[f.metric]||'')} · ${b.length} periodi</p>${f.metric==='overview'?overviewChart(b,bucketMetrics,series):statCurve(series,{key:f.metric,unit,id:'trend',futureDay:tomorrowAxisDay(b),daily:b.every(x=>x.from===x.to)})+`<div class="stats-average">🌱 Media giornaliera <b>${esc(statFmt(m[f.metric]/days))}${esc(unit)}</b> <span>· ${days} giorni</span></div>`}${f.metric!=='overview'?'<div class="overview-return"><button class="btn outline small" data-stat-metric="overview">📊 Riepilogo giornaliero</button></div>':''}</section><div class="section stats-more"><h2>🔎 Altri approfondimenti</h2><div class="fold-grid stats-fold-grid">${homePanel('food',kibbleIcon(),'Crocchette e acquisti',formatKg(m.kibbleKg)+' · '+money(m.kibbleCost),foodPanel(list),'stats','food')}${homePanel('meals',kibbleIcon(),'Alimentazione',m.meals+' pasti nel periodo',mealFoodPanel(list),'stats','food')}${homePanel('weight','⚖️','Peso nel tempo',weights.length?statFmt(num(weights[weights.length-1].data.kg))+' kg · '+weights.length+' pesate':'Nessuna pesata',weights.length?statCurve(weightSeries,{key:'weight',unit:' kg',weight:true,id:'weight'}):empty('Registra il peso per vedere la sua curva.','⚖️'),'stats','nature')}${homePanel('stools','💩','Consistenza delle feci',Object.values(stools).reduce((a,v)=>a+v,0)+' registrazioni',`${Object.keys(stools).length?statDistribution(Object.entries(stools).map(([label,value])=>({label,value,icon:'💩'}))):empty('Nessuna consistenza registrata.','💩')}<div class="tagline">Registrazioni con consistenza indicata, non singole evacuazioni.</div>`,'stats','care')}${homePanel('categories','🌈','Eventi per categoria',m.events+' eventi',statDistribution(types),'stats','violet')}${homePanel('table','📅','Riepilogo dettagliato',b.length+' periodi · tutti i valori',`<div class="table-wrap"><table><thead><tr><th>Periodo</th><th class="num">🐾 Uscite</th><th class="num">💩 Cacche</th><th class="num">💧 Pipì</th><th class="num">${kibbleIcon()} Pasti</th><th class="num">🦴 Snack</th><th class="num">🌸 Cure</th></tr></thead><tbody>${b.map((x,i)=>{const a=bucketMetrics[i];return `<tr><td>${esc(x.label)}</td><td class="num">${a.walks}</td><td class="num">${a.knownPoop?a.poops:'—'}</td><td class="num">${a.knownPee?a.pees:'—'}</td><td class="num">${a.meals}</td><td class="num">${a.snacks}</td><td class="num">${a.doses}</td></tr>`;}).join('')}</tbody></table></div><div class="tagline">— = nessun dato registrato. Lo zero non dimostra che un evento non sia avvenuto.</div>`,'stats','recent')}</div></div>`}</div>`;
