@@ -1,4 +1,4 @@
-const CACHE='amara-shell-v38';
+const CACHE='amara-shell-v39';
 const BASE=new URL('./',self.location.href);
 const FILES=['./','index.html','manifest.webmanifest?v=10','icon-192.svg?v=10','icon-512.svg?v=10'].map(p=>new URL(p,BASE).href);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()));});
