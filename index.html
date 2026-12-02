@@ -388,6 +388,8 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .photo-pickers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0}.photo-pickers .btn{white-space:normal;font-size:13px;padding:12px 7px}.photo-picked{overflow-wrap:anywhere;margin:3px 0 7px}.gallery-add-photo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;border:1px dashed var(--line);border-radius:20px;background:var(--paper);color:var(--ink);padding:22px 10px;margin-bottom:14px}.gallery-camera{font-size:44px;line-height:1.15}.gallery-add-photo small{color:var(--muted);font-size:12px;text-align:center}.gallery-empty-note{text-align:center}.shared-import-banner{margin-bottom:14px}.shared-import-banner .form-actions{justify-content:flex-start;flex-wrap:wrap}
 
 .meal-schedule-fields[hidden],#planAmountLabel[hidden]{display:none!important}.meal-schedule-fields{padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}.meal-schedule-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}.meal-schedule-times input{width:100%;min-width:0}.meal-schedule-fields p{margin:8px 0 0}
+
+.home-care-grid .care-daily-progress{font-variant-numeric:tabular-nums;white-space:nowrap}.home-care-grid .care-daily-total{font-size:.77em;font-weight:650;opacity:.82}
 </style></head><body><div class="shell"><header><div class="brand"><div class="brand-mark">🐾</div><div><b id="brandName">Il suo diario</b><small>Una vita da ricordare</small></div></div><div class="header-actions"><button class="btn outline" type="button" id="themeToggle" aria-label="Cambia tema">☾</button><button class="btn outline" id="settingsTop" data-nav="settings" aria-label="Impostazioni">⚙</button><button class="btn" id="addTop">＋ Registra</button></div></header><nav class="nav" id="nav" aria-label="Navigazione"></nav><main id="main"><div class="empty">Apertura del diario…</div></main></div><div class="modal" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="closeModal" aria-label="Chiudi">×</button></div><div id="dialogBody"></div></div></div><div class="toast" id="toast" hidden role="status"></div>
 <script>
 'use strict';
@@ -632,13 +634,40 @@ function mealCareNext(p,interval,now,doses,start){
  let mostRecent=slots.findLastIndex(t=>t<=now);
  return slots[Math.max(lastIndex+1,mostRecent,0)];
 }
+
+function careDailyTotal(interval,start,end,next,doses,now=Date.now()){
+ const day=new Date(now);day.setHours(0,0,0,0);
+ const tomorrow=new Date(day);tomorrow.setDate(tomorrow.getDate()+1);
+ const first=day.getTime(),limit=Math.min(tomorrow.getTime(),end+1);
+ if(start>=limit||first>=limit)return 0;
+ const completed=doses.filter(e=>{const at=Date.parse(e.at);return at>=first&&at<tomorrow.getTime();}).length;
+ if(interval.unit==='meals'){
+  const key=dayKey(day);
+  return interval.times.filter(t=>{const at=Date.parse(key+'T'+t+':00');return at>=start&&at<limit;}).length;
+ }
+ // Estimate today's planned slots from the schedule at the start of the day,
+ // rather than reducing the target as doses are registered late.
+ const previous=doses.find(e=>Date.parse(e.at)<first);
+ let slot=Math.max(start,previous?nextCareDate(Date.parse(previous.at),interval):start,first);
+ let planned=0;
+ while(slot<limit&&planned<110){
+  planned++;
+  const following=nextCareDate(slot,interval);
+  if(!Number.isFinite(following)||following<=slot)break;
+  slot=following;
+ }
+ // Keep an outstanding due dose visible even if an early registration
+ // moved the next interval into this day.
+ return Math.max(planned,completed+(next<limit?1:0));
+}
+
 function careState(p,now=Date.now(),rows=events){
  const rawStart=new Date(p.start).getTime(),interval=careInterval(p),end=p.end?new Date(p.end+'T23:59:59.999').getTime():Infinity;
  if(!p.active||!Number.isFinite(rawStart)||!interval||now>end)return null;
  const start=interval.unit==='meals'?Date.parse(dayKey(new Date(rawStart))+'T00:00:00'):rawStart;
  const doses=rows.filter(e=>['dose','parasite'].includes(e.type)&&e.planId===p.id&&Number.isFinite(Date.parse(e.at))&&Date.parse(e.at)<=now).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
  const last=doses[0]||null,next=interval.unit==='meals'?mealCareNext(p,interval,now,doses,start):last?Math.max(start,nextCareDate(Date.parse(last.at),interval)):start;
- return {p,start,interval,end,last,next,started:now>=start,today:doses.filter(e=>dayKey(new Date(e.at))===dayKey(new Date(now))).length};
+ return {p,start,interval,end,last,next,started:now>=start,today:doses.filter(e=>dayKey(new Date(e.at))===dayKey(new Date(now))).length,todayTotal:careDailyTotal(interval,start,end,next,doses,now)};
 }
 
 function mergeName(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
@@ -981,7 +1010,7 @@ function alertSummary(due,up){
 
 function careCard(s){
   const p=s.p;
-  return `<button type="button" class="card metric counter-card care-counter" data-care-alert="${careAlert(s)}" data-care-id="${esc(p.id)}" data-care-tap="${esc(p.id)}" ${s.started?'':'disabled'} aria-label="Registra somministrazione ${esc(p.name)}"><span class="mi care-mi" aria-hidden="true">${careIcon(p.name)}</span><span class="counter-plus" aria-hidden="true">+1</span><strong>${s.today}</strong><b class="care-name">${esc(p.name)}</b><small>${esc(p.dose||'Dose non indicata')} · ${esc(intervalLabel(p))}</small><span class="care-clock" data-care-clock="${esc(p.id)}">${esc(careAlertText(s))}</span><small data-care-next="${esc(p.id)}">${s.next<=s.end?'Prossima: '+esc(careDate(s.next)):'Fine programma: '+esc(p.end||'')}</small></button>`;
+  return `<button type="button" class="card metric counter-card care-counter" data-care-alert="${careAlert(s)}" data-care-id="${esc(p.id)}" data-care-tap="${esc(p.id)}" ${s.started?'':'disabled'} aria-label="Registra somministrazione ${esc(p.name)}"><span class="mi care-mi" aria-hidden="true">${careIcon(p.name)}</span><span class="counter-plus" aria-hidden="true">+1</span><strong class="care-daily-progress" aria-label="${s.today} somministrazioni registrate su ${s.todayTotal} previste oggi">${s.today}<span class="care-daily-total">/${s.todayTotal}</span></strong><b class="care-name">${esc(p.name)}</b><small>${esc(p.dose||'Dose non indicata')} · ${esc(intervalLabel(p))}</small><span class="care-clock" data-care-clock="${esc(p.id)}">${esc(careAlertText(s))}</span><small data-care-next="${esc(p.id)}">${s.next<=s.end?'Prossima: '+esc(careDate(s.next)):'Fine programma: '+esc(p.end||'')}</small></button>`;
 }
 function dueHTML(s){
   return `<div class="due care-due-row" data-care-alert="${careAlert(s)}" data-care-id="${esc(s.p.id)}"><span class="due-art">${careIcon(s.p.name)}</span><div><b>${esc(s.p.name)}</b><small>${esc(s.p.dose||'Dose non indicata')} · ${s.today} oggi</small><small>${s.last?'Ultima: '+esc(careDate(Date.parse(s.last.at))):'Nessuna dose registrata'}</small><small data-care-clock="${esc(s.p.id)}" class="care-clock">${esc(careAlertText(s))}</small><small data-care-next="${esc(s.p.id)}">${s.next<=s.end?'Prossima: '+esc(careDate(s.next)):'Fine programma: '+esc(s.p.end||'')}</small></div><button type="button" class="btn secondary small" data-care-tap="${esc(s.p.id)}" ${s.started?'':'disabled'}>Registra</button></div>`;
