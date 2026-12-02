@@ -666,6 +666,45 @@ async function applyInitialWeights(){
  if(added){await load();render();notify('Pesate aggiunte allo storico.');}
 }
 
+
+const historicalMealCutoff=Date.parse('2026-12-02T18:29:29+01:00');
+const historicalWetTargets=['2026-08-18','2026-09-22','2026-10-28','2026-11-26'];
+function classifyHistoricalMeals(existing){
+ const rows=existing.filter(e=>e.type==='meal'&&Number.isFinite(Date.parse(e.at))&&Date.parse(e.at)<=historicalMealCutoff).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)||String(a.id).localeCompare(String(b.id)));
+ const lastWeek=e=>{const d=dayKey(new Date(e.at));return d>='2026-11-23'&&d<='2026-11-29';};
+ const wet=new Set();
+ function choose(target,pool){
+  const ranked=pool.filter(e=>!wet.has(e.id)).sort((a,b)=>(Number(mealKind(b)==='wet')-Number(mealKind(a)==='wet'))||Math.abs(Date.parse(a.at)-Date.parse(target+'T20:00'))-Math.abs(Date.parse(b.at)-Date.parse(target+'T20:00'))||String(a.id).localeCompare(String(b.id)));
+  if(ranked.length)wet.add(ranked[0].id);
+ }
+ choose(historicalWetTargets[3],rows.filter(lastWeek));
+ for(const day of historicalWetTargets.slice(0,3))choose(day,rows.filter(e=>dayKey(new Date(e.at))<'2026-11-23'));
+ if(wet.size!==4||!rows.some(e=>wet.has(e.id)&&lastWeek(e)))return null;
+ return rows.flatMap(e=>{
+  const d=e.data||{},isWet=wet.has(e.id),label=isWet?'Umido':'Crocchette',old=mealKind(e);
+  const data={...d,foodType:label,product:old===(isWet?'wet':'kibble')&&d.product?d.product:label};
+  if(isWet&&old!=='wet'&&e.estimated){delete data.grams;}
+  if(data.foodType===d.foodType&&data.product===d.product&&data.grams===d.grams)return [];
+  return [{...e,data}];
+ });
+}
+async function applyHistoricalMealTypes(){
+ const marker='historical-meal-types-20261202-v1';let added=0;
+ await new Promise((resolve,reject)=>{
+  const tx=db.transaction(['events','settings'],'readwrite'),es=tx.objectStore('events'),ss=tx.objectStore('settings');
+  const er=es.getAll(),mr=ss.get(marker);let reads=0,err;
+  function finish(){if(++reads!==2)return;try{
+   if(mr.result)return;
+   const batch=classifyHistoricalMeals(er.result);
+   if(batch===null)return;
+   for(const row of batch)es.put(row);
+   added=batch.length;ss.put({id:marker,at:new Date().toISOString()});
+  }catch(e){err=e;tx.abort();}}
+  er.onsuccess=mr.onsuccess=finish;tx.oncomplete=resolve;tx.onerror=()=>reject(err||tx.error);tx.onabort=()=>reject(err||tx.error||Error('Importazione annullata'));
+ });
+ if(added){await load();render();notify('Storico alimentare aggiornato.');}
+}
+
 let routineImportBusy=false;
 async function handleRoutineImport(){
   if(!db||routineImportBusy||!location.hash.startsWith('#routine-import='))return;
@@ -898,7 +937,7 @@ function csv(){const quote=x=>'"'+String(x??'').replace(/^[=+@\-]/,"'$&").replac
 async function action(e){const b=e.target.closest('button,[data-event]');if(!b)return;const d=b.dataset;try{if(d.mealKind){b.disabled=true;await registerCounter('meal',d.mealKind);}else if(d.statMetric)chooseStatMetric(d.statMetric);else if(d.homeFold)toggleHomePanel(d.homeFold,d.foldScope);else if(d.careTap)await quickCare(d.careTap);else if(d.countEvent)await registerCounter(d.countEvent);else if(d.undoCounter){b.disabled=true;await undoCounter(d.undoCounter);}else if(d.nav)go(d.nav);else if(d.new)editEvent(d.new);else if(d.view)viewMedia(d.view,Number(d.index));else if(d.event)showEvent(d.event);else if(d.edit){const ev=events.find(x=>x.id===d.edit);if(ev)editEvent(ev.type,ev);}else if(d.delete){if(confirm('Eliminare questo evento e i suoi allegati?')){await req('events','delete',d.delete);await load();closeModal();render();notify('Evento eliminato.');}}else if(d.removeMedia!==undefined){mediaDraft.splice(Number(d.removeMedia),1);showDraft();}else if(d.plan){editPlan(plans.find(x=>x.id===d.plan));}else if(d.togglePlan){const p=plans.find(x=>x.id===d.togglePlan);if(p){await req('plans','put',{...p,active:!p.active});await load();render();}}else if(d.deletePlan){if(confirm('Eliminare il programma? Le somministrazioni già registrate rimarranno nello storico.')){await req('plans','delete',d.deletePlan);await load();closeModal();render();}}else if(d.dose)registerDose(d.dose,d.slot);else if(d.download){const m=events.find(x=>x.id===d.download)?.media?.[Number(d.index)];if(m)download(m.blob,m.name||'allegato');}else if(d.range){statsFilter.to=dayKey();statsFilter.from=d.range==='all'?(events.length?dayKey(new Date(events[events.length-1].at)):dayKey()):dayKey(dayShift(1-Number(d.range)));if(statsFilter.from>statsFilter.to)statsFilter.to=statsFilter.from;render();}else if(d.action==='buy-kibble')startKibblePurchase();else if(d.action==='meal-history'){historyFilter={q:'',type:'meal',from:statsFilter.from,to:statsFilter.to};go('history');}else if(d.action==='kibble-history'){historyFilter={q:'',type:'purchase',from:'',to:'',kibble:true};go('history');}else if(d.historyMode){historyFilter.mode=d.historyMode;render();}else if(d.action==='favorites')favoriteEditor();else if(d.action==='reset-favorites')await saveFavorites(defaultShortcuts,['walk','poop','pee','snack','meal']);else if(d.action==='choose')choose();else if(d.action==='close')closeModal();else if(d.action==='new-plan')editPlan();else if(d.action==='edit-profile')editProfile();else if(d.action==='reset-history'){historyFilter={q:'',type:'',from:'',to:''};render();}else if(d.action==='export')backup();else if(d.action==='import')$('#importFile')?.click();else if(d.action==='csv')csv();}catch(err){fail(err);}}
 document.addEventListener('click',action);document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('article[data-event]')){e.preventDefault();showEvent(e.target.dataset.event);}});$('#addTop').onclick=choose;
 document.addEventListener('input',e=>{if(e.target.id==='hQ'){historyFilter.q=e.target.value;$('#historyResults').innerHTML=historyList();}});document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value;if(['hType','hFrom','hTo'].includes(id)){historyFilter[({hType:'type',hFrom:'from',hTo:'to'})[id]]=v;if(id==='hType')historyFilter.kibble=false;$('#historyResults').innerHTML=historyList();}else if(['sFrom','sTo','sMetric'].includes(id)){statsFilter[({sFrom:'from',sTo:'to',sMetric:'metric'})[id]]=v;render();}else if(id==='gFilter'){galleryFilter=v;render();}else if(id==='importFile')restore(e.target.files[0]);});
-(async()=>{try{db=await openDB();await load();render();try{await applyInitialRoutine();}catch(e){console.error(e);notify('Storico iniziale non importato. Riprova riaprendo l’app.');}try{await applyInitialExpenses();}catch(e){console.error(e);notify('Acquisti non importati. Riprova riaprendo l’app.');}try{await applyInitialWeights();}catch(e){console.error(e);notify('Pesate non importate. Riprova riaprendo l’app.');}await handleCareImport();await handleRoutineImport();window.addEventListener('hashchange',handleCareImport);window.addEventListener('hashchange',handleRoutineImport);setInterval(updateCareClocks,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCareClocks();});}catch(e){console.error(e);$('#main').innerHTML='<div class="notice">Il browser non permette l’archiviazione locale. Apri il file in un browser completo con IndexedDB abilitato, non in un’anteprima o in modalità privata.</div>';$('#addTop').disabled=true;}})();
+(async()=>{try{db=await openDB();await load();render();try{await applyInitialRoutine();}catch(e){console.error(e);notify('Storico iniziale non importato. Riprova riaprendo l’app.');}try{await applyInitialExpenses();}catch(e){console.error(e);notify('Acquisti non importati. Riprova riaprendo l’app.');}try{await applyInitialWeights();}catch(e){console.error(e);notify('Pesate non importate. Riprova riaprendo l’app.');}try{await applyHistoricalMealTypes();}catch(e){console.error(e);notify('Storico alimentare non aggiornato. Riprova riaprendo l’app.');}await handleCareImport();await handleRoutineImport();window.addEventListener('hashchange',handleCareImport);window.addEventListener('hashchange',handleRoutineImport);setInterval(updateCareClocks,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCareClocks();});}catch(e){console.error(e);$('#main').innerHTML='<div class="notice">Il browser non permette l’archiviazione locale. Apri il file in un browser completo con IndexedDB abilitato, non in un’anteprima o in modalità privata.</div>';$('#addTop').disabled=true;}})();
 </script><script>
 (function(){const b=document.getElementById('themeToggle');const root=document.documentElement;function apply(mode){root.dataset.theme=mode;const dark=mode==='dark';root.style.backgroundColor=dark?'#333c32':'#f3ead9';b.textContent=dark?'☀':'☾';b.setAttribute('aria-label',dark?'Attiva tema chiaro':'Attiva tema scuro');b.title=b.getAttribute('aria-label');document.querySelector('meta[name="theme-color"]').content=dark?'#333c32':'#f3ead9';}apply(root.dataset.theme);b.addEventListener('click',()=>{const mode=root.dataset.theme==='dark'?'light':'dark';apply(mode);try{localStorage.setItem('amara-ui-theme',mode)}catch(e){}});if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Amara offline:',e));}})();
 </script></body></html>
