@@ -380,6 +380,8 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .kibble-inline{display:inline-block;width:1.55em;height:1.55em;vertical-align:-.36em;flex:none;overflow:visible}.fold-icon .kibble-inline,.qicon .kibble-inline,.event-icon .kibble-inline{width:26px;height:26px}.meal-breakdown .kibble-inline{width:28px;height:28px}.stats-chart-note .kibble-inline{width:22px;height:22px}
 
 .overview-chart{min-width:0}.overview-svg{display:block;width:100%;height:auto}.overview-band{fill:var(--soft);opacity:.28}.overview-lane:nth-child(even) .overview-band{fill:var(--tone2,var(--soft));opacity:.28}.overview-lane-label{fill:var(--ink);font-weight:650;font-size:10px}.overview-base{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;opacity:.65}.overview-count{font-size:11px;font-weight:750;paint-order:stroke;stroke:var(--paper);stroke-width:2px;stroke-linejoin:round}.overview-date{font-size:10px;fill:var(--muted)}.overview-extra{font-size:17px;font-family:system-ui,'Apple Color Emoji','Noto Color Emoji',sans-serif}.overview-averages{gap:7px}.overview-averages>span:first-child{width:100%;font-weight:650}.overview-mean{display:inline-flex;align-items:center;gap:3px;background:var(--paper);padding:4px 7px;border-radius:8px}.overview-return{display:flex;justify-content:flex-end;margin-top:8px}
+
+.overview-legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0 10px}.overview-legend-item{display:inline-flex;align-items:center;gap:3px;color:var(--ink);font-size:11px}.overview-legend-item::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--overview-color)}.overview-legend-item .kibble-inline{width:18px;height:18px}.overview-combined{height:auto;overflow:visible}.overview-axis{font-size:11px;fill:var(--muted)}.overview-day-grid{stroke:var(--line);stroke-width:.7;opacity:.25}.overview-cluster-back{fill:var(--paper);fill-opacity:.88;stroke:var(--line);stroke-width:.7}.overview-point-badge{fill:var(--accent);stroke:var(--paper);stroke-width:1}.overview-point-value{fill:var(--on-accent,var(--paper));font-size:9px;font-weight:800}.overview-glyph,.overview-meal-composite text{font-family:system-ui,'Apple Color Emoji','Noto Color Emoji',sans-serif}.overview-cluster{pointer-events:visiblePainted}
 </style></head><body><div class="shell"><header><div class="brand"><div class="brand-mark">🐾</div><div><b id="brandName">Il suo diario</b><small>Una vita da ricordare</small></div></div><div class="header-actions"><button class="btn outline" type="button" id="themeToggle" aria-label="Cambia tema">☾</button><button class="btn outline" id="settingsTop" data-nav="settings" aria-label="Impostazioni">⚙</button><button class="btn" id="addTop">＋ Registra</button></div></header><nav class="nav" id="nav" aria-label="Navigazione"></nav><main id="main"><div class="empty">Apertura del diario…</div></main></div><div class="modal" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="closeModal" aria-label="Chiudi">×</button></div><div id="dialogBody"></div></div></div><div class="toast" id="toast" hidden role="status"></div>
 <script>
 'use strict';
@@ -1051,36 +1053,55 @@ function statDistribution(rows){
  return `<div class="stat-distribution"><svg viewBox="0 0 120 120" class="stat-donut" role="img" aria-label="${total} registrazioni"><circle cx="60" cy="60" r="44" fill="none" stroke="var(--line)" stroke-width="15"/>${arcs}<text x="60" y="58" text-anchor="middle" class="donut-number">${esc(statFmt(total))}</text><text x="60" y="72" text-anchor="middle" class="donut-label">eventi</text></svg><div class="stat-legend">${rows.map((d,i)=>`<div><span class="legend-dot" style="background:${colors[i%colors.length]}"></span><span>${d.icon||''} ${esc(d.label)}</span><b>${esc(statFmt(d.value))}</b></div>`).join('')}</div></div>`;
 }
 
+
 const overviewLanes=[
- {key:'walks',label:'Passeggiate',icon:'🐾',color:'leaf'},
- {key:'poops',label:'Cacche',icon:'💩',color:'bark'},
- {key:'pees',label:'Pipì',icon:'💧',color:'water'},
- {key:'meals',label:'Pasti',icon:'',color:'honey'}
+ {key:'walks',label:'Passeggiate',icon:'🐾',color:'leaf',dash:'none'},
+ {key:'poops',label:'Cacche',icon:'💩',color:'bark',dash:'5 4'},
+ {key:'pees',label:'Pipì',icon:'💧',color:'water',dash:'2 4'},
+ {key:'meals',label:'Pasti',icon:'',color:'honey',dash:'8 4 2 4'}
 ];
+function overviewGroups(m,meal){
+ const groups=new Map();
+ for(const lane of overviewLanes){
+  const value=Number(m[lane.key]||0);
+  if(!Number.isFinite(value)||value<0)continue;
+  if(!groups.has(value))groups.set(value,[]);
+  groups.get(value).push({...lane,extras:lane.key==='meals'&&value>0?(meal.extras||[]):[],extraCounts:lane.key==='meals'?(meal.extraCounts||{}):{},legacy:lane.key==='meals'&&meal.mealLegacy&&!meal.mealBase});
+ }
+ return [...groups].sort((a,b)=>a[0]-b[0]);
+}
+function overviewMealGlyph(lane,x,y,size=23){
+ const extras=lane.extras||[],main=(cx,cy,s)=>lane.legacy?`<text x="${cx}" y="${cy+s*.33}" text-anchor="middle" font-size="${s}">🍽️</text>`:kibbleSymbol(cx,cy,s);
+ if(!extras.length)return main(x,y,size);
+ const symbols=[null,...extras],slots=symbols.length===2?[[-5,0],[6,0]]:symbols.length===3?[[-6,-4],[6,-4],[0,6]]:[[-6,-6],[6,-6],[-6,6],[6,6]];
+ return `<g class="overview-meal-composite">${symbols.map((k,i)=>{const [a,b]=slots[i],cx=x+a*size/24,cy=y+b*size/24;return k===null?main(cx,cy,size*.55):`<text x="${cx}" y="${cy+size*.16}" text-anchor="middle" font-size="${size*.46}">${mealExtras[k].icon}</text>`;}).join('')}</g>`;
+}
+function overviewCluster(group,value,x,y,label){
+ const slots=group.length===1?[[0,-15]]:group.length===2?[[-13,-10],[13,-10]]:group.length===3?[[-13,-13],[13,-13],[0,15]]:[[-13,-13],[13,-13],[-13,13],[13,13]];
+ const caption=label+' · '+group.map(l=>l.label+': '+value+(l.extras.length?' ('+l.extras.map(k=>mealExtras[k].label+(l.extraCounts[k]>1?' ×'+l.extraCounts[k]:'')).join(', ')+')':'')).join(' · ');
+ if(value===0)return `<g class="overview-zero"><title>${esc(caption)} (nessun evento registrato)</title><circle cx="${x}" cy="${y}" r="2.5" fill="var(--muted)" opacity=".55"/></g>`;
+ return `<g class="overview-cluster"><title>${esc(caption)}</title><rect x="${x-25}" y="${y-25}" width="50" height="50" rx="14" class="overview-cluster-back"/>${group.map((lane,i)=>{
+  const [a,b]=slots[i],cx=x+a,cy=y+b;
+  return lane.key==='meals'?overviewMealGlyph(lane,cx,cy,23):`<text class="overview-glyph" x="${cx}" y="${cy+5.5}" text-anchor="middle" font-size="16">${lane.icon}</text>`;
+ }).join('')}<circle cx="${x}" cy="${y}" r="7" class="overview-point-badge"/><text x="${x}" y="${y+3.1}" text-anchor="middle" class="overview-point-value">${esc(value)}</text></g>`;
+}
 function overviewChart(buckets,bucketMetrics,series){
  if(!buckets.length)return empty('Nessun dato da mostrare.','📈');
- const grouped=buckets.some(b=>b.from!==b.to),n=buckets.length,L=82,R=18,spacing=grouped?82:41,W=Math.max(350,L+R+n*spacing),iw=W-L-R,dx=iw/n;
- const x=i=>L+dx*(i+.5),rowH=86,mealH=150,top=10,H=top+3*rowH+mealH+28;
- const max=Math.max(1,...bucketMetrics.flatMap(m=>overviewLanes.map(l=>m[l.key]||0)));
- const labels=buckets.map((b,i)=>({x:x(i),short:series[i].short,label:b.label}));
- const art=(lane,px,py,size=18)=>lane.key==='meals'?kibbleSymbol(px,py,size):'<text x="'+px+'" y="'+(py+size*.32)+'" text-anchor="middle" font-size="'+size+'">'+lane.icon+'</text>';
- const lanes=overviewLanes.map((lane,j)=>{
-  const y0=top+j*rowH,meal=lane.key==='meals',h=meal?mealH:rowH,base=y0+61,scale=28/max;
-  const points=bucketMetrics.map((m,i)=>({x:x(i),y:base-(m[lane.key]||0)*scale,value:m[lane.key]||0,label:buckets[i].label,extras:meal?series[i].extras:[],extraCounts:meal?series[i].extraCounts:{}}));
-  const color='var(--stat-'+lane.color+')',line=curvePath(points);
-  return `<g class="overview-lane overview-${lane.color}"><rect class="overview-band" x="0" y="${y0}" width="${W}" height="${h-5}" rx="10"/><g color="${color}">${art(lane,40,y0+24,22)}<text class="overview-lane-label" x="40" y="${y0+46}" text-anchor="middle">${esc(lane.label)}</text><line x1="${L}" y1="${base}" x2="${W-R}" y2="${base}" class="overview-base"/>${points.length>1?`<path d="${line}" stroke="${color}" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`:''}${points.map((p,i)=>{
-   const marker=p.value>0?art(lane,p.x,p.y,17):`<circle cx="${p.x}" cy="${p.y}" r="2.5" fill="${color}" opacity=".65"/>`;
-   return `<g><title>${esc(p.label)} · ${esc(lane.label)}: ${p.value}${p.extras?.length?' · '+esc(p.extras.map(k=>mealExtras[k].label+(p.extraCounts[k]>1?' ×'+p.extraCounts[k]:'')).join(', ')):''}</title>${marker}<text class="overview-count" x="${p.x}" y="${p.y-12}" text-anchor="middle" fill="${color}">${p.value}</text>${meal?(p.extras||[]).map((k,a)=>`<text class="overview-extra" x="${p.x}" y="${p.y+23+a*20}" text-anchor="middle">${mealExtras[k].icon}${p.extraCounts[k]>1?`<tspan font-size="9" fill="var(--ink)">${p.extraCounts[k]}</tspan>`:''}</text>`).join(''):''}</g>`;
-  }).join('')}</g></g>`;
- }).join('');
+ const grouped=buckets.some(b=>b.from!==b.to),n=buckets.length,L=34,R=10,spacing=grouped?82:55,W=L+R+Math.max(7,n)*spacing,dx=(W-L-R)/Math.max(7,n);
+ const max=Math.max(1,...bucketMetrics.flatMap(m=>overviewLanes.map(l=>Number(m[l.key])||0)));
+ const tickStep=Math.max(1,Math.ceil(max/8)),upper=Math.ceil(max/tickStep)*tickStep,T=32,B=40,plotH=Math.max(230,upper/tickStep*62),base=T+plotH,H=base+B;
+ const x=i=>L+dx*(i+.5),y=v=>base-v/upper*plotH;
+ const ticks=Array.from({length:upper/tickStep+1},(_,i)=>i*tickStep);
+ const lines=overviewLanes.map(lane=>{const points=bucketMetrics.map((m,i)=>({x:x(i),y:y(Number(m[lane.key]||0))}));return points.length>1?`<path class="overview-line" d="${curvePath(points)}" stroke="var(--stat-${lane.color})" stroke-width="1.7" stroke-dasharray="${lane.dash}" stroke-linecap="round" fill="none" opacity=".8"/>`:'';}).join('');
+ const clusters=bucketMetrics.map((m,i)=>overviewGroups(m,series[i]).map(([v,g])=>overviewCluster(g,v,x(i),y(v),buckets[i].label)).join('')).join('');
  const means=overviewLanes.map(l=>`<span class="overview-mean">${l.key==='meals'?kibbleIcon():l.icon} <b>${esc(statFmt(bucketMetrics.reduce((a,m)=>a+(m[l.key]||0),0)/Math.max(1,calendarDays(buckets[0].from,buckets[n-1].to)+1)))}</b></span>`).join('');
- return `<div class="overview-chart"><div class="curve-scroll overview-scroll"><svg class="overview-svg" style="min-width:${W}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Riepilogo: quattro fasce separate con gli stessi periodi">${lanes}${labels.map((d,i)=>`<text class="overview-date" x="${d.x}" y="${H-9}" text-anchor="middle"><title>${esc(d.label)}</title>${esc(grouped?d.label:d.short)}</text>`).join('')}</svg></div><p class="tagline">Stesse date, quattro fasce separate. I numeri indicano gli eventi registrati; le icone sotto i pasti indicano le aggiunte. ${grouped?'I valori sono raggruppati per intervallo.':'Scorri orizzontalmente per consultare lo storico.'}</p><div class="stats-average overview-averages"><span>Media giornaliera</span>${means}</div></div>`;
+ const legend=overviewLanes.map(l=>`<span class="overview-legend-item" style="--overview-color:var(--stat-${l.color})">${l.key==='meals'?kibbleIcon():l.icon} ${esc(l.label)}</span>`).join('');
+ return `<div class="overview-chart"><div class="overview-legend">${legend}</div><div class="curve-scroll overview-scroll"><svg class="overview-svg overview-combined" style="width:${Math.max(100,W/(L+R+7*spacing)*100)}%;max-width:none" viewBox="0 0 ${W} ${H}" role="img" aria-label="Riepilogo: quattro attività su un unico grafico, raggruppate per data e numero">${ticks.map(v=>`<line class="curve-grid" x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}"/><text class="overview-axis" x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}${buckets.map((b,i)=>`<line class="overview-day-grid" x1="${x(i)}" y1="${T-13}" x2="${x(i)}" y2="${base}"/>`).join('')}${lines}${clusters}${buckets.map((b,i)=>`<text class="overview-date" x="${x(i)}" y="${base+28}" text-anchor="middle"><title>${esc(b.label)}</title>${esc(grouped?b.label:series[i].short)}</text>`).join('')}</svg></div><p class="tagline">Quando più attività hanno lo stesso numero nello stesso giorno, le icone si raggruppano attorno a quel valore. Le aggiunte sono riunite con le crocchette. Il punto a zero indica nessun evento registrato. ${grouped?'Intervalli raggruppati per la selezione molto lunga.':'Scorri orizzontalmente per consultare le settimane precedenti o successive.'}</p><div class="stats-average overview-averages"><span>Media giornaliera</span>${means}</div></div>`;
 }
-
 function renderStats(){
  if(['mealKibble','mealWet','mealRice','mealPasta','extraWet','extraStarch','extraProduce'].includes(statsFilter.metric))statsFilter.metric='meals';
  if(!Object.prototype.hasOwnProperty.call(metricNames,statsFilter.metric))statsFilter.metric='overview';
- const f=statsFilter,list=events.filter(e=>inRange(e,f.from,f.to)),m=metrics(list),b=dateBuckets(f.from,f.to,f.metric==='meals'||(f.metric==='overview'&&calendarDays(f.from,f.to)<=365)),days=Math.max(1,Math.round((new Date(f.to+'T12:00:00')-new Date(f.from+'T12:00:00'))/86400000)+1),stools={};
+ const f=statsFilter,list=events.filter(e=>inRange(e,f.from,f.to)),m=metrics(list),b=dateBuckets(f.from,f.to,f.metric==='meals'||f.metric==='overview'),days=Math.max(1,Math.round((new Date(f.to+'T12:00:00')-new Date(f.from+'T12:00:00'))/86400000)+1),stools={};
  const bucketMetrics=b.map(x=>metrics(list.filter(e=>inRange(e,x.from,x.to))));
  for(const e of list){const d=e.data||{};if((e.type==='poop'||e.type==='walk'&&num(d.poop)>0)&&d.stool&&d.stool!=='Non osservata')stools[d.stool]=(stools[d.stool]||0)+1;}
  const weights=list.filter(e=>e.type==='weight'&&num(e.data?.kg)>0).slice().sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
