@@ -138,10 +138,94 @@ function nextCareDate(at,q){
 function careState(p,now=Date.now(),rows=events){
   const start=new Date(p.start).getTime(),interval=careInterval(p),end=p.end?new Date(p.end+'T23:59:59.999').getTime():Infinity;
   if(!p.active||!Number.isFinite(start)||!interval||now>end)return null;
-  const doses=rows.filter(e=>e.type==='dose'&&e.planId===p.id&&Number.isFinite(Date.parse(e.at))&&Date.parse(e.at)<=now).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+  const doses=rows.filter(e=>['dose','parasite'].includes(e.type)&&e.planId===p.id&&Number.isFinite(Date.parse(e.at))&&Date.parse(e.at)<=now).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
   const last=doses[0]||null, next=last?Math.max(start,nextCareDate(Date.parse(last.at),interval)):start;
   return {p,start,interval,end,last,next,started:now>=start,today:doses.filter(e=>dayKey(new Date(e.at))===dayKey(new Date(now))).length};
 }
+
+function mergeName(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+function buildCareMerge(payload,existingPlans,existingEvents,now=Date.now()){
+  if(payload?.v!==1||!/^[-a-z0-9]{4,80}$/.test(payload.id||'')||!Array.isArray(payload.c)||payload.c.length<1||payload.c.length>10)throw Error('Pacchetto non valido');
+  const planWrites=[],eventWrites=[],workingPlans=[...existingPlans],workingEvents=[...existingEvents],report=[];
+  const validDay=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T12:00'))&&dayKey(new Date(s+'T12:00'))===s;
+  for(const item of payload.c){
+    if(typeof item.n!=='string'||!item.n.trim()||item.n.length>120||typeof item.d!=='string'||item.d.length>300||!validDay(String(item.s||'').slice(0,10))||!Number.isFinite(Date.parse(item.s))||!careInterval({intervalUnit:item.u,intervalAmount:item.i})||!Array.isArray(item.h)||item.h.length>100||item.e&&(!validDay(item.e)||item.e<item.s.slice(0,10)))throw Error('Programma non valido');
+    const names=new Set([item.n,...(Array.isArray(item.a)?item.a:[])].map(mergeName).filter(Boolean));
+    const matches=workingPlans.filter(p=>names.has(mergeName(p.name)));
+    if(matches.length>1)throw Error('Sono presenti più programmi con lo stesso nome: '+item.n);
+    const old=matches[0];
+    const p={...old,id:old?.id||uid(),name:old?.name||item.n,dose:old?.dose||item.d,start:old?.start||item.s,intervalUnit:item.u,intervalAmount:item.i,end:old?.end??item.e??'',notes:old?.notes||'',active:true};
+    if(item.u==='hours')p.hours=item.i;else delete p.hours;
+    planWrites.push(p);if(!old)workingPlans.push(p);
+    const byDay=new Map();
+    for(const entry of item.h){
+      if(!Array.isArray(entry)||entry.length!==3||!validDay(entry[0])||!validDay(entry[1])||entry[0]>entry[1]||!Array.isArray(entry[2])||entry[2].length>24||entry[2].some(t=>typeof t!=='string'||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t)))throw Error('Date o orari non validi');
+      let dt=new Date(entry[0]+'T12:00'),n=0;
+      while(dayKey(dt)<=entry[1]){
+        if(++n>366)throw Error('Intervallo storico troppo lungo');
+        const day=dayKey(dt),list=byDay.get(day)||[];
+        for(const t of entry[2]){
+          const at=new Date(day+'T'+t).getTime();
+          if(!Number.isFinite(at)||at>now)throw Error('Il pacchetto contiene una somministrazione futura');
+          if(!list.includes(at))list.push(at);
+        }
+        byDay.set(day,list);dt.setDate(dt.getDate()+1);
+      }
+    }
+    let added=0,linked=0,kept=0;
+    for(const [day,proposed] of byDay){
+      const available=proposed.slice().sort((a,b)=>a-b);
+      const candidates=workingEvents.filter(e=>['dose','parasite'].includes(e.type)&&Number.isFinite(Date.parse(e.at))&&dayKey(new Date(e.at))===day&&(e.planId===p.id||(!e.planId&&(names.has(mergeName(e.title))||names.has(mergeName(e.data?.product))))));
+      for(const row of candidates){
+        if(!row.planId){const linkedRow={...row,planId:p.id,scheduledAt:row.scheduledAt||row.at};eventWrites.push(linkedRow);workingEvents[workingEvents.indexOf(row)]=linkedRow;linked++;}
+        else kept++;
+        if(available.length){let best=0;for(let k=1;k<available.length;k++)if(Math.abs(available[k]-Date.parse(row.at))<Math.abs(available[best]-Date.parse(row.at)))best=k;available.splice(best,1);}
+      }
+      for(const at of available){
+        const date=new Date(at).toISOString();
+        const row={id:uid(),type:'dose',at:date,title:p.name,notes:'Registrazione retrospettiva: '+(item.est||'orario indicativo, da verificare'),data:{product:p.name,quantity:p.dose||''},media:[],planId:p.id,scheduledAt:date};
+        workingEvents.push(row);eventWrites.push(row);added++;
+      }
+      if(eventWrites.length>800)throw Error('Troppe registrazioni');
+    }
+    report.push({name:p.name,added,linked,kept});
+  }
+  return {planWrites,eventWrites,report};
+}
+let careImportBusy=false;
+async function handleCareImport(){
+  if(!db||careImportBusy||!location.hash.startsWith('#care-import='))return;
+  careImportBusy=true;
+  const strip=()=>history.replaceState(null,'',location.pathname+location.search);
+  try{
+    const encoded=location.hash.slice('#care-import='.length);
+    if(encoded.length>25000)throw Error('Pacchetto troppo grande');
+    const payload=JSON.parse(decodeURIComponent(encoded));
+    const marker='care-import:'+payload.id;
+    if(await req('settings','get',marker)){strip();notify('Aggiornamento già applicato.');return;}
+    await load();
+    const draft=buildCareMerge(payload,plans,events);
+    const overview=draft.report.map(x=>x.name+': '+x.added+' nuove, '+(x.linked+x.kept)+' già presenti').join('\n');
+    if(!confirm('Integrare questi programmi e registrazioni nel diario locale? Gli orari retrospettivi sono indicativi. Nessun evento già presente verrà eliminato.\n\n'+overview))return;
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction(['plans','events','settings'],'readwrite'),ps=tx.objectStore('plans'),es=tx.objectStore('events'),ss=tx.objectStore('settings');
+      const pr=ps.getAll(),er=es.getAll(),mr=ss.get(marker);
+      let reads=0,err;
+      function finish(){if(++reads!==3)return;try{
+        if(mr.result)return;
+        const fresh=buildCareMerge(payload,pr.result,er.result);
+        for(const row of fresh.planWrites)ps.put(row);
+        for(const row of fresh.eventWrites)es.put(row);
+        ss.put({id:marker,at:new Date().toISOString()});
+      }catch(e){err=e;tx.abort();}}
+      pr.onsuccess=er.onsuccess=mr.onsuccess=finish;
+      tx.oncomplete=resolve;tx.onerror=()=>reject(err||tx.error);tx.onabort=()=>reject(err||tx.error||Error('Importazione annullata'));
+    });
+    await load();strip();page='home';render();notify('Cure e storico aggiornati.');
+  }catch(e){console.error(e);notify('Importazione non riuscita: '+String(e.message||e));}
+  finally{careImportBusy=false;}
+}
+
 function dueToday(){return plans.map(p=>careState(p)).filter(Boolean).sort((a,b)=>a.next-b.next);}
 function careClock(s,now=Date.now()){
   if(s.next>s.end)return 'Nessuna altra scadenza entro fine cura';
@@ -242,7 +326,7 @@ function csv(){const quote=x=>'"'+String(x??'').replace(/^[=+@\-]/,"'$&").replac
 async function action(e){const b=e.target.closest('button,[data-event]');if(!b)return;const d=b.dataset;try{if(d.careTap)await quickCare(d.careTap);else if(d.countEvent)await registerCounter(d.countEvent);else if(d.undoCounter){b.disabled=true;await undoCounter(d.undoCounter);}else if(d.nav)go(d.nav);else if(d.new)editEvent(d.new);else if(d.view)viewMedia(d.view,Number(d.index));else if(d.event)showEvent(d.event);else if(d.edit){const ev=events.find(x=>x.id===d.edit);if(ev)editEvent(ev.type,ev);}else if(d.delete){if(confirm('Eliminare questo evento e i suoi allegati?')){await req('events','delete',d.delete);await load();closeModal();render();notify('Evento eliminato.');}}else if(d.removeMedia!==undefined){mediaDraft.splice(Number(d.removeMedia),1);showDraft();}else if(d.plan){editPlan(plans.find(x=>x.id===d.plan));}else if(d.togglePlan){const p=plans.find(x=>x.id===d.togglePlan);if(p){await req('plans','put',{...p,active:!p.active});await load();render();}}else if(d.deletePlan){if(confirm('Eliminare il programma? Le somministrazioni già registrate rimarranno nello storico.')){await req('plans','delete',d.deletePlan);await load();closeModal();render();}}else if(d.dose)registerDose(d.dose,d.slot);else if(d.download){const m=events.find(x=>x.id===d.download)?.media?.[Number(d.index)];if(m)download(m.blob,m.name||'allegato');}else if(d.range){statsFilter.to=dayKey();statsFilter.from=d.range==='all'?(events.length?dayKey(new Date(events[events.length-1].at)):dayKey()):dayKey(dayShift(1-Number(d.range)));if(statsFilter.from>statsFilter.to)statsFilter.to=statsFilter.from;render();}else if(d.action==='choose')choose();else if(d.action==='close')closeModal();else if(d.action==='new-plan')editPlan();else if(d.action==='edit-profile')editProfile();else if(d.action==='reset-history'){historyFilter={q:'',type:'',from:'',to:''};render();}else if(d.action==='export')backup();else if(d.action==='import')$('#importFile')?.click();else if(d.action==='csv')csv();}catch(err){fail(err);}}
 document.addEventListener('click',action);document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('article[data-event]')){e.preventDefault();showEvent(e.target.dataset.event);}});$('#addTop').onclick=choose;
 document.addEventListener('input',e=>{if(e.target.id==='hQ'){historyFilter.q=e.target.value;$('#historyResults').innerHTML=historyList();}});document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value;if(['hType','hFrom','hTo'].includes(id)){historyFilter[({hType:'type',hFrom:'from',hTo:'to'})[id]]=v;$('#historyResults').innerHTML=historyList();}else if(['sFrom','sTo','sMetric'].includes(id)){statsFilter[({sFrom:'from',sTo:'to',sMetric:'metric'})[id]]=v;render();}else if(id==='gFilter'){galleryFilter=v;render();}else if(id==='importFile')restore(e.target.files[0]);});
-(async()=>{try{db=await openDB();await load();render();setInterval(updateCareClocks,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCareClocks();});}catch(e){console.error(e);$('#main').innerHTML='<div class="notice">Il browser non permette l’archiviazione locale. Apri il file in un browser completo con IndexedDB abilitato, non in un’anteprima o in modalità privata.</div>';$('#addTop').disabled=true;}})();
+(async()=>{try{db=await openDB();await load();render();await handleCareImport();window.addEventListener('hashchange',handleCareImport);setInterval(updateCareClocks,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCareClocks();});}catch(e){console.error(e);$('#main').innerHTML='<div class="notice">Il browser non permette l’archiviazione locale. Apri il file in un browser completo con IndexedDB abilitato, non in un’anteprima o in modalità privata.</div>';$('#addTop').disabled=true;}})();
 </script><script>
 (function(){const b=document.getElementById('themeToggle');const root=document.documentElement;function apply(mode){root.dataset.theme=mode;const dark=mode==='dark';root.style.backgroundColor=dark?'#333c32':'#f3ead9';b.textContent=dark?'☀':'☾';b.setAttribute('aria-label',dark?'Attiva tema chiaro':'Attiva tema scuro');b.title=b.getAttribute('aria-label');document.querySelector('meta[name="theme-color"]').content=dark?'#333c32':'#f3ead9';}apply(root.dataset.theme);b.addEventListener('click',()=>{const mode=root.dataset.theme==='dark'?'light':'dark';apply(mode);try{localStorage.setItem('amara-ui-theme',mode)}catch(e){}});if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Amara offline:',e));}})();
 </script></body></html>
