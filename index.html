@@ -342,6 +342,40 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 :root[data-scenery]:not([data-scenery="forest"]) .settings-art [fill="#a2bc8e"],:root[data-scenery]:not([data-scenery="forest"]) .settings-art [fill="#a9c49b"],:root[data-scenery]:not([data-scenery="forest"]) .settings-art [fill="#c5dbb1"]{fill:var(--tone-icon)}
 :root[data-scenery]:not([data-scenery="forest"]) .settings-art [stroke="#647b55"],:root[data-scenery]:not([data-scenery="forest"]) .settings-art [stroke="#648159"],:root[data-scenery]:not([data-scenery="forest"]) .settings-art [stroke="#6b875d"],:root[data-scenery]:not([data-scenery="forest"]) .settings-art [stroke="#789067"],:root[data-scenery]:not([data-scenery="forest"]) .settings-art [stroke="#91aa7f"]{stroke:var(--accent)}
 
+
+/* Forest night: warm wood, moss and river accents for visual separation. */
+:root[data-scenery="forest"][data-theme="dark"]{--bg:#253128;--paper:#3f3b32;--ink:#f6edda;--muted:#d0c4ae;--line:#776c58;--accent:#e0c49a;--on-accent:#302a22;--soft:#514737;--tone2:#635541;--tone-icon:#a9bf91;--tone-icon-light:#d0dfb9;--hero:#e2d7ba;--hero-ink:#35432d;--stream:#a5c9ca;--bark:#c5a77f;--shadow:0 6px 18px #131a1452}
+:root[data-scenery="forest"][data-theme="dark"] .home-care-panel{background:#343e32;border-color:#7c8b70;box-shadow:var(--shadow)}
+:root[data-scenery="forest"][data-theme="dark"] .home-care-grid .care-counter:not([data-care-alert="soon"]):not([data-care-alert="due"]){background:#3d4b3b;border-color:#7e9970;border-top-color:#a9bf91}
+:root[data-scenery="forest"][data-theme="dark"] .home-care-grid .care-counter .counter-plus{background:#e0c49a;color:#302a22}
+:root[data-scenery="forest"][data-theme="dark"] .quick button{background:#494136;border-color:#80705b;box-shadow:0 2px 6px #151b1638}
+:root[data-scenery="forest"][data-theme="dark"] .quick button:nth-child(4n+2),:root[data-scenery="forest"][data-theme="dark"] .quick button:nth-child(4n+3){background:#3f4a3c;border-color:#74836a}
+:root[data-scenery="forest"][data-theme="dark"] .btn.outline{border-color:#a29276;color:#f6edda}
+:root[data-scenery="forest"][data-theme="dark"] .nav{background:#353b32;border-color:#81745e}
+:root[data-scenery="forest"][data-theme="dark"] .nav button.active{background:#e0c49a;color:#302a22}
+:root[data-scenery="forest"][data-theme="dark"] .daily-number{background:#e0c49a;color:#302a22;border-color:#253128}
+:root[data-scenery="forest"][data-theme="dark"] .daily-art [stroke="#4d6745"]{stroke:#617b50}
+:root[data-scenery="forest"][data-theme="dark"] .section-head h2,:root[data-scenery="forest"][data-theme="dark"] .page-title h1{color:#f6edda}
+:root[data-scenery="forest"][data-theme="dark"] .home-fold{--fold-surface:#4c4134;--fold-accent:#c9aa7d;--fold-tint:#65533e}
+:root[data-scenery="forest"][data-theme="dark"] .home-fold.fold-food{--fold-surface:#4c4134;--fold-accent:#c9aa7d;--fold-tint:#65533e}
+:root[data-scenery="forest"][data-theme="dark"] .home-fold.fold-recent{--fold-surface:#354749;--fold-accent:#a5c9ca;--fold-tint:#496365}
+:root[data-scenery="forest"][data-theme="dark"] .home-fold.fold-care{--fold-surface:#454039;--fold-accent:#d4ad8c;--fold-tint:#635144}
+:root[data-scenery="forest"][data-theme="dark"] .fold-grid .home-fold.fold-nature{--fold-surface:#3e4a39;--fold-accent:#b2c69a;--fold-tint:#506347}
+:root[data-scenery="forest"][data-theme="dark"] .fold-grid .home-fold.fold-violet{--fold-surface:#48404a;--fold-accent:#c7afce;--fold-tint:#60516b}
+:root[data-scenery="forest"][data-theme="dark"] .fold-grid .fold-toggle{border-color:var(--line);border-top-color:var(--fold-accent);box-shadow:0 3px 10px #17201755}
+:root[data-scenery="forest"][data-theme="dark"] .fold-grid .fold-toggle[aria-expanded=true]{border-color:var(--fold-accent);box-shadow:inset 0 0 0 1px var(--fold-accent)}
+:root[data-scenery="forest"][data-theme="dark"] .stats-page{--stat-leaf:#c4d7ac;--stat-bark:#e4c49e;--stat-water:#b1d5dc;--stat-honey:#efcf8e;--stat-lilac:#d3bee8;--stat-rose:#edb5c8}
+:root[data-scenery="forest"][data-theme="dark"] .stat-leaf{--stat-tint:#40513b}
+:root[data-scenery="forest"][data-theme="dark"] .stat-bark{--stat-tint:#59483a}
+:root[data-scenery="forest"][data-theme="dark"] .stat-water{--stat-tint:#354f56}
+:root[data-scenery="forest"][data-theme="dark"] .stat-honey{--stat-tint:#5b5035}
+:root[data-scenery="forest"][data-theme="dark"] .stat-lilac{--stat-tint:#51465c}
+:root[data-scenery="forest"][data-theme="dark"] .stat-rose{--stat-tint:#5b434a}
+:root[data-scenery="forest"][data-theme="dark"] .meal-pick-wet{background:#5b434a}
+:root[data-scenery="forest"][data-theme="dark"] .meal-pick-produce{background:#40513b}
+:root[data-scenery="forest"][data-theme="dark"] .meal-pick-starch{background:#65533d}
+:root[data-scenery="forest"][data-theme="dark"] .home-care-grid .care-counter[data-care-alert="soon"],:root[data-scenery="forest"][data-theme="dark"] .fold-grid .fold-toggle[data-care-alert="soon"]{background:var(--alert-bg);border-color:var(--alert-border)}
+:root[data-scenery="forest"][data-theme="dark"] .home-care-grid .care-counter[data-care-alert="due"],:root[data-scenery="forest"][data-theme="dark"] .fold-grid .fold-toggle[data-care-alert="due"]{background:var(--alert-bg);border-color:var(--alert-border)}
 </style></head><body><div class="shell"><header><div class="brand"><div class="brand-mark">🐾</div><div><b id="brandName">Il suo diario</b><small>Una vita da ricordare</small></div></div><div class="header-actions"><button class="btn outline" type="button" id="themeToggle" aria-label="Cambia tema">☾</button><button class="btn outline" id="settingsTop" data-nav="settings" aria-label="Impostazioni">⚙</button><button class="btn" id="addTop">＋ Registra</button></div></header><nav class="nav" id="nav" aria-label="Navigazione"></nav><main id="main"><div class="empty">Apertura del diario…</div></main></div><div class="modal" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="closeModal" aria-label="Chiudi">×</button></div><div id="dialogBody"></div></div></div><div class="toast" id="toast" hidden role="status"></div>
 <script>
 'use strict';
