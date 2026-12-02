@@ -1,4 +1,19 @@
 
+function cleanInstallName(value){return String(value||'').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,'').trim().replace(/\s+/g,' ').slice(0,70);}
+function namedManifest(name){
+ const n=cleanInstallName(name);if(!n)return null;
+ const manifest={"id":"./","name":"Amara","short_name":"Amara","lang":"it","description":"Diario personale del tuo cane","start_url":"./","scope":"./","display":"standalone","background_color":"#f3ead9","theme_color":"#f3ead9","icons":[{"src":"icon-192.svg?v=10","sizes":"192x192","type":"image/svg+xml","purpose":"any"},{"src":"icon-512.svg?v=10","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}],"share_target":{"action":"./share-inbox","method":"POST","enctype":"multipart/form-data","params":{"files":[{"name":"media","accept":["image/*","video/*"]}]}}};
+ const q='appName='+encodeURIComponent(n);
+ manifest.name=n;manifest.short_name=n;manifest.start_url='./?'+q;
+ manifest.share_target.action='./share-inbox?'+q;
+ return manifest;
+}
+function namedManifestResponse(name){
+ const data=namedManifest(name);
+ return data?new Response(JSON.stringify(data),{headers:{'Content-Type':'application/manifest+json; charset=utf-8','Cache-Control':'no-store'}}):new Response('Invalid name',{status:400});
+}
+
+
 function saveSharedFiles(row){
  return new Promise((resolve,reject)=>{
   const r=indexedDB.open('amara-share-inbox-v1',1);
@@ -12,19 +27,20 @@ function saveSharedFiles(row){
  });
 }
 async function receiveSharedFiles(request){
+ const name=cleanInstallName(new URL(request.url).searchParams.get('appName'));const suffix=name?'&appName='+encodeURIComponent(name):'';
  try{
   const form=await request.formData();
   const files=form.getAll('media').filter(f=>f instanceof Blob&&f.size&&/^(image|video)\//.test(f.type));
-  if(!files.length)return Response.redirect(new URL('index.html?shareError=empty',BASE).href,303);
+  if(!files.length)return Response.redirect(new URL('index.html?shareError=empty'+suffix,BASE).href,303);
   const id=crypto.randomUUID();
   await saveSharedFiles({id,files,createdAt:Date.now()});
-  return Response.redirect(new URL('index.html?shared='+encodeURIComponent(id),BASE).href,303);
- }catch(e){return Response.redirect(new URL('index.html?shareError=failed',BASE).href,303);}
+  return Response.redirect(new URL('index.html?shared='+encodeURIComponent(id)+suffix,BASE).href,303);
+ }catch(e){return Response.redirect(new URL('index.html?shareError=failed'+suffix,BASE).href,303);}
 }
 
-const CACHE='amara-shell-v45';
+const CACHE='amara-shell-v46';
 const BASE=new URL('./',self.location.href);
 const FILES=['./','index.html','manifest.webmanifest?v=12','icon-192.svg?v=10','icon-512.svg?v=10'].map(p=>new URL(p,BASE).href);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('amara-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
-self.addEventListener('fetch',event=>{const request=event.request;const url=new URL(request.url);if(request.method==='POST'&&url.origin===BASE.origin&&url.pathname===new URL('share-inbox',BASE).pathname){event.respondWith(receiveSharedFiles(request));return;}if(request.method!=='GET'||url.origin!==BASE.origin||!url.pathname.startsWith(BASE.pathname))return;if(request.mode==='navigate'){event.respondWith(fetch(new Request(request,{cache:'no-cache'})).then(response=>{if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(new URL('index.html',BASE).href,copy)));}return response;}).catch(()=>caches.match(new URL('index.html',BASE).href)));return;}if(!FILES.includes(url.href))return;event.respondWith(fetch(new Request(request,{cache:'no-cache'})).then(response=>{if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(request,copy)));}return response;}).catch(()=>caches.match(request)));});
+self.addEventListener('fetch',event=>{const request=event.request;const url=new URL(request.url);if(request.method==='GET'&&url.origin===BASE.origin&&url.pathname===new URL('manifest.webmanifest',BASE).pathname&&url.searchParams.has('appName')){event.respondWith(Promise.resolve(namedManifestResponse(url.searchParams.get('appName'))));return;}if(request.method==='POST'&&url.origin===BASE.origin&&url.pathname===new URL('share-inbox',BASE).pathname){event.respondWith(receiveSharedFiles(request));return;}if(request.method!=='GET'||url.origin!==BASE.origin||!url.pathname.startsWith(BASE.pathname))return;if(request.mode==='navigate'){event.respondWith(fetch(new Request(request,{cache:'no-cache'})).then(response=>{if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(new URL('index.html',BASE).href,copy)));}return response;}).catch(()=>caches.match(new URL('index.html',BASE).href)));return;}if(!FILES.includes(url.href))return;event.respondWith(fetch(new Request(request,{cache:'no-cache'})).then(response=>{if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(request,copy)));}return response;}).catch(()=>caches.match(request)));});
