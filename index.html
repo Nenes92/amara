@@ -1326,19 +1326,43 @@ function doseGraphKind(name){
  if(/antiparass|advantix|frontline|bravecto|simparica|nexgard|zecc|pulci|seresto/.test(n))return 'parasite';
  return 'other';
 }
-function doseGraphCatalog(rows){
- const names=[...new Set(rows.filter(e=>e.type==='dose').map(doseGraphName))].sort((a,b)=>a.localeCompare(b,'it'));
+function doseGraphNameFor(e,programs=plans){
+ const plan=e.planId&&programs.find(p=>p.id===e.planId);
+ return plan?.name?.trim()||doseGraphName(e);
+}
+function doseInRange(e,from,to){
+ const at=Date.parse(e.at);if(e.type!=='dose'||!Number.isFinite(at))return false;
+ const day=careDayKey(at);return (!from||day>=from)&&(!to||day<=to);
+}
+function doseGraphCatalog(rows,programs=[]){
+ const names=[...new Set([...rows.filter(e=>e.type==='dose').map(e=>doseGraphNameFor(e,programs)),...programs.filter(p=>p.active&&careInterval(p)).map(p=>String(p.name||'').trim()).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'it'));
  const kinds=names.map(doseGraphKind),catalog=new Map();let other=0;
+ const colors=['#8ba56c','#d6a268','#95c5d9','#d291ad','#b6a2dc','#78b7a2','#d8bc6c','#b99582'];
  names.forEach((name,i)=>{
   const kind=kinds[i],ambiguous=kind!=='other'&&kinds.filter(k=>k===kind).length>1;
-  catalog.set(name,{name,kind,code:kind==='other'||ambiguous?'M'+(++other):''});
+  catalog.set(name,{name,kind,code:kind==='other'||ambiguous?'M'+(++other):'',color:colors[i%colors.length]});
  });
  return catalog;
 }
-function doseGraphGroups(rows,catalog){
+// Expected doses are computed from the available active program and the care day (02:00–02:00).
+function doseGraphExpectations(bucket,programs,programRows,now=Date.now()){
+ const expected=new Map();
+ for(let day=new Date(bucket.from+'T12:00:00');dayKey(day)<=bucket.to&&dayKey(day)<=careDayKey(now);day=dayShift(1,day)){
+  const first=careDayStart(day).getTime(),last=Math.min(now,careDayEnd(day).getTime()-1);
+  for(const p of programs){
+   const end=p.end?careDayEnd(Date.parse(p.end+'T12:00:00')).getTime()-1:Infinity;
+   if(!p.active||!p.name?.trim()||!careInterval(p)||end<first)continue;
+   const state=careState(p,Math.min(last,end),programRows.get(p.id)||[]);
+   if(!state||!state.started)continue;
+   const name=p.name.trim();expected.set(name,(expected.get(name)||0)+state.todayTotal);
+  }
+ }
+ return expected;
+}
+function doseGraphGroups(rows,catalog,expected=new Map(),programs=plans){
  const counts=new Map();
- for(const e of rows)if(e.type==='dose'){const name=doseGraphName(e);counts.set(name,(counts.get(name)||0)+1);}
- return [...catalog.values()].filter(g=>counts.has(g.name)).map(g=>({...g,count:counts.get(g.name)}));
+ for(const e of rows)if(e.type==='dose'){const name=doseGraphNameFor(e,programs);counts.set(name,(counts.get(name)||0)+1);}
+ return [...catalog.values()].map(g=>({...g,count:counts.get(g.name)||0,target:expected.get(g.name)||0})).filter(g=>g.count>0||g.target>0);
 }
 function doseGraphIcon(group,x,y,size){
  const {kind,name,code}=group;
@@ -1362,7 +1386,7 @@ function doseGraphMarker(d){
 function doseGraphLegend(points){
  const totals=new Map();for(const d of points)for(const g of d.doseGroups||[]){const old=totals.get(g.name);totals.set(g.name,{...g,count:(old?.count||0)+g.count});}
  if(!totals.size)return '';
- return `<div class="dose-graph-legend" aria-label="Prodotti somministrati">${[...totals.values()].sort((a,b)=>a.name.localeCompare(b.name,'it')).map(g=>`<span><svg viewBox="0 0 24 24" aria-hidden="true">${doseGraphIcon(g,12,12,22)}</svg><span>${esc(g.name)}</span></span>`).join('')}</div>`;
+ return `<div class="dose-graph-legend" aria-label="Prodotti e somministrazioni previste">${[...totals.values()].sort((a,b)=>a.name.localeCompare(b.name,'it')).map(g=>`<span><svg viewBox="0 0 24 24" aria-hidden="true">${doseGraphIcon(g,12,12,22)}</svg><span>${esc(g.name)}</span></span>`).join('')}</div>`;
 }
 function graphActivityIcon(key,x,y,size=19){
  const types={walks:'walk',poops:'poop',pees:'pee',snacks:'snack'};
@@ -1398,8 +1422,8 @@ function routineMarkerArt(key,x,y,size,value,state,art,probable=0){
 
 function graphPoint(d,key,x,y,size,art){
  if(!d.eventId&&(!d.from||!d.to))return art;
- const label=(metricNames[key]||'Peso')+' · '+d.label+': '+statFmt(d.value)+(key==='poops'&&d.probablePoops?' · di cui '+d.probablePoops+' incerte':'');
- return `<g class="graph-point" data-stat-point="${esc(key)}" data-from="${esc(d.from||'')}" data-to="${esc(d.to||'')}" data-point-id="${esc(d.eventId||'')}" role="button" tabindex="0" aria-label="${esc(label)}"><circle class="graph-point-hit" cx="${x}" cy="${y}" r="${size/2+2}"/>${art}</g>`;
+ const label=(d.doseProduct||metricNames[key]||'Peso')+' · '+d.label+': '+(d.graphMissing?'Non registrata · '+statFmt(d.graphActual??0)+'/'+statFmt(d.graphTarget):statFmt(d.value))+(key==='poops'&&d.probablePoops?' · di cui '+d.probablePoops+' incerte':'');
+ return `<g class="graph-point" data-stat-point="${esc(key)}" data-from="${esc(d.from||'')}" data-to="${esc(d.to||'')}" data-point-id="${esc(d.eventId||'')}" ${d.doseProduct?`data-dose-product="${esc(d.doseProduct)}"`:''} ${d.graphTarget!==undefined?`data-graph-target="${esc(d.graphTarget)}" data-graph-actual="${esc(d.graphActual??d.value)}"`:''} ${d.graphMissing?'data-graph-missing="true"':''} role="button" tabindex="0" aria-label="${esc(label)}"><circle class="graph-point-hit" cx="${x}" cy="${y}" r="${size/2+2}"/>${art}</g>`;
 }
 function statPointRows(key,rows){
  return rows.filter(e=>{const d=e.data||{};switch(key){
@@ -1424,7 +1448,9 @@ function graphMiniLines(d){
   return e?[statFmt(num(e.data?.kg))+' kg']:[];
  }
  if(!d.from||!d.to||!Object.prototype.hasOwnProperty.call(metricNames,key))return [];
- const all=events.filter(e=>inRange(e,d.from,d.to)),rows=statPointRows(key,all),m=metrics(all),v=m[key];
+ const all=key==='doses'?events.filter(e=>doseInRange(e,d.from,d.to)):events.filter(e=>inRange(e,d.from,d.to)),rows=statPointRows(key,all),m=metrics(all),v=m[key];
+ if(d.doseProduct){const actual=rows.filter(e=>doseGraphNameFor(e)===d.doseProduct).length,target=Number(d.graphTarget)||0;return [d.doseProduct,actual+' '+(actual===1?'dose registrata':'dosi registrate')+(target?' / '+target+' previste':''),...(target>actual?[target-actual+' non registrate']:[])];}
+ if(d.graphMissing&&d.graphTarget)return [metricNames[key],statFmt(Number(d.graphActual)||0)+' / '+d.graphTarget+' di riferimento',statFmt(Math.max(0,Number(d.graphTarget)-(Number(d.graphActual)||0)))+' non registrate'];
  const grouped=new Map();
  function add(name,n=1){grouped.set(name,(grouped.get(name)||0)+n);}
  function count(n,one,many){return statFmt(n)+' '+(n===1?one:many);}
@@ -1514,8 +1540,8 @@ function showStatPoint(d){
  const key=d.statPoint;
  if(key==='weight'){if(d.pointId)showEvent(d.pointId);return;}
  if(!d.from||!d.to||!Object.prototype.hasOwnProperty.call(metricNames,key))return;
- const all=events.filter(e=>inRange(e,d.from,d.to)),rows=statPointRows(key,all).slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
- const value=metrics(all)[key],unit=['cost','kibbleCost'].includes(key)?' €':key==='kibbleKg'?' kg':key==='distance'?' km':'';
+ const all=key==='doses'?events.filter(e=>doseInRange(e,d.from,d.to)):events.filter(e=>inRange(e,d.from,d.to)),rows=statPointRows(key,all).filter(e=>!d.doseProduct||doseGraphNameFor(e)===d.doseProduct).slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+ const value=d.doseProduct?rows.length:metrics(all)[key],unit=['cost','kibbleCost'].includes(key)?' €':key==='kibbleKg'?' kg':key==='distance'?' km':'';
  const fmtDay=s=>new Date(s+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
  const period=fmtDay(d.from)+(d.from!==d.to?' – '+fmtDay(d.to):'');
  const grouped=new Map();
@@ -1533,7 +1559,7 @@ function showStatPoint(d){
  }).join('');
  const probable=key==='poops'?metrics(all).probablePoops:0;
  const total=key==='cost'||key==='kibbleCost'?money(value):statFmt(value)+unit+(probable?' (di cui '+probable+' inc.)':'');
- modal(metricNames[key],`<div class="muted">${esc(period)}</div><div class="detail-line"><small>Totale del periodo</small><b>${esc(total)}</b></div>${groups}${rows.length?`<div class="graph-detail-list">${details}</div><p class="muted">Tocca una registrazione per aprire i dettagli originali.</p>`:empty('Nessuna registrazione corrispondente in questo periodo.','📖')}`);
+ modal(d.doseProduct||metricNames[key],`<div class="muted">${esc(period)}</div><div class="detail-line"><small>Totale del periodo</small><b>${esc(total)}</b></div>${d.graphTarget?`<div class="detail-line"><small>${key==='doses'?'Dosi previste':'Riferimento minimo'}</small>${esc(d.graphTarget)} · ${Math.max(0,Number(d.graphTarget)-value)} non registrate</div>`:''}${groups}${rows.length?`<div class="graph-detail-list">${details}</div><p class="muted">Tocca una registrazione per aprire i dettagli originali.</p>`:empty('Nessuna registrazione corrispondente in questo periodo.','📖')}`);
 }
 
 function graphSymbolMarker(d,key,size=19,state=''){
@@ -1622,77 +1648,118 @@ const overviewLanes=[
  {key:'pees',label:'Pipì',icon:'💧',color:'water',dash:'2 4'},
  {key:'meals',label:'Pasti',icon:'',color:'honey',dash:'8 4 2 4'}
 ];
-function overviewGroups(m,meal,daily=false){
- const groups=new Map();
- for(const lane of overviewLanes){
-  const value=Number(m[lane.key]||0);
-  if(!Number.isFinite(value)||value<0)continue;
-  if(!groups.has(value))groups.set(value,[]);
-  const probable=lane.key==='poops'?Number(m.probablePoops)||0:0;
-  groups.get(value).push({...lane,probable,state:probable>0&&value>0?'good':daily?graphRoutineState(lane.key,value,meal.yesterdayPoops):'',extras:lane.key==='meals'&&value>0?(meal.extras||[]):[],extraCounts:lane.key==='meals'?(meal.extraCounts||{}):{},legacy:lane.key==='meals'&&meal.mealLegacy&&!meal.mealBase});
+const routinePlaceholderTargets={walks:3,poops:1,pees:1,meals:2};
+// Keep dense / long periods readable with a counted symbol for exceptionally large quantities.
+function graphUnits(n,make){
+ const count=Math.max(0,Math.ceil(Number(n)||0));
+ if(count>12)return [{...make(0),multiplicity:count}];
+ return Array.from({length:count},(_,i)=>make(i));
+}
+function markerClusterLayout(items,maxW=52,maxH=48){
+ const n=items.length;if(!n)return {size:0,width:0,height:0,items:[]};
+ const cols=Math.min(4,Math.max(1,Math.ceil(Math.sqrt(n)))),rows=Math.ceil(n/cols),gap=n===1?0:3;
+ const size=Math.max(.5,Math.min(n===1?36:n===2?25:23,(maxW-(cols-1)*gap)/cols,(maxH-(rows-1)*gap)/rows)),pitch=size+gap;
+ return {size,width:cols*size+(cols-1)*gap,height:rows*size+(rows-1)*gap,items:items.map((item,i)=>{const r=Math.floor(i/cols),rowCount=Math.min(cols,n-r*cols);return {...item,x:(i%cols-(rowCount-1)/2)*pitch,y:(r-(rows-1)/2)*pitch};})};
+}
+function graphMultiplicity(n,x,y,size){
+ if(!n||n<=1)return '';
+ const bw=Math.max(12,String(n).length*5+9),scale=Math.min(1,size/23);
+ return `<g transform="translate(${x+size*.22} ${y+size*.27}) scale(${scale})"><rect class="dose-count-badge" x="${-bw/2}" y="-6" width="${bw}" height="12" rx="6"/><text class="dose-count-text" x="0" y="3" text-anchor="middle">×${n}</text></g>`;
+}
+function overviewGroups(m,meal,daily=false,lanes=overviewLanes){
+ const groups=new Map(),add=(v,items)=>{if(!items.length)return;if(!groups.has(v))groups.set(v,[]);groups.get(v).push(...items);};
+ for(const lane of lanes){
+  const value=Number(m[lane.key]||0);if(!Number.isFinite(value)||value<0)continue;
+  const probable=lane.key==='poops'?Number(m.probablePoops)||0:0,state=probable>0&&value>0?'good':daily?graphRoutineState(lane.key,value,meal.yesterdayPoops):'';
+  const extras=lane.key==='meals'&&value>0?(meal.extras||[]):[],target=daily?routinePlaceholderTargets[lane.key]:0;
+  const base={...lane,state,actual:value,target,extras,legacy:lane.key==='meals'&&meal.mealLegacy&&!meal.mealBase};
+  if(daily){
+   add(value,graphUnits(value,i=>{const item=lane.key==='meals'?meal.mealItems?.[i]:null;return {...base,probable:lane.key==='poops'&&i<probable?1:0,extras:item?item.extras:extras,legacy:item?item.legacy:base.legacy};}));
+   add(0,graphUnits(Math.max(0,target-value),()=>({...base,missing:true,probable:0,extras:[],legacy:false})));
+  }else if(value>0)add(value,[{...base,probable,extraCounts:meal.extraCounts||{}}]);
  }
  return [...groups].sort((a,b)=>a[0]-b[0]);
 }
-
-
-function overviewClusterLayout(group){
- const all=group.filter(l=>l.key!=='meals').map(l=>({lane:l}));
- const meal=group.find(l=>l.key==='meals');
- if(meal)all.push({lane:meal});
- const n=all.length,nominal=n===1?36:n===2?25:22,gap=n===2?3:4;
- const rows=n<=2?[all]:[all.slice(0,2),all.slice(2)];
- const columns=Math.max(...rows.map(r=>r.length)),size=Math.min(nominal,(52-(columns-1)*gap)/columns,(48-(rows.length-1)*gap)/rows.length),pitch=size+gap;
- const height=rows.length*size+(rows.length-1)*gap,width=columns*size+(columns-1)*gap;
- return {size,width,height,items:rows.flatMap((row,r)=>row.map((item,i)=>({...item,x:(i-(row.length-1)/2)*pitch,y:(r-(rows.length-1)/2)*pitch})))};
-}
 function overviewCluster(group,value,x,y,bucket,maxWidth=52,maxHeight=48){
- const label=bucket.label;
- if(value===0&&!group.some(l=>l.state))return '';
- const caption=label+' · '+group.map(l=>l.label+': '+value+(l.extras.length?' ('+l.extras.map(k=>mealExtras[k].label+(l.extraCounts[k]>1?' ×'+l.extraCounts[k]:'')).join(', ')+')':'')).join(' · ');
- const layout=overviewClusterLayout(group),factor=Math.min(1,maxWidth/layout.width,maxHeight/layout.height);
- return `<g class="overview-cluster"><title>${esc(caption)}</title><g transform="translate(${x} ${y}) scale(${factor})">${layout.items.map(item=>{
-  const {x:cx,y:cy,lane}=item,s=layout.size;
-  const artSize=lane.state?s*.72:s;
+ const layout=markerClusterLayout(group,maxWidth,maxHeight);
+ return `<g class="overview-cluster"><g transform="translate(${x} ${y})">${layout.items.map(lane=>{
+  const {x:cx,y:cy}=lane,s=layout.size,artSize=lane.state?s*.72:s;
   const art=lane.key==='meals'?mealComposite(cx,cy,artSize,lane.extras,lane.legacy):graphActivityIcon(lane.key,cx,cy,Math.min(artSize,26));
-  return graphPoint({...bucket,value,probablePoops:lane.probable},lane.key,cx,cy,s,routineMarkerArt(lane.key,cx,cy,s,value,lane.state,art,lane.probable));
+  const ringValue=lane.missing?0:(lane.target&&!lane.multiplicity?1:value);
+  const marker=routineMarkerArt(lane.key,cx,cy,s,ringValue,lane.state,art,lane.probable);
+  const metadata={...bucket,value,probablePoops:lane.missing?0:lane.probable,graphTarget:lane.target||undefined,graphActual:lane.actual,graphMissing:lane.missing};
+  return graphPoint(metadata,lane.key,cx,cy,s,marker+graphMultiplicity(lane.multiplicity,cx,cy,s));
  }).join('')}</g></g>`;
 }
-function overviewChart(buckets,bucketMetrics,series){
+function overviewChart(buckets,bucketMetrics,series,singleKey=null){
+ const lanes=singleKey?overviewLanes.filter(l=>l.key===singleKey):overviewLanes;
  if(!buckets.length)return empty('Nessun dato da mostrare.','📈');
  const grouped=buckets.some(b=>b.from!==b.to),n=buckets.length,futureDay=tomorrowAxisDay(buckets),axisCount=n+(futureDay?1:0),visibleSlots=futureDay?8:7,L=29,R=8,spacing=grouped?82:55,W=L+R+Math.max(visibleSlots,axisCount)*spacing,dx=(W-L-R)/Math.max(visibleSlots,axisCount);
- const targets=grouped?[]:[3,2],max=Math.max(1,...targets,...bucketMetrics.flatMap(m=>overviewLanes.map(l=>Number(m[l.key])||0)));
+ const targets=grouped?[]:singleKey?[routineGraphTargets[singleKey]]:[3,2],max=Math.max(1,...targets,...bucketMetrics.flatMap(m=>lanes.map(l=>Number(m[l.key])||0)));
  const tickStep=Math.max(1,Math.ceil(max/8)),upper=Math.ceil(max/tickStep)*tickStep,T=30,B=39,plotH=Math.max(250,upper/tickStep*54),base=T+plotH,H=base+B;
  const x=i=>L+dx*(i+.5),y=v=>base-v/upper*plotH;
  const ticks=Array.from({length:upper/tickStep+1},(_,i)=>i*tickStep);
- const defs=overviewLanes.map(l=>`<linearGradient id="overview-grad-${l.key}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--stat-${l.color})" stop-opacity=".12"/><stop offset="1" stop-color="var(--stat-${l.color})" stop-opacity=".01"/></linearGradient>`).join('');
- const curves=overviewLanes.map(lane=>{const points=bucketMetrics.map((m,i)=>({x:x(i),y:y(Number(m[lane.key]||0))}));return {lane,points,path:curvePath(points)};});
+ const defs=lanes.map(l=>`<linearGradient id="overview-grad-${l.key}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--stat-${l.color})" stop-opacity=".12"/><stop offset="1" stop-color="var(--stat-${l.color})" stop-opacity=".01"/></linearGradient>`).join('');
+ const curves=lanes.map(lane=>{const points=bucketMetrics.map((m,i)=>({x:x(i),y:y(Number(m[lane.key]||0))}));return {lane,points,path:curvePath(points)};});
  const areas=curves.filter(c=>c.points.length>1).map(({lane,points,path})=>`<path d="${path} L ${points[points.length-1].x} ${base} L ${points[0].x} ${base} Z" fill="url(#overview-grad-${lane.key})"/>`).join('');
  const lines=curves.filter(c=>c.points.length>1).map(({lane,path})=>`<path class="overview-line" d="${path}" stroke="var(--stat-${lane.color})" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9"/>`).join('');
  const clusters=bucketMetrics.map((m,i)=>{
-  const groups=overviewGroups(m,series[i],!grouped).filter(([v])=>v>0||!grouped);
+  const groups=overviewGroups(m,series[i],!grouped&&buckets[i].from<=dayKey(),lanes);
   return groups.map(([v,g],j)=>{
    const previous=j>0?Math.abs(y(v)-y(groups[j-1][0])):Infinity,next=j+1<groups.length?Math.abs(y(v)-y(groups[j+1][0])):Infinity;
    const safeHeight=Math.max(.5,Math.min(48,previous-4,next-4));
    return overviewCluster(g,v,x(i),y(v),buckets[i],dx-3,safeHeight);
   }).join('');
  }).join('');
- const means=overviewLanes.map(l=>`<span class="overview-mean">${l.key==='meals'?kibbleIcon():l.icon} <b>${esc(statFmt(bucketMetrics.reduce((a,m)=>a+(m[l.key]||0),0)/Math.max(1,calendarDays(buckets[0].from,buckets[n-1].to)+1)))}</b></span>`).join('');
- const legend=overviewLanes.map(l=>`<span class="overview-legend-item">${l.key==='meals'?kibbleIcon():l.icon} ${esc(l.label)}</span>`).join('');
- return `<div class="overview-chart"><div class="overview-legend">${legend}</div>${routineTargetLegend(targets)}<div class="curve-scroll overview-scroll"><svg class="overview-svg overview-combined" style="width:${Math.max(100,W/(L+R+visibleSlots*spacing)*100)}%;max-width:none" viewBox="0 0 ${W} ${H}" role="group" aria-label="Riepilogo: quattro attività su un unico grafico, raggruppate per data e numero"><defs>${defs}</defs>${ticks.map(v=>`<line class="curve-grid" x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}"/><text class="overview-axis" x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}${buckets.map((b,i)=>`<line class="overview-day-grid" x1="${x(i)}" y1="${T-13}" x2="${x(i)}" y2="${base}"/>`).join('')}${areas}${routineTargetLines(targets,y,L,W-R)}${lines}${clusters}${buckets.map((b,i)=>`<text class="overview-date" x="${x(i)}" y="${base+28}" text-anchor="middle"><title>${esc(b.label)}</title>${esc(grouped?b.label:series[i].short)}</text>`).join('')}${futureAxisMarkup(futureDay,x(n),T-13,base,base+28,'overview')}</svg></div><div class="graph-point-hint">Tocca per un riepilogo · Tieni premuto per i dettagli</div><div class="stats-average overview-averages"><span>Media giornaliera</span>${means}</div></div>`;
+ const means=lanes.map(l=>`<span class="overview-mean">${l.key==='meals'?kibbleIcon():l.icon} <b>${esc(statFmt(bucketMetrics.reduce((a,m)=>a+(m[l.key]||0),0)/Math.max(1,calendarDays(buckets[0].from,buckets[n-1].to)+1)))}</b></span>`).join('');
+ const legend=lanes.map(l=>`<span class="overview-legend-item">${l.key==='meals'?kibbleIcon():l.icon} ${esc(l.label)}</span>`).join('');
+ return `<div class="overview-chart"><div class="overview-legend">${legend}</div>${routineTargetLegend(targets,singleKey||'overview')}<div class="curve-scroll overview-scroll"><svg class="overview-svg overview-combined" style="width:${Math.max(100,W/(L+R+visibleSlots*spacing)*100)}%;max-width:none" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(singleKey?metricNames[singleKey]:'Riepilogo giornaliero')} per data e numero"><defs>${defs}</defs>${ticks.map(v=>`<line class="curve-grid" x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}"/><text class="overview-axis" x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}${buckets.map((b,i)=>`<line class="overview-day-grid" x1="${x(i)}" y1="${T-13}" x2="${x(i)}" y2="${base}"/>`).join('')}${areas}${routineTargetLines(targets,y,L,W-R)}${lines}${clusters}${buckets.map((b,i)=>`<text class="overview-date" x="${x(i)}" y="${base+28}" text-anchor="middle"><title>${esc(b.label)}</title>${esc(grouped?b.label:series[i].short)}</text>`).join('')}${futureAxisMarkup(futureDay,x(n),T-13,base,base+28,'overview')}</svg></div><div class="graph-point-hint">Tocca per un riepilogo · Tieni premuto per i dettagli</div>${singleKey?'':`<div class="stats-average overview-averages"><span>Media giornaliera</span>${means}</div>`}<div class="tagline">Simboli attenuati e tratteggiati a 0 = riferimenti minimi non registrati.</div></div>`;
+}
+function doseTimelineChart(series){
+ const points=series.filter(d=>d.from<=careDayKey());if(!points.length)return empty('Nessun dato nel periodo.','🌸');
+ const products=new Map();for(const d of points)for(const g of d.doseGroups)products.set(g.name,g);
+ const max=Math.max(1,...points.flatMap(d=>d.doseGroups.map(g=>g.count))),step=Math.max(1,Math.ceil(max/7)),upper=Math.ceil(max/step)*step;
+ const n=points.length,day=careDayKey(),future=points[n-1].to===day&&points.every(d=>d.from===d.to)?{date:dayKey(dayShift(1,new Date(day+'T12:00:00'))),label:dayShift(1,new Date(day+'T12:00:00')).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}:null;
+ const slots=Math.max(7,n+(future?1:0)),spacing=76,L=29,R=9,W=L+R+slots*spacing,T=34,B=48,plotH=Math.max(260,upper/step*58),base=T+plotH,H=base+B,x=i=>L+spacing*(i+.5),y=v=>base-v/upper*plotH;
+ const lines=[...products.values()].map(g=>{let segments=[],segment=[];for(let i=0;i<n;i++){const item=points[i].doseGroups.find(v=>v.name===g.name);if(item)segment.push({x:x(i),y:y(item.count)});else if(segment.length){segments.push(segment);segment=[];}}if(segment.length)segments.push(segment);return segments.filter(p=>p.length>1).map(p=>`<path class="overview-line" data-dose-line="${esc(g.name)}" d="${curvePath(p)}" stroke="${g.color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".8"/>`).join('');}).join('');
+ const clusters=points.map((d,i)=>{
+  const levels=new Map(),add=(v,items)=>{if(!items.length)return;if(!levels.has(v))levels.set(v,[]);levels.get(v).push(...items);};
+  for(const g of d.doseGroups){
+   add(g.count,graphUnits(g.count,()=>({...g,missing:false})));
+   add(0,graphUnits(Math.max(0,g.target-g.count),()=>({...g,missing:true})));
+  }
+  const groups=[...levels].sort((a,b)=>a[0]-b[0]);
+  return groups.map(([v,items],j)=>{
+   const previous=j?Math.abs(y(v)-y(groups[j-1][0])):Infinity,next=j+1<groups.length?Math.abs(y(v)-y(groups[j+1][0])):Infinity;
+   const layout=markerClusterLayout(items,spacing-5,Math.min(60,previous-4,next-4));
+   return `<g class="dose-level" transform="translate(${x(i)} ${y(v)})">${layout.items.map(g=>{
+    const size=layout.size,cx=g.x,cy=g.y,art=doseGraphIcon(g,cx,cy,size*.76);
+    const marker=`<g data-dose-count="${g.count}" data-dose-missing="${g.missing?'true':'false'}"><circle cx="${cx}" cy="${cy}" r="${size*.46}" fill="var(--paper)" stroke="${g.missing?'var(--muted)':g.color}" stroke-width="1.25" ${g.missing?'stroke-dasharray="2 2"':''}/><g opacity="${g.missing?.42:1}">${art}</g>${graphMultiplicity(g.multiplicity,cx,cy,size)}</g>`;
+    return graphPoint({...d,value:v,doseProduct:g.name,graphTarget:g.target,graphActual:g.count,graphMissing:g.missing},'doses',cx,cy,size,marker);
+   }).join('')}</g>`;
+  }).join('');
+ }).join('');
+ return `<div class="overview-chart stat-rose">${doseGraphLegend(points)}<div class="curve-scroll overview-scroll"><svg class="overview-svg overview-combined" style="width:${Math.max(100,W/(L+R+7*spacing)*100)}%;min-width:${Math.min(W,420)}px;max-width:none" viewBox="0 0 ${W} ${H}" role="group" aria-label="Somministrazioni per prodotto e quantità"><defs></defs>${Array.from({length:upper/step+1},(_,i)=>{const v=i*step;return `<line class="curve-grid" x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}"/><text class="overview-axis" x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;}).join('')}${points.map((d,i)=>`<line class="overview-day-grid" x1="${x(i)}" y1="${T-13}" x2="${x(i)}" y2="${base}"/>`).join('')}${lines}${clusters}${points.map((d,i)=>`<text class="overview-date" x="${x(i)}" y="${base+39}" text-anchor="middle"><title>${esc(d.label)}</title>${esc(d.from===d.to?d.short:d.label)}</text>`).join('')}${futureAxisMarkup(future,x(n),T-13,base,base+39,'overview')}</svg></div><div class="graph-point-hint">Tocca per un riepilogo · Tieni premuto per i dettagli</div><div class="tagline">A zero: dosi non registrate, previste secondo i programmi di cura disponibili. Ogni prodotto ha la propria curva · Giornata dalle 02:00 alle 02:00.</div><details class="curve-data"><summary>Valori del grafico per prodotto</summary><div class="table-wrap"><table><thead><tr><th>Periodo / prodotto</th><th class="num">Registrate</th><th class="num">Previste</th></tr></thead><tbody>${points.flatMap(d=>d.doseGroups.map(g=>`<tr><td>${esc(d.label)} · ${esc(g.name)}</td><td class="num">${g.count}</td><td class="num">${g.target||'—'}</td></tr>`)).join('')}</tbody></table></div></details></div>`;
+}
+function routineStatValues(series,key){
+ const vals=series.map(d=>d.value);if(!vals.length)return '';
+ return `${key==='meals'?'<div class="meal-graph-totals">'+['wet','produce','starch'].map(k=>'<span>'+mealExtras[k].icon+' '+series.reduce((n,d)=>n+(d.extraCounts?.[k]||0),0)+'</span>').join('')+'</div>':''}<div class="curve-values"><span>Ultimo <b>${esc(statFmt(vals[vals.length-1]))}</b></span><span>Min <b>${esc(statFmt(Math.min(...vals)))}</b></span><span>Max <b>${esc(statFmt(Math.max(...vals)))}</b></span></div><details class="curve-data"><summary>Valori del grafico</summary><div class="table-wrap"><table><thead><tr><th>Periodo / data</th><th class="num">Valore</th></tr></thead><tbody>${series.map(d=>`<tr><td>${esc(d.label)}</td><td class="num">${esc(statFmt(d.value))}</td></tr>`).join('')}</tbody></table></div></details>`;
 }
 function renderStats(){
  if(['mealKibble','mealWet','mealRice','mealPasta','extraWet','extraStarch','extraProduce'].includes(statsFilter.metric))statsFilter.metric='meals';
  if(!Object.prototype.hasOwnProperty.call(metricNames,statsFilter.metric))statsFilter.metric='overview';
- const f=statsFilter,list=events.filter(e=>inRange(e,f.from,f.to)),m=metrics(list),b=dateBuckets(f.from,f.to,f.metric==='meals'||f.metric==='overview'),days=Math.max(1,Math.round((new Date(f.to+'T12:00:00')-new Date(f.from+'T12:00:00'))/86400000)+1),stools={};
- const bucketMetrics=b.map(x=>metrics(list.filter(e=>inRange(e,x.from,x.to))));
+ const f=statsFilter,list=events.filter(e=>inRange(e,f.from,f.to)),m=metrics(list),b=dateBuckets(f.from,f.to,['overview','doses','walks','poops','pees','meals'].includes(f.metric)),days=Math.max(1,Math.round((new Date(f.to+'T12:00:00')-new Date(f.from+'T12:00:00'))/86400000)+1),stools={};
+ const dosesInFilter=events.filter(e=>doseInRange(e,f.from,f.to));m.doses=dosesInFilter.length;
+ const bucketMetrics=b.map(x=>({...metrics(list.filter(e=>inRange(e,x.from,x.to))),doses:dosesInFilter.filter(e=>doseInRange(e,x.from,x.to)).length}));
  for(const e of list){const d=e.data||{};if((e.type==='poop'||e.type==='walk'&&num(d.poop)>0)&&d.stool&&d.stool!=='Non osservata')stools[d.stool]=(stools[d.stool]||0)+1;}
  const {weights,series:weightSeries,timeline:weightTimeline}=weightHistory(events,profile);
  const types=Object.keys(C).map(k=>({label:C[k].label,icon:k==='meal'?kibbleIcon():C[k].icon,value:list.filter(e=>e.type===k).length})).filter(x=>x.value>0);
  const unit=['cost','kibbleCost'].includes(f.metric)?' €':['kibbleKg','grams','distance'].includes(f.metric)?({kibbleKg:' kg',grams:' g',distance:' km'})[f.metric]:'';
- const doseCatalog=f.metric==='doses'?doseGraphCatalog(list):new Map();
- const series=b.map((x,i)=>{const mealRows=list.filter(e=>e.type==='meal'&&inRange(e,x.from,x.to));return {doseGroups:f.metric==='doses'?doseGraphGroups(list.filter(e=>e.type==='dose'&&inRange(e,x.from,x.to)),doseCatalog):[],from:x.from,to:x.to,yesterdayPoops:x.from===x.to?yesterdayPoopCount(events,new Date(x.from+'T12:00')):null,label:x.label,short:new Date(x.from+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'short'}),value:bucketMetrics[i][f.metric],probablePoops:bucketMetrics[i].probablePoops,mealBase:mealRows.some(e=>mealKind(e)==='kibble'),mealLegacy:mealRows.length>0&&mealRows.every(e=>mealKind(e)!=='kibble'),extras:Object.keys(mealExtras).filter(k=>mealRows.some(e=>extrasOf(e).includes(k))),extraCounts:Object.fromEntries(Object.keys(mealExtras).map(k=>[k,mealRows.filter(e=>extrasOf(e).includes(k)).length]))};});
+ const doseCatalog=f.metric==='doses'?doseGraphCatalog(dosesInFilter,plans):new Map(),programRows=new Map();
+ if(f.metric==='doses')for(const e of events)if(e.planId&&['dose','parasite'].includes(e.type)){if(!programRows.has(e.planId))programRows.set(e.planId,[]);programRows.get(e.planId).push(e);}
+ const series=b.map((x,i)=>{const mealRows=list.filter(e=>e.type==='meal'&&inRange(e,x.from,x.to));return {doseGroups:f.metric==='doses'?doseGraphGroups(dosesInFilter.filter(e=>doseInRange(e,x.from,x.to)),doseCatalog,doseGraphExpectations(x,plans,programRows),plans):[],from:x.from,to:x.to,yesterdayPoops:x.from===x.to?yesterdayPoopCount(events,new Date(x.from+'T12:00')):null,label:x.label,short:new Date(x.from+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'short'}),value:bucketMetrics[i][f.metric],probablePoops:bucketMetrics[i].probablePoops,mealItems:mealRows.map(e=>({extras:extrasOf(e),legacy:mealKind(e)!=='kibble'})),mealBase:mealRows.some(e=>mealKind(e)==='kibble'),mealLegacy:mealRows.length>0&&mealRows.every(e=>mealKind(e)!=='kibble'),extras:Object.keys(mealExtras).filter(k=>mealRows.some(e=>extrasOf(e).includes(k))),extraCounts:Object.fromEntries(Object.keys(mealExtras).map(k=>[k,mealRows.filter(e=>extrasOf(e).includes(k)).length]))};});
  const estimates=list.filter(e=>e.estimated&&!e.acceptedHistory).length;
- return `<div class="stats-page"><div class="page-title stats-intro"><div><h1>Le statistiche di ${esc(profile.name||'il tuo cane')} 🐾</h1><p>Le sue abitudini, giorno dopo giorno.</p></div><span class="stats-decoration" aria-hidden="true">🌿</span></div>${estimates?`<div class="notice">${estimates} eventi indicativi nel periodo, inclusi nei totali.</div>`:''}<div class="stats-filter card"><div class="stats-dates"><label>📅 Dal<input type="date" id="sFrom" value="${esc(f.from)}"></label><label>Al<input type="date" id="sTo" value="${esc(f.to)}"></label></div><div class="stats-ranges">${[['7','7 giorni'],['30','30 giorni'],['90','90 giorni'],['all','Tutto']].map(([k,l])=>`<button class="btn small ${String(days)===k?'secondary':'outline'}" data-range="${k}">${l}</button>`).join('')}</div></div>${!b.length?'<div class="notice">Seleziona un intervallo valido.</div>':`<section class="section card stats-card"><div class="chart-heading"><h2>📈 Andamento nel tempo</h2><select id="sMetric" aria-label="Indicatore">${Object.entries(metricNames).map(([k,l])=>`<option value="${k}" ${f.metric===k?'selected':''}>${statsIcons[k]||''} ${esc(l)}</option>`).join('')}</select></div><p class="stats-chart-note">${['meals','kibbleKg'].includes(f.metric)?kibbleIcon():statsIcons[f.metric]||'📊'} ${esc(metricNames[f.metric]||'')} · ${b.length} periodi</p>${f.metric==='overview'?overviewChart(b,bucketMetrics,series):statCurve(series,{key:f.metric,unit,id:'trend',futureDay:tomorrowAxisDay(b),daily:b.every(x=>x.from===x.to)})+`<div class="stats-average">🌱 Media giornaliera <b>${esc(statFmt(m[f.metric]/days))}${esc(unit)}</b> <span>· ${days} giorni</span></div>`}${f.metric!=='overview'?'<div class="overview-return"><button class="btn outline small" data-stat-metric="overview">📊 Riepilogo giornaliero</button></div>':''}</section><div class="stats-tiles">${statTile('walks',statFmt(m.walks),'Passeggiate',counterArt('walk'))}${statTile('poops',statFmt(m.poops),m.probablePoops?'Cacche · '+m.probablePoops+' inc.':'Cacche',counterArt('poop'))}${statTile('pees',statFmt(m.pees),'Pipì',counterArt('pee'))}${statTile('meals',statFmt(m.meals),'Pasti',counterArt('meal'))}${statTile('snacks',statFmt(m.snacks),'Snack',counterArt('snack'))}${statTile('doses',statFmt(m.doses),'Somministrazioni')}${statTile('cost',money(m.cost),'Spese registrate')}${statTile('overview',days+' gg','Riepilogo giornaliero','📊')}</div><div class="section stats-more"><h2>🔎 Altri approfondimenti</h2><div class="fold-grid stats-fold-grid">${homePanel('food',kibbleIcon(),'Crocchette e acquisti',formatKg(m.kibbleKg)+' · '+money(m.kibbleCost),foodPanel(list),'stats','food')}${homePanel('meals',kibbleIcon(),'Alimentazione',m.meals+' pasti nel periodo',mealFoodPanel(list),'stats','food')}${homePanel('weight','⚖️','Peso nel tempo',weights.length?statFmt(num(weights[weights.length-1].data.kg))+' kg · '+weights.length+' pesate · Tutto':'Nessuna pesata',weights.length?statCurve(weightSeries,{key:'weight',unit:' kg',weight:true,id:'weight',timeline:weightTimeline}):empty('Registra il peso per vedere la sua curva.','⚖️'),'stats','nature')}${homePanel('stools','💩','Consistenza delle feci',Object.values(stools).reduce((a,v)=>a+v,0)+' registrazioni',`${Object.keys(stools).length?statDistribution(Object.entries(stools).map(([label,value])=>({label,value,icon:'💩'}))):empty('Nessuna consistenza registrata.','💩')}<div class="tagline">Registrazioni con consistenza indicata, non singole evacuazioni.</div>`,'stats','care')}${homePanel('categories','🌈','Eventi per categoria',m.events+' eventi',statDistribution(types),'stats','violet')}${homePanel('table','📅','Riepilogo dettagliato',b.length+' periodi · tutti i valori',`<div class="table-wrap"><table><thead><tr><th>Periodo</th><th class="num">🐾 Uscite</th><th class="num">💩 Cacche</th><th class="num">💧 Pipì</th><th class="num">${kibbleIcon()} Pasti</th><th class="num">🦴 Snack</th><th class="num">🌸 Cure</th></tr></thead><tbody>${b.map((x,i)=>{const a=bucketMetrics[i];return `<tr><td>${esc(x.label)}</td><td class="num">${a.walks}</td><td class="num">${a.knownPoop?a.poops+(a.probablePoops?' ('+a.probablePoops+' inc.)':''):'—'}</td><td class="num">${a.knownPee?a.pees:'—'}</td><td class="num">${a.meals}</td><td class="num">${a.snacks}</td><td class="num">${a.doses}</td></tr>`;}).join('')}</tbody></table></div><div class="tagline">— = nessun dato registrato. Lo zero non dimostra che un evento non sia avvenuto.</div>`,'stats','recent')}</div></div>`}</div>`;
+ return `<div class="stats-page"><div class="page-title stats-intro"><div><h1>Le statistiche di ${esc(profile.name||'il tuo cane')} 🐾</h1><p>Le sue abitudini, giorno dopo giorno.</p></div><span class="stats-decoration" aria-hidden="true">🌿</span></div>${estimates?`<div class="notice">${estimates} eventi indicativi nel periodo, inclusi nei totali.</div>`:''}<div class="stats-filter card"><div class="stats-dates"><label>📅 Dal<input type="date" id="sFrom" value="${esc(f.from)}"></label><label>Al<input type="date" id="sTo" value="${esc(f.to)}"></label></div><div class="stats-ranges">${[['7','7 giorni'],['30','30 giorni'],['90','90 giorni'],['all','Tutto']].map(([k,l])=>`<button class="btn small ${String(days)===k?'secondary':'outline'}" data-range="${k}">${l}</button>`).join('')}</div></div>${!b.length?'<div class="notice">Seleziona un intervallo valido.</div>':`<section class="section card stats-card"><div class="chart-heading"><h2>📈 Andamento nel tempo</h2><select id="sMetric" aria-label="Indicatore">${Object.entries(metricNames).map(([k,l])=>`<option value="${k}" ${f.metric===k?'selected':''}>${statsIcons[k]||''} ${esc(l)}</option>`).join('')}</select></div><p class="stats-chart-note">${['meals','kibbleKg'].includes(f.metric)?kibbleIcon():statsIcons[f.metric]||'📊'} ${esc(metricNames[f.metric]||'')} · ${b.length} periodi</p>${f.metric==='overview'?overviewChart(b,bucketMetrics,series):(f.metric==='doses'?doseTimelineChart(series):routinePlaceholderTargets[f.metric]?overviewChart(b,bucketMetrics,series,f.metric)+routineStatValues(series,f.metric):statCurve(series,{key:f.metric,unit,id:'trend',futureDay:tomorrowAxisDay(b),daily:b.every(x=>x.from===x.to)}))+`<div class="stats-average">🌱 Media giornaliera <b>${esc(statFmt(m[f.metric]/days))}${esc(unit)}</b> <span>· ${days} giorni</span></div>`}${f.metric!=='overview'?'<div class="overview-return"><button class="btn outline small" data-stat-metric="overview">📊 Riepilogo giornaliero</button></div>':''}</section><div class="stats-tiles">${statTile('walks',statFmt(m.walks),'Passeggiate',counterArt('walk'))}${statTile('poops',statFmt(m.poops),m.probablePoops?'Cacche · '+m.probablePoops+' inc.':'Cacche',counterArt('poop'))}${statTile('pees',statFmt(m.pees),'Pipì',counterArt('pee'))}${statTile('meals',statFmt(m.meals),'Pasti',counterArt('meal'))}${statTile('snacks',statFmt(m.snacks),'Snack',counterArt('snack'))}${statTile('doses',statFmt(m.doses),'Somministrazioni')}${statTile('cost',money(m.cost),'Spese registrate')}${statTile('overview',days+' gg','Riepilogo giornaliero','📊')}</div><div class="section stats-more"><h2>🔎 Altri approfondimenti</h2><div class="fold-grid stats-fold-grid">${homePanel('food',kibbleIcon(),'Crocchette e acquisti',formatKg(m.kibbleKg)+' · '+money(m.kibbleCost),foodPanel(list),'stats','food')}${homePanel('meals',kibbleIcon(),'Alimentazione',m.meals+' pasti nel periodo',mealFoodPanel(list),'stats','food')}${homePanel('weight','⚖️','Peso nel tempo',weights.length?statFmt(num(weights[weights.length-1].data.kg))+' kg · '+weights.length+' pesate · Tutto':'Nessuna pesata',weights.length?statCurve(weightSeries,{key:'weight',unit:' kg',weight:true,id:'weight',timeline:weightTimeline}):empty('Registra il peso per vedere la sua curva.','⚖️'),'stats','nature')}${homePanel('stools','💩','Consistenza delle feci',Object.values(stools).reduce((a,v)=>a+v,0)+' registrazioni',`${Object.keys(stools).length?statDistribution(Object.entries(stools).map(([label,value])=>({label,value,icon:'💩'}))):empty('Nessuna consistenza registrata.','💩')}<div class="tagline">Registrazioni con consistenza indicata, non singole evacuazioni.</div>`,'stats','care')}${homePanel('categories','🌈','Eventi per categoria',m.events+' eventi',statDistribution(types),'stats','violet')}${homePanel('table','📅','Riepilogo dettagliato',b.length+' periodi · tutti i valori',`<div class="table-wrap"><table><thead><tr><th>Periodo</th><th class="num">🐾 Uscite</th><th class="num">💩 Cacche</th><th class="num">💧 Pipì</th><th class="num">${kibbleIcon()} Pasti</th><th class="num">🦴 Snack</th><th class="num">🌸 Cure</th></tr></thead><tbody>${b.map((x,i)=>{const a=bucketMetrics[i];return `<tr><td>${esc(x.label)}</td><td class="num">${a.walks}</td><td class="num">${a.knownPoop?a.poops+(a.probablePoops?' ('+a.probablePoops+' inc.)':''):'—'}</td><td class="num">${a.knownPee?a.pees:'—'}</td><td class="num">${a.meals}</td><td class="num">${a.snacks}</td><td class="num">${a.doses}</td></tr>`;}).join('')}</tbody></table></div><div class="tagline">— = nessun dato registrato. Lo zero non dimostra che un evento non sia avvenuto.</div>`,'stats','recent')}</div></div>`}</div>`;
 }
 
 // A saved media date overrides the legacy event date; an explicit empty date means unknown.
