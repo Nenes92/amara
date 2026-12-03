@@ -1674,7 +1674,7 @@ function overviewGroups(m,meal,daily=false,lanes=overviewLanes){
   const extras=lane.key==='meals'&&value>0?(meal.extras||[]):[],target=daily?routinePlaceholderTargets[lane.key]:0;
   const base={...lane,state,actual:value,target,extras,legacy:lane.key==='meals'&&meal.mealLegacy&&!meal.mealBase};
   if(daily){
-   add(value,graphUnits(value,i=>{const item=lane.key==='meals'?meal.mealItems?.[i]:null;return {...base,probable:lane.key==='poops'&&i<probable?1:0,extras:item?item.extras:extras,legacy:item?item.legacy:base.legacy};}));
+   if(value>0)add(value,[{...base,probable,extraCounts:meal.extraCounts||{}}]);
    add(0,graphUnits(Math.max(0,target-value),()=>({...base,missing:true,probable:0,extras:[],legacy:false})));
   }else if(value>0)add(value,[{...base,probable,extraCounts:meal.extraCounts||{}}]);
  }
@@ -1685,7 +1685,7 @@ function overviewCluster(group,value,x,y,bucket,maxWidth=52,maxHeight=48){
  return `<g class="overview-cluster"><g transform="translate(${x} ${y})">${layout.items.map(lane=>{
   const {x:cx,y:cy}=lane,s=layout.size,artSize=lane.state?s*.72:s;
   const art=lane.key==='meals'?mealComposite(cx,cy,artSize,lane.extras,lane.legacy):graphActivityIcon(lane.key,cx,cy,Math.min(artSize,26));
-  const ringValue=lane.missing?0:(lane.target&&!lane.multiplicity?1:value);
+  const ringValue=lane.missing?0:value;
   const marker=routineMarkerArt(lane.key,cx,cy,s,ringValue,lane.state,art,lane.probable);
   const metadata={...bucket,value,probablePoops:lane.missing?0:lane.probable,graphTarget:lane.target||undefined,graphActual:lane.actual,graphMissing:lane.missing};
   return graphPoint(metadata,lane.key,cx,cy,s,marker+graphMultiplicity(lane.multiplicity,cx,cy,s));
@@ -1725,7 +1725,7 @@ function doseTimelineChart(series){
  const clusters=points.map((d,i)=>{
   const levels=new Map(),add=(v,items)=>{if(!items.length)return;if(!levels.has(v))levels.set(v,[]);levels.get(v).push(...items);};
   for(const g of d.doseGroups){
-   add(g.count,graphUnits(g.count,()=>({...g,missing:false})));
+   if(g.count>0)add(g.count,[{...g,missing:false}]);
    add(0,graphUnits(Math.max(0,g.target-g.count),()=>({...g,missing:true})));
   }
   const groups=[...levels].sort((a,b)=>a[0]-b[0]);
