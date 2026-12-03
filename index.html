@@ -476,6 +476,9 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 
 /* Daily completion and next-dose urgency are independent. */
 .home-care-grid .care-counter,:root[data-scenery="forest"][data-theme="dark"] .home-care-grid .care-counter:not([data-care-alert="soon"]):not([data-care-alert="due"]){background:var(--paper);border:1px solid var(--line)}
+:root{--care-ok-bg:#e3eedb;--care-ok-border:#82a46c}
+:root[data-theme="dark"]{--care-ok-bg:#354b36;--care-ok-border:#9fbd87}
+.home-care-grid .care-counter[data-care-timing="ok"],:root[data-scenery="forest"][data-theme="dark"] .home-care-grid .care-counter[data-care-timing="ok"]:not([data-care-alert="soon"]):not([data-care-alert="due"]){background:var(--care-ok-bg);border-color:var(--care-ok-border)}
 .home-care-grid .care-progress{display:flex;flex-direction:column;gap:1px;align-self:stretch;color:var(--muted)}
 .home-care-grid .care-progress[data-care-progress="complete"]{color:var(--routine-good)}
 .home-care-grid .care-progress[data-care-progress="pending"]{color:var(--routine-warn)}
@@ -483,9 +486,6 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .home-care-grid .care-progress-caption{font-size:10px;font-weight:600;line-height:1.25}
 .home-care-grid .care-next-block{display:flex;flex-direction:column;gap:3px;align-self:stretch;margin-top:auto;padding:6px 5px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-width:0}
 .home-care-grid .care-next-block .care-clock{padding:0;margin:0;color:var(--ink);line-height:1.25}
-.home-care-grid .care-next-block[data-care-alert=""]{background:color-mix(in srgb,var(--routine-good) 16%,var(--bg));border-color:var(--routine-good)}
-.home-care-grid .care-next-block[data-care-alert=""] .care-clock,.home-care-grid .care-next-block[data-care-alert=""] small{color:#34653b}
-:root[data-theme="dark"] .home-care-grid .care-next-block[data-care-alert=""] .care-clock,:root[data-theme="dark"] .home-care-grid .care-next-block[data-care-alert=""] small{color:var(--routine-good)}
 .home-care-grid .care-next-block[data-care-alert="soon"],.home-care-grid .care-next-block[data-care-alert="due"]{background:var(--alert-bg);border-color:var(--alert-border)}
 .home-care-grid .care-next-block[data-care-alert="soon"] .care-clock,.home-care-grid .care-next-block[data-care-alert="due"] .care-clock,.home-care-grid .care-next-block[data-care-alert="soon"] small,.home-care-grid .care-next-block[data-care-alert="due"] small{color:var(--alert-ink)}
 
@@ -1200,7 +1200,7 @@ function careHomeClockText(s,now=Date.now()){
 }
 function careCard(s){
   const p=s.p,progress=careDailyProgress(s);
-  return `<button type="button" class="card metric counter-card care-counter" data-care-id="${esc(p.id)}" data-care-tap="${esc(p.id)}" ${s.started?'':'disabled'} aria-label="Registra somministrazione ${esc(p.name)}"><span class="mi care-mi" aria-hidden="true">${careIcon(p.name)}</span><span class="counter-plus" aria-hidden="true">+1</span><span class="care-progress" data-care-progress="${progress.state}"><strong class="care-daily-progress" aria-label="${s.today} somministrazioni registrate su ${s.todayTotal} previste oggi">${s.today}<span class="care-daily-total">/${s.todayTotal}</span></strong><small class="care-progress-caption">Oggi · ${progress.label}</small></span><b class="care-name">${esc(p.name)}</b><small>${esc(p.dose||'Dose non indicata')} · ${esc(intervalLabel(p))}</small><span class="care-next-block" data-care-alert="${careAlert(s)}"><span class="care-clock" data-care-clock="${esc(p.id)}">${esc(careHomeClockText(s))}</span><small data-care-next="${esc(p.id)}">${s.next<=s.end?'Prossima: '+esc(careDate(s.next)):'Fine programma: '+esc(p.end||'')}</small></span></button>`;
+  return `<button type="button" class="card metric counter-card care-counter" data-care-timing="${careAlert(s)||'ok'}" data-care-id="${esc(p.id)}" data-care-tap="${esc(p.id)}" ${s.started?'':'disabled'} aria-label="Registra somministrazione ${esc(p.name)}"><span class="mi care-mi" aria-hidden="true">${careIcon(p.name)}</span><span class="counter-plus" aria-hidden="true">+1</span><span class="care-progress" data-care-progress="${progress.state}"><strong class="care-daily-progress" aria-label="${s.today} somministrazioni registrate su ${s.todayTotal} previste oggi">${s.today}<span class="care-daily-total">/${s.todayTotal}</span></strong><small class="care-progress-caption">Oggi · ${progress.label}</small></span><b class="care-name">${esc(p.name)}</b><small>${esc(p.dose||'Dose non indicata')} · ${esc(intervalLabel(p))}</small><span class="care-next-block" data-care-alert="${careAlert(s)}"><span class="care-clock" data-care-clock="${esc(p.id)}">${esc(careHomeClockText(s))}</span><small data-care-next="${esc(p.id)}">${s.next<=s.end?'Prossima: '+esc(careDate(s.next)):'Fine programma: '+esc(p.end||'')}</small></span></button>`;
 }
 function dueHTML(s){
   return `<div class="due care-due-row" data-care-alert="${careAlert(s)}" data-care-id="${esc(s.p.id)}"><span class="due-art">${careIcon(s.p.name)}</span><div><b>${esc(s.p.name)}</b><small>${esc(s.p.dose||'Dose non indicata')} · ${s.today} oggi</small><small>${s.last?'Ultima: '+esc(careDate(Date.parse(s.last.at))):'Nessuna dose registrata'}</small><small data-care-clock="${esc(s.p.id)}" class="care-clock">${esc(careAlertText(s))}</small><small data-care-next="${esc(s.p.id)}">${s.next<=s.end?'Prossima: '+esc(careDate(s.next)):'Fine programma: '+esc(s.p.end||'')}</small></div><button type="button" class="btn secondary small" data-care-tap="${esc(s.p.id)}" ${s.started?'':'disabled'}>Registra</button></div>`;
@@ -1210,7 +1210,7 @@ function careKey(){return dueToday().map(s=>s.p.id+':'+s.started+':'+s.today+':'
 function updateCareClocks(){
   if(!db||!['home','care'].includes(page)||!$('#modal').hidden)return;
   if(careRenderDay!==dayKey()||careRenderKey!==careKey()){render();return;}
-  document.querySelectorAll('[data-care-clock]').forEach(el=>{const p=plans.find(x=>x.id===el.dataset.careClock),s=p&&careState(p);if(s){const homeClock=el.closest('.care-next-block');el.textContent=homeClock?careHomeClockText(s):careAlertText(s);el.classList.toggle('care-due',careAlert(s)==='due');if(homeClock)homeClock.dataset.careAlert=careAlert(s);}});
+  document.querySelectorAll('[data-care-clock]').forEach(el=>{const p=plans.find(x=>x.id===el.dataset.careClock),s=p&&careState(p);if(s){const homeClock=el.closest('.care-next-block');el.textContent=homeClock?careHomeClockText(s):careAlertText(s);el.classList.toggle('care-due',careAlert(s)==='due');if(homeClock){const state=careAlert(s);homeClock.dataset.careAlert=state;const card=homeClock.closest('.care-counter');if(card)card.dataset.careTiming=state||'ok';}}});
   document.querySelectorAll('[data-care-next]').forEach(el=>{const p=plans.find(x=>x.id===el.dataset.careNext),s=p&&careState(p);if(s)el.textContent=s.next<=s.end?'Prossima: '+careDate(s.next):'Fine programma: '+(p.end||'');});
 }
 function quickCare(id){
