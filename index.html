@@ -795,14 +795,26 @@ function nextCareDate(at,q){
   return d.getTime();
 }
 
+// The care day runs from 02:00 local time to 02:00 the following day.
+function careDayStart(at=Date.now()){
+ const d=new Date(at);if(d.getHours()<2)d.setDate(d.getDate()-1);d.setHours(2,0,0,0);return d;
+}
+function careDayEnd(at=Date.now()){
+ const d=careDayStart(at);d.setDate(d.getDate()+1);d.setHours(2,0,0,0);return d;
+}
+function careDayKey(at=Date.now()){return dayKey(careDayStart(at));}
+function careMealSlots(day,times){
+ const following=dayKey(dayShift(1,new Date(day+'T12:00:00')));
+ return times.map(t=>Date.parse((t<'02:00'?following:day)+'T'+t+':00')).sort((a,b)=>a-b);
+}
 function mealCareNext(p,interval,now,doses,start){
- const today=dayKey(new Date(now)),firstDay=dayKey(new Date(start)),day=today<firstDay?firstDay:today;
- const slots=interval.times.map(t=>Date.parse(day+'T'+t+':00'));
+ const today=careDayKey(now),firstDay=careDayKey(start),day=today<firstDay?firstDay:today;
+ const slots=careMealSlots(day,interval.times);
  const scheduledSince=Date.parse(p.mealScheduleSince||'');
  let lastIndex=-1;
  for(const d of doses){
   const at=Date.parse(d.at);
-  if(dayKey(new Date(at))!==day)continue;
+  if(careDayKey(at)!==day)continue;
   const planned=Date.parse(d.scheduledAt||'');
   let i=(!Number.isFinite(scheduledSince)||at>=scheduledSince)?slots.indexOf(planned):-1;
   if(i<0)i=Math.abs(at-slots[0])<=Math.abs(at-slots[1])?0:1;
@@ -810,7 +822,7 @@ function mealCareNext(p,interval,now,doses,start){
  }
  if(lastIndex===slots.length-1){
   const tomorrow=dayKey(dayShift(1,new Date(day+'T12:00:00')));
-  return Date.parse(tomorrow+'T'+interval.times[0]+':00');
+  return careMealSlots(tomorrow,interval.times)[0];
  }
  // Do not carry missed doses forward. After the second meal time, only that slot is due.
  let mostRecent=slots.findLastIndex(t=>t<=now);
@@ -818,14 +830,13 @@ function mealCareNext(p,interval,now,doses,start){
 }
 
 function careDailyTotal(interval,start,end,next,doses,now=Date.now()){
- const day=new Date(now);day.setHours(0,0,0,0);
- const tomorrow=new Date(day);tomorrow.setDate(tomorrow.getDate()+1);
+ const day=careDayStart(now),tomorrow=careDayEnd(now);
  const first=day.getTime(),limit=Math.min(tomorrow.getTime(),end+1);
  if(start>=limit||first>=limit)return 0;
  const completed=doses.filter(e=>{const at=Date.parse(e.at);return at>=first&&at<tomorrow.getTime();}).length;
  if(interval.unit==='meals'){
   const key=dayKey(day);
-  return interval.times.filter(t=>{const at=Date.parse(key+'T'+t+':00');return at>=start&&at<limit;}).length;
+  return careMealSlots(key,interval.times).filter(at=>at>=start&&at<limit).length;
  }
  // Estimate today's planned slots from the schedule at the start of the day,
  // rather than reducing the target as doses are registered late.
@@ -844,12 +855,12 @@ function careDailyTotal(interval,start,end,next,doses,now=Date.now()){
 }
 
 function careState(p,now=Date.now(),rows=events){
- const rawStart=new Date(p.start).getTime(),interval=careInterval(p),end=p.end?new Date(p.end+'T23:59:59.999').getTime():Infinity;
+ const rawStart=new Date(p.start).getTime(),interval=careInterval(p),end=p.end?careDayEnd(Date.parse(p.end+'T12:00:00')).getTime()-1:Infinity;
  if(!p.active||!Number.isFinite(rawStart)||!interval||now>end)return null;
- const start=interval.unit==='meals'?Date.parse(dayKey(new Date(rawStart))+'T00:00:00'):rawStart;
+ const start=interval.unit==='meals'?careDayStart(rawStart).getTime():rawStart;
  const doses=rows.filter(e=>['dose','parasite'].includes(e.type)&&e.planId===p.id&&Number.isFinite(Date.parse(e.at))&&Date.parse(e.at)<=now).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
  const last=doses[0]||null,next=interval.unit==='meals'?mealCareNext(p,interval,now,doses,start):last?Math.max(start,nextCareDate(Date.parse(last.at),interval)):start;
- return {p,start,interval,end,last,next,started:now>=start,today:doses.filter(e=>dayKey(new Date(e.at))===dayKey(new Date(now))).length,todayTotal:careDailyTotal(interval,start,end,next,doses,now)};
+ return {p,start,interval,end,last,next,started:now>=start,today:doses.filter(e=>careDayKey(Date.parse(e.at))===careDayKey(now)).length,todayTotal:careDailyTotal(interval,start,end,next,doses,now)};
 }
 
 function mergeName(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
@@ -1194,23 +1205,26 @@ function careDailyProgress(s){
  const state=s.todayTotal<=0?'none':s.today>=s.todayTotal?'complete':'pending';
  return {state,label:state==='complete'?'Completato':state==='pending'?'Incompleto':s.today?'Non prevista':'Nessuna prevista'};
 }
+function careCardTiming(s,now=Date.now()){
+ const alert=careAlert(s,now);return alert||(careDailyProgress(s).state==='complete'?'ok':'neutral');
+}
 function careHomeClockText(s,now=Date.now()){
  const state=careAlert(s,now);
  return state==='due'?'Da registrare':(state==='soon'?'🔔 ':'')+careClock(s,now);
 }
 function careCard(s){
   const p=s.p,progress=careDailyProgress(s);
-  return `<button type="button" class="card metric counter-card care-counter" data-care-timing="${careAlert(s)||'ok'}" data-care-id="${esc(p.id)}" data-care-tap="${esc(p.id)}" ${s.started?'':'disabled'} aria-label="Registra somministrazione ${esc(p.name)}"><span class="mi care-mi" aria-hidden="true">${careIcon(p.name)}</span><span class="counter-plus" aria-hidden="true">+1</span><span class="care-progress" data-care-progress="${progress.state}"><strong class="care-daily-progress" aria-label="${s.today} somministrazioni registrate su ${s.todayTotal} previste oggi">${s.today}<span class="care-daily-total">/${s.todayTotal}</span></strong><small class="care-progress-caption">Oggi · ${progress.label}</small></span><b class="care-name">${esc(p.name)}</b><small>${esc(p.dose||'Dose non indicata')} · ${esc(intervalLabel(p))}</small><span class="care-next-block" data-care-alert="${careAlert(s)}"><span class="care-clock" data-care-clock="${esc(p.id)}">${esc(careHomeClockText(s))}</span><small data-care-next="${esc(p.id)}">${s.next<=s.end?'Prossima: '+esc(careDate(s.next)):'Fine programma: '+esc(p.end||'')}</small></span></button>`;
+  return `<button type="button" class="card metric counter-card care-counter" data-care-timing="${careCardTiming(s)}" data-care-id="${esc(p.id)}" data-care-tap="${esc(p.id)}" ${s.started?'':'disabled'} aria-label="Registra somministrazione ${esc(p.name)}"><span class="mi care-mi" aria-hidden="true">${careIcon(p.name)}</span><span class="counter-plus" aria-hidden="true">+1</span><span class="care-progress" data-care-progress="${progress.state}"><strong class="care-daily-progress" aria-label="${s.today} somministrazioni registrate su ${s.todayTotal} previste oggi">${s.today}<span class="care-daily-total">/${s.todayTotal}</span></strong><small class="care-progress-caption">Oggi · ${progress.label}</small></span><b class="care-name">${esc(p.name)}</b><small>${esc(p.dose||'Dose non indicata')} · ${esc(intervalLabel(p))}</small><span class="care-next-block" data-care-alert="${careAlert(s)}"><span class="care-clock" data-care-clock="${esc(p.id)}">${esc(careHomeClockText(s))}</span><small data-care-next="${esc(p.id)}">${s.next<=s.end?'Prossima: '+esc(careDate(s.next)):'Fine programma: '+esc(p.end||'')}</small></span></button>`;
 }
 function dueHTML(s){
   return `<div class="due care-due-row" data-care-alert="${careAlert(s)}" data-care-id="${esc(s.p.id)}"><span class="due-art">${careIcon(s.p.name)}</span><div><b>${esc(s.p.name)}</b><small>${esc(s.p.dose||'Dose non indicata')} · ${s.today} oggi</small><small>${s.last?'Ultima: '+esc(careDate(Date.parse(s.last.at))):'Nessuna dose registrata'}</small><small data-care-clock="${esc(s.p.id)}" class="care-clock">${esc(careAlertText(s))}</small><small data-care-next="${esc(s.p.id)}">${s.next<=s.end?'Prossima: '+esc(careDate(s.next)):'Fine programma: '+esc(s.p.end||'')}</small></div><button type="button" class="btn secondary small" data-care-tap="${esc(s.p.id)}" ${s.started?'':'disabled'}>Registra</button></div>`;
 }
 let careRenderDay='',careRenderKey='';
-function careKey(){return dueToday().map(s=>s.p.id+':'+s.started+':'+s.today+':'+s.todayTotal+':'+s.next+':'+careAlert(s)).join('|')+'|'+reminders().map(e=>e.id+':'+followupAlert(e)).join('|');}
+function careKey(){return careDayKey()+'|'+dueToday().map(s=>s.p.id+':'+s.started+':'+s.today+':'+s.todayTotal+':'+s.next+':'+careAlert(s)).join('|')+'|'+reminders().map(e=>e.id+':'+followupAlert(e)).join('|');}
 function updateCareClocks(){
   if(!db||!['home','care'].includes(page)||!$('#modal').hidden)return;
   if(careRenderDay!==dayKey()||careRenderKey!==careKey()){render();return;}
-  document.querySelectorAll('[data-care-clock]').forEach(el=>{const p=plans.find(x=>x.id===el.dataset.careClock),s=p&&careState(p);if(s){const homeClock=el.closest('.care-next-block');el.textContent=homeClock?careHomeClockText(s):careAlertText(s);el.classList.toggle('care-due',careAlert(s)==='due');if(homeClock){const state=careAlert(s);homeClock.dataset.careAlert=state;const card=homeClock.closest('.care-counter');if(card)card.dataset.careTiming=state||'ok';}}});
+  document.querySelectorAll('[data-care-clock]').forEach(el=>{const p=plans.find(x=>x.id===el.dataset.careClock),s=p&&careState(p);if(s){const homeClock=el.closest('.care-next-block');el.textContent=homeClock?careHomeClockText(s):careAlertText(s);el.classList.toggle('care-due',careAlert(s)==='due');if(homeClock){const state=careAlert(s);homeClock.dataset.careAlert=state;const card=homeClock.closest('.care-counter');if(card)card.dataset.careTiming=careCardTiming(s);}}});
   document.querySelectorAll('[data-care-next]').forEach(el=>{const p=plans.find(x=>x.id===el.dataset.careNext),s=p&&careState(p);if(s)el.textContent=s.next<=s.end?'Prossima: '+careDate(s.next):'Fine programma: '+(p.end||'');});
 }
 function quickCare(id){
@@ -1221,7 +1235,7 @@ function quickCare(id){
     if(!s||!s.started){notify('Programma non attivo in questo momento.');return;}
     if(s.last&&tappedAt-Date.parse(s.last.at)<15000){notify('Somministrazione appena registrata.');return;}
     if(s.next>s.end){notify('Non ci sono altre somministrazioni nel programma.');return;}
-    if(s.interval.unit==='meals'&&dayKey(new Date(s.next))!==dayKey(new Date(tappedAt))){notify('Nessun altro pasto previsto oggi.');return;}
+    if(s.interval.unit==='meals'&&careDayKey(s.next)!==careDayKey(tappedAt)){notify('Nessun altro pasto previsto oggi.');return;}
     if(tappedAt<s.next&&!confirm(s.interval.unit==='meals'?'Il prossimo pasto è previsto alle '+timeText(s.next)+'. Registra soltanto se hai già effettuato la somministrazione prevista. Confermi?':'L’intervallo non è ancora trascorso. Registra soltanto se hai già somministrato la dose, secondo le indicazioni ricevute. Confermi la registrazione?'))return;
     const row={id:uid(),type:'dose',at:new Date(tappedAt).toISOString(),title:p.name,notes:'',data:{product:p.name,quantity:p.dose||''},media:[],planId:p.id,scheduledAt:new Date(s.next).toISOString()};
     await req('events','put',row);await load();render();counterNotice(row);
@@ -1248,7 +1262,7 @@ function toggleHomePanel(id,scope='home'){
  foldOpen[scope]=foldOpen[scope]===id?'':id;
  document.querySelectorAll('[data-home-fold][data-fold-scope]').forEach(b=>{if(b.dataset.foldScope!==scope)return;const open=b.dataset.homeFold===foldOpen[scope];b.setAttribute('aria-expanded',String(open));const body=document.getElementById(b.getAttribute('aria-controls'));if(body)body.hidden=!open;});
 }
-function renderHome(){const t=events.filter(e=>dayKey(new Date(e.at))===dayKey()),m=metrics(t),yesterdayPoops=yesterdayPoopCount(events),due=dueToday(),up=reminders();return `<section class="hero"><div><div class="eyebrow">${esc(profile.greeting??"La mia compagna di avventure")}</div><h1>${esc(profile.name||'Il mio cane')}</h1><p>${esc(dateText(new Date()))}</p></div><button style="padding:0;border-radius:50%" data-nav="settings" aria-label="Profilo">${avatar()}</button></section><section class="section"><div class="section-head"><h2>Oggi, in breve</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Personalizza contatori">Personalizza</button><button class="btn outline small" data-nav="stats">Statistiche</button></div></div><div class="daily-counters ${favoriteCounters().length===5?'daily-pyramid':''}" style="--daily-count:${Math.max(1,favoriteCounters().length)}">${favoriteCounters().map(k=>quickMetric(k,C[k].icon,m[counterKeys[k]],counterLabels[k],yesterdayPoops,m.probablePoops)).join('')}</div>${favoriteCounters().length?'<p class="counter-hint daily-hint">Tocca per +1 · Cacche: tap consistenza, doppio tap certezza; Pasti: doppio tap aggiunte.</p>':'<p class="muted">Scegli i contatori con Personalizza.</p>'}</section>${due.some(s=>s.started)?`<section class="section home-care-panel"><div class="section-head"><h2>Cure attive</h2><button class="btn outline small" data-nav="care">Gestisci</button></div><div class="home-care-grid">${due.filter(s=>s.started).map(careCard).join('')}</div><p class="counter-hint">Numero = dosi di oggi · Riquadro = prossima dose. Tocca una cura per registrarla.</p></section>`:''}<section class="section"><div class="section-head"><h2>Preferiti</h2><div class="section-actions"><button class="btn outline small" data-action="favorites">Modifica</button><button class="btn outline small" data-action="choose">Tutti gli eventi</button></div></div><div class="quick">${favorites().map(shortcutButton).join('')}</div>${favorites().length?'':'<p class="muted">Seleziona gli eventi preferiti con Modifica.</p>'}</section>${homeAccordion(due,up)}<div class="footer-note">Gli aloni indicano i tuoi riferimenti di routine, non una valutazione della salute. I contatori mostrano soltanto ciò che hai registrato, non necessariamente tutte le attività svolte.</div>`;}
+function renderHome(){const t=events.filter(e=>dayKey(new Date(e.at))===dayKey()),m=metrics(t),yesterdayPoops=yesterdayPoopCount(events),due=dueToday(),up=reminders();return `<section class="hero"><div><div class="eyebrow">${esc(profile.greeting??"La mia compagna di avventure")}</div><h1>${esc(profile.name||'Il mio cane')}</h1><p>${esc(dateText(new Date()))}</p></div><button style="padding:0;border-radius:50%" data-nav="settings" aria-label="Profilo">${avatar()}</button></section><section class="section"><div class="section-head"><h2>Oggi, in breve</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Personalizza contatori">Personalizza</button><button class="btn outline small" data-nav="stats">Statistiche</button></div></div><div class="daily-counters ${favoriteCounters().length===5?'daily-pyramid':''}" style="--daily-count:${Math.max(1,favoriteCounters().length)}">${favoriteCounters().map(k=>quickMetric(k,C[k].icon,m[counterKeys[k]],counterLabels[k],yesterdayPoops,m.probablePoops)).join('')}</div>${favoriteCounters().length?'<p class="counter-hint daily-hint">Tocca per +1 · Cacche: tap consistenza, doppio tap certezza; Pasti: doppio tap aggiunte.</p>':'<p class="muted">Scegli i contatori con Personalizza.</p>'}</section>${due.some(s=>s.started)?`<section class="section home-care-panel"><div class="section-head"><h2>Cure attive</h2><button class="btn outline small" data-nav="care">Gestisci</button></div><div class="home-care-grid">${due.filter(s=>s.started).map(careCard).join('')}</div><p class="counter-hint">Dosi giornaliere: dalle 02:00 alle 02:00. Riquadro = prossima dose. Tocca una cura per registrarla.</p></section>`:''}<section class="section"><div class="section-head"><h2>Preferiti</h2><div class="section-actions"><button class="btn outline small" data-action="favorites">Modifica</button><button class="btn outline small" data-action="choose">Tutti gli eventi</button></div></div><div class="quick">${favorites().map(shortcutButton).join('')}</div>${favorites().length?'':'<p class="muted">Seleziona gli eventi preferiti con Modifica.</p>'}</section>${homeAccordion(due,up)}<div class="footer-note">Gli aloni indicano i tuoi riferimenti di routine, non una valutazione della salute. I contatori mostrano soltanto ciò che hai registrato, non necessariamente tutte le attività svolte.</div>`;}
 function inRange(e,f,t){const k=dayKey(new Date(e.at));return (!f||k>=f)&&(!t||k<=t);}
 function groupEvents(list){let last='';return list.map(e=>{const k=dayKey(new Date(e.at)),heading=k!==last?`<div class="group-day">${esc(dateText(e.at))}</div>`:'';last=k;return heading+eventRow(e)}).join('');}
 function historyList(){const f=historyFilter,q=f.q.toLowerCase();const list=events.filter(e=>(!f.kibble||isKibble(e))&&(!f.type||e.type===f.type)&&inRange(e,f.from,f.to)&&(!q||[eventTitle(e),e.notes,C[e.type]?.label,...Object.values(e.data||{})].join(' ').toLowerCase().includes(q)));return `<div class="muted">${list.length} eventi trovati</div>${list.length?(f.type||f.kibble||f.mode==='date'?groupEvents(list):categoryHistory(list)):empty('Nessun evento corrisponde alla ricerca.','📖')}`;}
