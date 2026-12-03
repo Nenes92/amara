@@ -1467,12 +1467,8 @@ function graphMiniLines(d){
   for(const e of rows)add(title(e),purchasedKg(e.data||{}));
   return groupedLines((name,n)=>name+' · '+formatKg(n));
  case 'meals':{
-  const result=[count(v,'pasto','pasti')];
-  const base=rows.filter(e=>mealKind(e)==='kibble').length;
-  if(base)result.push(count(base,'pasto','pasti')+' · Crocchette');
-  for(const k of Object.keys(mealExtras)){const n=rows.filter(e=>extrasOf(e).includes(k)).length;if(n)result.push(mealExtras[k].icon+' '+n+' · '+mealExtras[k].label);}
-  for(const e of rows.filter(e=>mealKind(e)!=='kibble'))add(mealOptions[mealKind(e)]?.label||'Altro pasto');
-  return result.concat(groupedLines((name,n)=>n+' · '+name));
+  for(const e of rows){const kind=mealKind(e),base=kind==='kibble'?'Crocchette':mealOptions[kind]?.label||'Altro pasto';const extras=Object.keys(mealExtras).filter(k=>extrasOf(e).includes(k)).map(k=>mealExtras[k].label.toLowerCase());add([base,...extras].join(' + '));}
+  return rows.length?groupedLines((name,n)=>count(n,'pasto','pasti')+' · '+name):['0 pasti'];
  }
  case 'walks':return [count(v,'passeggiata','passeggiate')];
  case 'poops':
