@@ -1202,8 +1202,8 @@ function alertSummary(due,up){
 }
 
 function careDailyProgress(s){
- const state=s.todayTotal<=0?'none':s.today>=s.todayTotal?'complete':'pending';
- return {state,label:state==='complete'?'Completato':state==='pending'?'Incompleto':s.today?'Non prevista':'Nessuna prevista'};
+ const state=s.today>=s.todayTotal?'complete':'pending';
+ return {state,label:s.todayTotal<=0?(s.today?'Non prevista':'Nessuna prevista'):state==='complete'?'Completato':'Incompleto'};
 }
 function careCardTiming(s,now=Date.now()){
  const alert=careAlert(s,now);return alert||(careDailyProgress(s).state==='complete'?'ok':'neutral');
