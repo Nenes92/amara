@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Stima della durata delle crocchette
+- La durata delle scorte usa «GG». Una scheda indica durata e data stimata del prossimo acquisto, tenendo conto dei kg dell’ultima scorta.
+- La stima privilegia le date di fine scorta registrate. In loro assenza usa i kg e gli intervalli fra acquisti precedenti, dichiarando la base del calcolo.
+- File: `index.html`, `sw.js` (cache v89). Verifica su dispositivo aperta in TODO.md.
+
 ## 2026-12-04 — Dettagli degli eventi a fumetto
 - Le righe di Ultimi eventi e le altre liste di eventi aprono un fumetto accanto alla voce, con icona e dati principali. La scheda completa resta raggiungibile per allegati e modifiche.
 - File: `index.html`, `sw.js` (cache v88). Verifica su dispositivo aperta in TODO.md.

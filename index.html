@@ -837,6 +837,13 @@ article.event.event-bubble-source{
 .event-bubble-source .event-icon svg{max-width:24px;max-height:24px}
 .event-bubble-source time{grid-column:2}
 .event-bubble-source .thumb{display:none}
+
+.supply-forecast{display:flex;align-items:flex-start;gap:9px;margin:9px 0 6px;padding:10px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--paper) 60%,var(--soft))}
+.supply-forecast-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:12px;background:var(--paper)}
+.supply-forecast strong,.supply-forecast b,.supply-forecast small{display:block}
+.supply-forecast strong{color:var(--accent);font-size:13px}
+.supply-forecast b{font-size:15px}
+.supply-forecast small{color:var(--muted);font-size:11px}
 </style></head><body><div class="shell"><header><div class="brand"><div class="brand-mark">🐾</div><div><b id="brandName">Il suo diario</b><small>Una vita da ricordare</small></div></div><div class="header-actions"><button class="btn outline" type="button" id="themeToggle" aria-label="Cambia tema">☾</button><button class="btn outline" id="settingsTop" data-nav="settings" aria-label="Impostazioni">⚙</button><button class="btn" id="addTop">＋ Registra</button></div></header><nav class="nav" id="nav" aria-label="Navigazione"></nav><main id="main"><div class="empty">Apertura del diario…</div></main></div><div class="modal" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="closeModal" aria-label="Chiudi">×</button></div><div id="dialogBody"></div></div></div><div class="toast" id="toast" hidden role="status"></div>
 <script>
 'use strict';
@@ -1046,11 +1053,55 @@ function supplyPeriods(list,all=events,today=dayKey()){
   return {e,start,stop,days:calendarDays(start,stop),actual,ongoing:!actual&&!next};
  }).filter(x=>selected.has(x.e.id));
 }
+function supplyForecast(rows,today=dayKey()){
+ const batches=new Map();
+ for(const row of rows){
+  if(row.start>today)continue;
+  if(!batches.has(row.start))batches.set(row.start,[]);
+  batches.get(row.start).push(row);
+ }
+ const dates=[...batches.keys()];
+ if(!dates.length)return null;
+ const start=dates[dates.length-1],open=batches.get(start).filter(row=>!row.actual);
+ if(!open.length)return {finished:true};
+ const weights=open.map(row=>purchasedKg(row.e.data||{}));
+ if(weights.some(kg=>!Number.isFinite(kg)||kg<=0))return {missingWeight:true};
+ const kg=weights.reduce((sum,value)=>sum+value,0);
+ const actual=rows.filter(row=>row.actual&&row.days>0&&row.start<=today)
+  .map(row=>({days:row.days,kg:purchasedKg(row.e.data||{})}))
+  .filter(row=>Number.isFinite(row.kg)&&row.kg>0);
+ const inferred=dates.slice(0,-1).flatMap((date,i)=>{
+  const weights=batches.get(date).map(row=>purchasedKg(row.e.data||{}));
+  return weights.every(kg=>Number.isFinite(kg)&&kg>0)
+   ?[{days:calendarDays(date,dates[i+1]),kg:weights.reduce((sum,value)=>sum+value,0)}]:[];
+ });
+ const samples=actual.length?actual:inferred;
+ if(!samples.length)return {kg};
+ const total=samples.reduce((sum,sample)=>({days:sum.days+sample.days,kg:sum.kg+sample.kg}),{days:0,kg:0});
+ const days=Math.max(1,Math.round(kg*total.days/total.kg));
+ const reorder=dayShift(days,new Date(start+'T12:00:00'));
+ if(!Number.isFinite(reorder.getTime()))return {kg};
+ const date=dayKey(reorder);
+ return {kg,days,date,left:calendarDays(today,date),overdue:date<today,actual:actual.length>0,count:samples.length};
+}
+function supplyForecastHTML(estimate){
+ if(!estimate)return '';
+ let headline,detail;
+ if(estimate.finished){headline='Ultima scorta esaurita';detail='Hai già registrato la fine della scorta.';}
+ else if(estimate.missingWeight){headline='Stima da calcolare';detail='Aggiungi il peso dell’ultimo acquisto.';}
+ else if(!estimate.date){headline='Stima da calcolare';detail='Serve una fine scorta registrata o un acquisto precedente con peso e data.';}
+ else{
+  headline=estimate.overdue?'Controlla la scorta':estimate.left?'Prossimo acquisto stimato':'Controlla la scorta oggi';
+  detail=formatKg(estimate.kg)+' · durata stimata '+estimate.days+' GG'+(estimate.left?' · circa '+estimate.left+' GG rimasti':'');
+ }
+ const method=estimate.actual?'Date di fine scorta registrate':'Intervalli fra acquisti';
+ return `<div class="supply-forecast"><span class="supply-forecast-icon" aria-hidden="true">🛒</span><div><strong>${headline}</strong>${estimate.date?`<b>${esc(dateText(estimate.date+'T12:00:00'))}</b>`:''}<small>${esc(detail)}</small>${estimate.date?`<small>${method} · ${estimate.count} ${estimate.count===1?'dato':'dati'} di riferimento</small>`:''}</div></div>`;
+}
 function supplyHistory(list){
  const rows=supplyPeriods(list);
  if(!rows.length)return '';
  const known=rows.filter(x=>x.actual),avg=known.length?known.reduce((n,x)=>n+x.days,0)/known.length:null;
- return `<div class="supply-history"><h3>🗓️ Durata delle scorte</h3>${rows.slice().reverse().map(x=>`<div class="supply-row"><span class="supply-icon">${kibbleIcon()}</span><div><b>${esc(dateText(x.e.at))} · ${esc(formatKg(purchasedKg(x.e.data||{})))}</b><small>${esc(eventTitle(x.e))}</small><small>${x.actual?'Fine scorta registrata':x.ongoing?'Giorni dall’ultimo acquisto':'Fino al successivo acquisto'}${x.actual?' · '+esc(x.stop):''}</small></div><strong>${x.days} g</strong><button class="btn outline small" data-edit="${esc(x.e.id)}">Modifica</button></div>`).join('')}<p class="tagline">${avg!==null?'Durata media delle scorte concluse: '+statFmt(avg)+' giorni. ':''}I giorni tra acquisti non equivalgono necessariamente alla durata effettiva. Per registrarla, indica la data di fine scorta nell’acquisto.</p></div>`;
+ return `<div class="supply-history"><h3>🗓️ Durata delle scorte</h3>${supplyForecastHTML(supplyForecast(rows))}${rows.slice().reverse().map(x=>`<div class="supply-row"><span class="supply-icon">${kibbleIcon()}</span><div><b>${esc(dateText(x.e.at))} · ${esc(formatKg(purchasedKg(x.e.data||{})))}</b><small>${esc(eventTitle(x.e))}</small><small>${x.actual?'Fine scorta registrata':x.ongoing?'Giorni dall’ultimo acquisto':'Fino al successivo acquisto'}${x.actual?' · '+esc(x.stop):''}</small></div><strong>${x.days} GG</strong><button class="btn outline small" data-edit="${esc(x.e.id)}">Modifica</button></div>`).join('')}<p class="tagline">${avg!==null?'Durata media delle scorte concluse: '+statFmt(avg)+' giorni. ':''}I giorni tra acquisti non equivalgono necessariamente alla durata effettiva. Per registrarla, indica la data di fine scorta nell’acquisto.</p></div>`;
 }
 
 function foodPanel(list,home=false){const t=foodTotals(list),last=t.rows.slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0];return `<section class="section card food-panel"><div class="section-head"><h2>Crocchette e acquisti</h2><button class="btn small" data-action="buy-kibble">＋ Acquisto</button></div><div class="food-metrics"><div><small>Spesa registrata</small><strong>${money(t.cost)}</strong></div><div><small>Acquistati</small><strong>${formatKg(t.kg)}</strong></div><div><small>Prezzo medio</small><strong>${t.avg===null?'—':money(t.avg)+'/kg'}</strong></div></div><div class="tagline">${t.rows.length} acquist${t.rows.length===1?'o':'i'} di crocchette ${home?'nello storico':'nel periodo'} · peso e prezzo medio calcolati sui dati disponibili.</div>${last?`<div class="food-last"><small class="muted">Ultimo acquisto</small>${eventRow(last)}</div>`:''}${supplyHistory(list)}${home?`<button class="btn secondary small" data-action="kibble-history">Storico acquisti</button>`:''}</section>`;}
