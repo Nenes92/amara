@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Registrazione guidata degli eventi
+- I moduli mostrano per primi i campi principali del tipo di evento, con icone e una domanda guida. Note, data e allegati facoltativi hanno riquadri apribili.
+- Il gioco offre quattro idee selezionabili. Il pasto offre pulsanti per il momento della giornata e scelte visive per le aggiunte.
+- File: `index.html`, `sw.js` (cache v90). Verifica su dispositivo aperta in TODO.md.
+
 ## 2026-12-04 — Stima della durata delle crocchette
 - La durata delle scorte usa «GG». Una scheda indica durata e data stimata del prossimo acquisto, tenendo conto dei kg dell’ultima scorta.
 - La stima privilegia le date di fine scorta registrate. In loro assenza usa i kg e gli intervalli fra acquisti precedenti, dichiarando la base del calcolo.

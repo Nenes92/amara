@@ -844,6 +844,29 @@ article.event.event-bubble-source{
 .supply-forecast strong{color:var(--accent);font-size:13px}
 .supply-forecast b{font-size:15px}
 .supply-forecast small{color:var(--muted);font-size:11px}
+
+/* Guided entry, with optional details kept in native disclosures. */
+.event-entry .entry-guide{display:flex;align-items:center;gap:10px;padding:8px 11px;margin-bottom:10px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--paper) 60%,var(--soft));color:var(--accent)}
+.entry-guide>span{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:var(--paper)}
+.entry-guide svg{display:block;width:31px;height:31px}
+.entry-picks{display:flex;flex-wrap:wrap;gap:6px;min-width:0;margin:0;padding:0;border:0}
+.entry-picks legend{padding:0 0 5px;color:var(--muted);font-size:13px;font-weight:650}
+.game-picks{margin-bottom:9px}
+.entry-chip,.entry-choice{position:relative;font-size:12px}
+.entry-chip>input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.entry-chip>span,.entry-choice,.event-entry .meal-extra-check{display:flex;align-items:center;gap:4px;min-height:36px;padding:5px 9px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.entry-chip>input:checked+span,.entry-choice[aria-pressed="true"],.event-entry .meal-extra-check:has(input:checked){border-color:var(--accent);background:var(--soft);font-weight:750}
+.entry-chip>input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.event-entry .meal-edit-extras{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0}
+.event-entry .meal-edit-extras legend{padding-bottom:4px}
+.event-entry .meal-extra-check input{flex:none}
+.event-entry .entry-options{margin-top:8px;border:1px solid var(--line);border-radius:13px}
+.event-entry .entry-options summary{padding:8px 10px;cursor:pointer;color:var(--ink);font-size:13px}
+.event-entry .entry-options[open] summary{color:var(--accent);font-weight:700}
+.entry-options>.fields,.entry-options>.entry-media,.entry-options>label{padding:0 9px 9px}
+.event-entry .entry-main-fields:empty{display:none}
+.event-entry .entry-media .media-preview:empty{display:none}
+.event-entry .form-actions{margin-top:12px}
 </style></head><body><div class="shell"><header><div class="brand"><div class="brand-mark">🐾</div><div><b id="brandName">Il suo diario</b><small>Una vita da ricordare</small></div></div><div class="header-actions"><button class="btn outline" type="button" id="themeToggle" aria-label="Cambia tema">☾</button><button class="btn outline" id="settingsTop" data-nav="settings" aria-label="Impostazioni">⚙</button><button class="btn" id="addTop">＋ Registra</button></div></header><nav class="nav" id="nav" aria-label="Navigazione"></nav><main id="main"><div class="empty">Apertura del diario…</div></main></div><div class="modal" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="closeModal" aria-label="Chiudi">×</button></div><div id="dialogBody"></div></div></div><div class="toast" id="toast" hidden role="status"></div>
 <script>
 'use strict';
@@ -2552,7 +2575,76 @@ function bindProfilePickers(id){
 function selectedProfilePhoto(fd){const camera=fd.get('photoCamera'),gallery=fd.get('photo');return camera?.size?camera:gallery;}
 
 function showDraft(){const box=$('#draftMedia');if(!box)return;box.innerHTML=mediaDraft.map((m,i)=>`<div class="preview">${m.kind==='video'?`<video preload="metadata" muted src="${objectURL(m.blob,true)}"></video>`:`<img alt="Allegato" src="${objectURL(m.blob,true)}">`}<button type="button" data-remove-media="${i}" aria-label="Rimuovi allegato">×</button></div>`).join('');}
-function editEvent(type,e=null,link=null,shared=null){const c=C[type];if(!c)return;mediaDraft=[...(e?.media||[]),...(shared?.media||[])];formPlanLink=link||(e?.planId?{id:e.planId,at:e.scheduledAt}:null);const data=type==='meal'?{foodType:'Crocchette',product:'Crocchette',...(e?.data||{})}:e?.data||{};modal((e?'Modifica · ':'Nuovo · ')+c.label,`<form id="eventForm"><div class="fields"><label class="full">Data e ora<input type="datetime-local" name="at" required value="${esc(e?localDT(new Date(e.at)):localDT())}"></label><label class="full">Titolo (facoltativo)<input name="title" placeholder="${esc(c.label)}" value="${esc(e?.title||'')}"></label>${c.fields.map(f=>type==='meal'&&f[0]==='foodType'&&(!e||mealKind(e)==='kibble')?'<input type="hidden" name="foodType" value="Crocchette">':field(f,data[f[0]])).join('')}${type==='meal'?extrasFields(e):''}${type==='purchase'?'<div class="full notice" id="purchasePreview" hidden></div>':''}<label class="full">Note<textarea name="notes" placeholder="Aggiungi dettagli, osservazioni o ricordi…">${esc(e?.notes||'')}</textarea></label><div class="full"><b>Foto e video</b>${photoPickers("eventMedia",{multiple:true,video:true})}</div></div>${type==='walk'?'<div class="notice">Lascia cacca o pipì vuote se non hai osservato; inserisci 0 se non le ha fatte. Se le registri qui, non registrarle di nuovo separatamente.</div>':''}<div class="media-preview" id="draftMedia"></div><div class="form-actions"><button type="button" class="btn outline" data-action="close">Annulla</button><button class="btn" type="submit">Salva evento</button></div></form>`);showDraft();if(type==='purchase'){const form=$('#eventForm');form.addEventListener('input',updatePurchaseFields);form.addEventListener('change',updatePurchaseFields);updatePurchaseFields();}const addMedia=ev=>{for(const f of ev.target.files){if(!/^(image|video)\//.test(f.type)){notify('Tipo di file non supportato');continue;}mediaDraft.push({id:uid(),name:f.name,kind:f.type.startsWith('video/')?'video':'image',blob:f});}ev.target.value='';showDraft();};$('#eventMediaGallery').onchange=addMedia;$('#eventMediaCamera').onchange=addMedia;$('#eventForm').onsubmit=async ev=>{ev.preventDefault();const b=ev.submitter;b.disabled=true;try{const fd=new FormData(ev.target),d={};for(const [k] of c.fields)d[k]=String(fd.get(k)||'');if(type==='meal')d.extras=Object.keys(mealExtras).filter(k=>fd.getAll('mealExtra').includes(k)).join(',');const row={id:e?.id||shared?.eventId||uid(),type,at:iso(fd.get('at')),title:String(fd.get('title')).trim(),notes:String(fd.get('notes')).trim(),data:d,media:[...mediaDraft],...(e?.estimated?{estimated:true,estimateBatch:e.estimateBatch,acceptedHistory:!!e.acceptedHistory}:{}),...(formPlanLink?{planId:formPlanLink.id,scheduledAt:formPlanLink.at}:{})};if(formPlanLink&&events.some(x=>x.id!==row.id&&x.planId===row.planId&&x.scheduledAt===row.scheduledAt)){notify('Dose già registrata.');b.disabled=false;return;}await req('events','put',row);if(shared){try{await clearSharedImport(shared.id);}catch(err){console.warn('Pulizia condivisione:',err);}forgetShareURL();pendingShared=null;}await load();closeModal();render();notify('Evento salvato.');}catch(err){b.disabled=false;fail(err);}};}
+
+const eventEntryGuides={
+ walk:{fields:['place'],prompt:'Dove siete andati?'},
+ poop:{fields:['count','stool'],prompt:'Com’era?'},
+ pee:{fields:['count'],prompt:'Quante pipì ha fatto?'},
+ meal:{fields:['meal','foodType'],prompt:'Che pasto ha fatto?',save:'Salva pasto'},
+ snack:{fields:['product'],prompt:'Che snack le hai dato?'},
+ dose:{fields:['product','quantity'],prompt:'Quale cura hai registrato?'},
+ vet:{fields:['reason','doctor'],prompt:'Perché siete andati dal veterinario?'},
+ vaccine:{fields:['product'],prompt:'Quale vaccino ha fatto?'},
+ parasite:{fields:['product','quantity'],prompt:'Quale prodotto hai usato?'},
+ purchase:{fields:['kind','product','bags','bagKg','cost'],prompt:'Che cosa hai comprato?'},
+ health:{fields:['symptom','severity'],prompt:'Che cosa hai notato?'},
+ weight:{fields:['kg'],prompt:'Quanto pesa oggi?'},
+ training:{fields:['activity'],prompt:'A cosa avete giocato?',save:'Salva gioco'},
+ groom:{fields:['activity'],prompt:'Che cosa avete fatto?'},
+ memory:{fields:[],prompt:'Scegli una foto o un video.'}
+};
+const gameSuggestions=[['👃','Gioco olfattivo'],['🎾','Riporto'],['🧩','Problem solving'],['🐾','Allenamento']];
+function mealTimeChoices(current){
+ const icons=['🌅','☀️','🌙','🍽️'];
+ return `<fieldset class="entry-picks full"><legend>Tipo di pasto</legend>
+ ${choices.meal.map((value,i)=>`<label class="entry-chip"><input type="radio" name="meal" value="${esc(value)}" ${value===current?'checked':''}><span><span aria-hidden="true">${icons[i]}</span> ${esc(value)}</span></label>`).join('')}
+ <label class="entry-chip"><input type="radio" name="meal" value="" ${!choices.meal.includes(current)?'checked':''}><span>Non indicato</span></label></fieldset>`;
+}
+function eventEntryBody(type,e,data,shared){
+ const c=C[type],guide=eventEntryGuides[type];
+ const mainFields=guide.fields.map(key=>c.fields.find(f=>f[0]===key));
+ const extraFields=c.fields.filter(([key])=>!guide.fields.includes(key));
+ const renderField=f=>{
+  const [key]=f;
+  if(type==='meal'&&key==='meal')return mealTimeChoices(data.meal);
+  if(type==='meal'&&key==='foodType'&&(!e||mealKind(e)==='kibble'))return '<input type="hidden" name="foodType" value="Crocchette">';
+  return field(f,data[key]);
+ };
+ const at=e?new Date(e.at):new Date(),attachmentCount=(e?.media?.length||0)+(shared?.media?.length||0);
+ const media=`<div class="entry-media">${photoPickers('eventMedia',{multiple:true,video:true})}<div class="media-preview" id="draftMedia"></div></div>`;
+ const mediaGroup=type==='memory'||attachmentCount?media:`<details class="entry-options"><summary>📷 Foto e video</summary>${media}</details>`;
+ const games=type==='training'?`<div class="entry-picks game-picks" role="group" aria-label="Idee per il gioco">${gameSuggestions.map(([icon,value])=>`<button type="button" class="entry-choice" data-game-choice="${esc(value)}" aria-pressed="${value===data.activity}"><span aria-hidden="true">${icon}</span> ${esc(value)}</button>`).join('')}</div>`:'';
+ return `<form id="eventForm" class="event-entry">
+ <div class="entry-guide"><span aria-hidden="true">${cuteEventArt(type)}</span><strong>${esc(guide.prompt)}</strong></div>
+ ${games}
+ <div class="fields entry-main-fields">${mainFields.map(renderField).join('')}${type==='meal'?extrasFields(e):''}${type==='purchase'?'<div class="full notice" id="purchasePreview" hidden></div>':''}</div>
+ ${mediaGroup}
+ <details class="entry-options"><summary>✏️ Altri dettagli</summary><div class="fields entry-extra-fields">
+ <label class="full">Titolo (facoltativo)<input name="title" placeholder="${esc(c.label)}" value="${esc(e?.title||'')}"></label>
+ ${extraFields.map(renderField).join('')}
+ ${type==='walk'?'<div class="full notice">Lascia cacca o pipì vuote se non le hai osservate. Usa 0 se sai che non le ha fatte. Se le registri qui, evita di registrarle di nuovo separatamente.</div>':''}
+ <label class="full">Note<textarea name="notes" placeholder="Aggiungi un’osservazione o un ricordo…">${esc(e?.notes||'')}</textarea></label>
+ </div></details>
+ <details class="entry-options entry-date"><summary>🕒 ${esc(e?dateText(at):'Oggi')} · ${esc(timeText(at))}</summary>
+ <label>Data e ora<input type="datetime-local" name="at" required value="${esc(localDT(at))}"></label></details>
+ <div class="form-actions"><button type="button" class="btn outline" data-action="close">Annulla</button><button class="btn" type="submit">${esc(e?'Salva modifiche':guide.save||'Salva evento')}</button></div>
+ </form>`;
+}
+function bindGameSuggestions(form){
+ const activity=form.elements.activity,buttons=[...form.querySelectorAll('[data-game-choice]')];
+ if(!buttons.length)return;
+ const sync=()=>buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.gameChoice===activity.value)));
+ activity.addEventListener('input',sync);
+ buttons.forEach(button=>button.addEventListener('click',()=>{activity.value=button.dataset.gameChoice;sync();}));
+}
+function editEvent(type,e=null,link=null,shared=null){const c=C[type];if(!c)return;mediaDraft=[...(e?.media||[]),...(shared?.media||[])];formPlanLink=link||(e?.planId?{id:e.planId,at:e.scheduledAt}:null);const data=type==='meal'?{foodType:'Crocchette',product:'Crocchette',...(e?.data||{})}:e?.data||{};modal((e?'Modifica · ':'Nuovo · ')+c.label,eventEntryBody(type,e,data,shared));const entryForm=$('#eventForm');
+ if(type==='training')bindGameSuggestions(entryForm);
+ entryForm.addEventListener('invalid',ev=>{const section=ev.target.closest('details');if(section)section.open=true;},true);
+ entryForm.elements.at.addEventListener('change',ev=>{
+  const stamp=new Date(ev.target.value),summary=entryForm.querySelector('.entry-date summary');
+  summary.textContent=Number.isFinite(stamp.getTime())?'🕒 '+(dayKey(stamp)===dayKey()?'Oggi':dateText(stamp))+' · '+timeText(stamp):'🕒 Data e ora';
+ });
+ showDraft();if(type==='purchase'){const form=$('#eventForm');form.addEventListener('input',updatePurchaseFields);form.addEventListener('change',updatePurchaseFields);updatePurchaseFields();}const addMedia=ev=>{for(const f of ev.target.files){if(!/^(image|video)\//.test(f.type)){notify('Tipo di file non supportato');continue;}mediaDraft.push({id:uid(),name:f.name,kind:f.type.startsWith('video/')?'video':'image',blob:f});}ev.target.value='';showDraft();};$('#eventMediaGallery').onchange=addMedia;$('#eventMediaCamera').onchange=addMedia;$('#eventForm').onsubmit=async ev=>{ev.preventDefault();const b=ev.submitter;b.disabled=true;try{const fd=new FormData(ev.target),d={};for(const [k] of c.fields)d[k]=String(fd.get(k)||'');if(type==='meal')d.extras=Object.keys(mealExtras).filter(k=>fd.getAll('mealExtra').includes(k)).join(',');const row={id:e?.id||shared?.eventId||uid(),type,at:iso(fd.get('at')),title:String(fd.get('title')).trim(),notes:String(fd.get('notes')).trim(),data:d,media:[...mediaDraft],...(e?.estimated?{estimated:true,estimateBatch:e.estimateBatch,acceptedHistory:!!e.acceptedHistory}:{}),...(formPlanLink?{planId:formPlanLink.id,scheduledAt:formPlanLink.at}:{})};if(formPlanLink&&events.some(x=>x.id!==row.id&&x.planId===row.planId&&x.scheduledAt===row.scheduledAt)){notify('Dose già registrata.');b.disabled=false;return;}await req('events','put',row);if(shared){try{await clearSharedImport(shared.id);}catch(err){console.warn('Pulizia condivisione:',err);}forgetShareURL();pendingShared=null;}await load();closeModal();render();notify('Evento salvato.');}catch(err){b.disabled=false;fail(err);}};}
 
 function eventFacts(e){
  const c=C[e.type]||C.memory;
