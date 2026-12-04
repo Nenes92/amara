@@ -643,9 +643,9 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .hero[data-sky]>div{min-width:0;overflow-wrap:anywhere}
 :root[data-scenery][data-theme] .hero[data-sky] .hero-speech{
  position:relative;grid-column:1/-1;align-self:end;justify-self:end;
- width:min(86%,340px);min-height:77px;padding:20px 34px 16px 21px;
+ display:grid;align-content:center;width:min(86%,340px);min-height:82px;padding:24px 34px 20px;
  border:0;border-radius:33% 24% 31% 26%;background:transparent;
- color:#3d4b37;text-align:left;isolation:isolate;z-index:2;
+ color:#3d4b37;text-align:center;isolation:isolate;z-index:2;
 }
 .hero-speech-cloud{
  position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
@@ -662,7 +662,7 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .home-progress-compact b{color:var(--ink);font-size:12px;white-space:nowrap}
 .home-progress-caption{white-space:nowrap}
 @media(max-width:350px){
- :root[data-scenery][data-theme] .hero[data-sky] .hero-speech{width:93%;padding-inline-start:18px}
+ :root[data-scenery][data-theme] .hero[data-sky] .hero-speech{width:93%}
 }
 .home-progress-wrap{max-width:640px;margin:9px auto 0;padding:7px 9px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--paper) 64%,transparent)}
 .home-progress-wrap .home-progress-compact{margin:0}
@@ -1149,8 +1149,6 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 .daily-counters.paw-menu .paw-pad[data-routine-state]{
  stroke:var(--routine-glow);stroke-opacity:.62;
 }
-.daily-counters.paw-menu .paw-pad:nth-child(-n+3){transform:translateX(12px)}
-.daily-counters.paw-menu .daily-counter:nth-child(-n+3){position:relative;inset-inline-start:12%}
 .paw-menu>:not(.paw-print){grid-column:span 2;min-width:0}
 .paw-menu>:is(:nth-child(1),:nth-child(4)){margin-block-start:18px}
 .paw-menu>:nth-child(5){grid-column:3 / span 4}
@@ -1162,24 +1160,22 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 .daily-counters.paw-menu{
  grid-template-rows:1fr auto;min-height:clamp(298px,calc(242px + 14.5vw),334px);padding:12px 0 39px;
 }
-.daily-counters.paw-menu .daily-counter{gap:7px;min-height:0;padding:5px 2px;box-shadow:none}
-.daily-counters.paw-menu .daily-shape{
- width:var(--paw-toe-width);height:var(--paw-toe-height);aspect-ratio:auto;border-radius:var(--paw-toe-radius);
- border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 60%,transparent);
+.daily-counters.paw-menu .daily-counter{
+ position:absolute;grid-area:auto;gap:3px;margin:0;padding:4px;min-height:0;
+ background:transparent;box-shadow:none;
 }
-.daily-counters.paw-menu .daily-art{width:74%;height:74%}
+.daily-counters.paw-menu .daily-counter:focus-visible{
+ background:color-mix(in srgb,var(--accent) 19%,transparent);
+}
+.daily-counters.paw-menu .daily-shape{width:clamp(24px,8vw,43px);height:auto;aspect-ratio:1}
+.daily-counters.paw-menu .daily-number{
+ min-width:17px;height:17px;padding:0 2px;right:-5px;top:-3px;font-size:10px;border-width:1px;
+}
 :root[data-theme][data-scenery] .daily-counters.paw-menu .daily-number{background:var(--accent);color:var(--paper)}
-.daily-counters.paw-menu [data-count-event="snack"]{
- justify-self:end;width:calc(100% - 8px);margin-block-start:32px;
- position:relative;inset-block-start:clamp(56px,17vw,80px);
-}
-.daily-counters.paw-menu [data-count-event="snack"] .daily-shape{
- width:calc(var(--paw-toe-width) * .86);height:calc(var(--paw-toe-height) * .86);
-}
-.daily-counters.paw-menu [data-count-event="meal"]{justify-self:center;max-width:126px}
-.daily-counters.paw-menu [data-count-event="meal"] .daily-shape{
- width:var(--paw-palm-width);height:var(--paw-palm-height);border-radius:var(--paw-palm-radius);
-}
+.daily-counters.paw-menu .daily-counter small{font-size:clamp(9px,2.4vw,12px);max-width:90%}
+.daily-counters.paw-menu .daily-counter .probable-count{display:block;margin:1px 0 0}
+.daily-counters.paw-menu [data-count-event="snack"]>*{transform:translate(4px,-2px)}
+.daily-counters.paw-menu [data-count-event="meal"] .daily-shape{width:clamp(36px,12vw,57px)}
 :root[data-scenery][data-theme] .care-fold-grid.paw-menu .home-fold .fold-toggle .fold-icon{
  width:var(--paw-toe-width);height:var(--paw-toe-height);border-radius:var(--paw-toe-radius);
 }
@@ -1733,9 +1729,11 @@ function yesterdayPoopCount(rows,now=new Date()){
  if(!rows.some(e=>statisticsDay(e)&&statisticsDay(e)<=yesterday))return null;
  return metrics(rows.filter(e=>statisticsDay(e)===yesterday)).poops;
 }
-function quickMetric(type,i,n,l,yesterday=null,probable=0){
+function quickMetric(type,i,n,l,yesterday=null,probable=0,pad=null){
  const state=dailyRoutineState(type,n,yesterday),label={good:'Obiettivo raggiunto',warn:'Da completare',low:'Sotto il riferimento'}[state]||'';
- return `<button type="button" class="daily-counter" ${state?'data-routine-state="'+state+'"':''} data-count-event="${type}" aria-label="Registra ${esc(C[type].label)}: aggiungi uno. Totale di oggi: ${esc(n)}${type==='poop'?'. Tap: consistenza. Doppio tap: certezza e consistenza'+(probable?'. Di cui '+probable+' incerte':''):''}${label?'. '+label:''}"><span class="daily-shape">${counterArt(type)}<strong class="daily-number">${esc(n)}</strong></span><small>${esc(l)}${type==='poop'&&probable?`<span class="probable-count">${esc(probable)} inc.</span>`:''}</small></button>`;
+ const placement=pad?` style="left:${1+pad.x*98/400}%;top:${pad.y*100/230}%;width:${pad.width*98/400}%;height:${pad.height*100/230}%;clip-path:url(#home-paw-${type})"`:'';
+
+ return `<button type="button" class="daily-counter"${placement} ${state?'data-routine-state="'+state+'"':''} data-count-event="${type}" aria-label="Registra ${esc(C[type].label)}: aggiungi uno. Totale di oggi: ${esc(n)}${type==='poop'?'. Tap: consistenza. Doppio tap: certezza e consistenza'+(probable?'. Di cui '+probable+' incerte':''):''}${label?'. '+label:''}"><span class="daily-shape">${counterArt(type)}<strong class="daily-number">${esc(n)}</strong></span><small>${esc(l)}${type==='poop'&&probable?`<span class="probable-count">${esc(probable)} inc.</span>`:''}</small></button>`;
 }
 
 const DEFAULT_MEAL_TIMES=['12:00','19:00'];
@@ -2368,7 +2366,9 @@ function homeCompanion(m,due,up,now=new Date()){
 }
 const homeHintAnimations=new WeakMap();
 function pulseHomeHint(element,duration){
- const glow={outline:'2px solid #dfb360',outlineOffset:'2px',boxShadow:'0 0 16px 3px #dfb36099'};
+ const glow=element.matches('.paw-menu .daily-counter')
+  ?{background:'#dfb36057'}
+  :{outline:'2px solid #dfb360',outlineOffset:'2px',boxShadow:'0 0 16px 3px #dfb36099'};
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const frames=reduced?[glow,glow]:[glow,{...glow,offset:.7},{}];
  homeHintAnimations.get(element)?.cancel();
@@ -2419,9 +2419,23 @@ const pawOutlines=[
  'M105 183C106 155 140 156 155 129C170 101 231 102 246 129C262 157 296 157 296 183C296 223 242 213 201 213C163 213 105 225 105 183Z'
 ];
 const homeSnackOutline='M300 167C301 143 322 113 345 96C365 83 384 88 392 105C402 127 382 148 350 164C324 178 300 181 300 167Z';
+const pawCounterTypes=['walk','poop','pee','snack','meal'];
+// Bounds use the same coordinates as the paw drawing so each outline is also its hit area.
+const homePawBounds=[
+ {x:16,y:29,width:89,height:98,shift:12},
+ {x:114,y:3,width:91,height:94,shift:12},
+ {x:218,y:3,width:91,height:94,shift:12},
+ {x:299,y:87,width:99,height:90,shift:0},
+ {x:104,y:107,width:194,height:111,shift:0}
+];
 function pawPrint(states=[]){
- const types=['walk','poop','pee','snack','meal'];
- return `<svg class="paw-print" viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true" focusable="false">${pawOutlines.map((d,i)=>`<path class="paw-pad" data-paw-counter="${types[i]}" ${states[i]?`data-routine-state="${states[i]}"`:''} d="${states.length&&types[i]==='snack'?homeSnackOutline:d}"/>`).join('')}</svg>`;
+ const home=states.length>0;
+ const paths=pawOutlines.map((d,i)=>home&&pawCounterTypes[i]==='snack'?homeSnackOutline:d);
+ const clips=home?`<defs>${paths.map((d,i)=>{
+  const {x,y,width,height,shift}=homePawBounds[i];
+  return `<clipPath id="home-paw-${pawCounterTypes[i]}" clipPathUnits="objectBoundingBox"><path d="${d}" transform="scale(${1/width} ${1/height}) translate(${shift-x} ${-y})"/></clipPath>`;
+ }).join('')}</defs>`:'';
+ return `<svg class="paw-print" viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true" focusable="false">${clips}${paths.map((d,i)=>`<path class="paw-pad" data-paw-counter="${pawCounterTypes[i]}" ${states[i]?`data-routine-state="${states[i]}"`:''} ${home?`transform="translate(${homePawBounds[i].shift} 0)"`:''} d="${d}"/>`).join('')}</svg>`;
 }
 function homeCarePanel(active){
  if(!active.length)return '';
@@ -2438,7 +2452,7 @@ function homeCarePanel(active){
   <p class="counter-hint">Dosi giornaliere: dalle 02:00 alle 02:00. Riquadro = prossima dose. Tocca una cura per registrarla.</p>
  </section>`;
 }
-function renderHome(){const t=events.filter(e=>statisticsDay(e)===careDayKey()),m=metrics(t),yesterdayPoops=yesterdayPoopCount(events),due=dueToday(),up=reminders(),active=due.filter(s=>s.started),selected=favoriteCounters();return `<section class="hero" data-sky="${homeSky()}"><div><div class="eyebrow">${esc(profile.greeting??"La mia compagna di avventure")}</div><h1>${esc(profile.name||'Il mio cane')}</h1><p>${esc(dateText(careDayStart()))}</p></div><button style="padding:0;border-radius:50%" data-nav="settings" aria-label="Profilo">${avatar()}</button>${homeCompanion(m,due,up)}</section>${homeProgress(m,due)}<section class="section home-routine"><div class="section-head"><h2 class="home-color-heading palette-home"><span aria-hidden="true">🐾</span> Oggi, in breve</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Personalizza contatori">Personalizza</button><button class="btn outline small" data-nav="stats">Statistiche</button></div></div><div class="daily-counters ${selected.length===5?'paw-menu':''}" style="--daily-count:${Math.max(1,selected.length)}">${selected.map(k=>quickMetric(k,C[k].icon,m[counterKeys[k]],counterLabels[k],yesterdayPoops,m.probablePoops)).join('')}${selected.length===5?pawPrint(selected.map(k=>dailyRoutineState(k,m[counterKeys[k]],yesterdayPoops))):''}</div>${routineTapGuide(selected)}</section>${homeCarePanel(active)}<section class="section"><div class="section-head"><h2 class="home-color-heading palette-stats"><span aria-hidden="true">⭐</span> Preferiti</h2><div class="section-actions"><button class="btn outline small" data-action="favorites">Modifica</button><button class="btn outline small" data-action="choose">Tutti gli eventi</button></div></div><div class="quick home-favorites">${favoriteIconGroups()}</div>${favorites().length?'':'<p class="muted">Seleziona gli eventi preferiti con Modifica.</p>'}</section>${homeAccordion(due,up,!active.length)}<div class="footer-note">Gli aloni indicano i tuoi riferimenti di routine, non una valutazione della salute. I contatori mostrano soltanto ciò che hai registrato, non necessariamente tutte le attività svolte.</div>`;}
+function renderHome(){const t=events.filter(e=>statisticsDay(e)===careDayKey()),m=metrics(t),yesterdayPoops=yesterdayPoopCount(events),due=dueToday(),up=reminders(),active=due.filter(s=>s.started),selected=favoriteCounters();return `<section class="hero" data-sky="${homeSky()}"><div><div class="eyebrow">${esc(profile.greeting??"La mia compagna di avventure")}</div><h1>${esc(profile.name||'Il mio cane')}</h1><p>${esc(dateText(careDayStart()))}</p></div><button style="padding:0;border-radius:50%" data-nav="settings" aria-label="Profilo">${avatar()}</button>${homeCompanion(m,due,up)}</section>${homeProgress(m,due)}<section class="section home-routine"><div class="section-head"><h2 class="home-color-heading palette-home"><span aria-hidden="true">🐾</span> Oggi, in breve</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Personalizza contatori">Personalizza</button><button class="btn outline small" data-nav="stats">Statistiche</button></div></div><div class="daily-counters ${selected.length===5?'paw-menu':''}" style="--daily-count:${Math.max(1,selected.length)}">${selected.map((k,i)=>quickMetric(k,C[k].icon,m[counterKeys[k]],counterLabels[k],yesterdayPoops,m.probablePoops,selected.length===5?homePawBounds[i]:null)).join('')}${selected.length===5?pawPrint(selected.map(k=>dailyRoutineState(k,m[counterKeys[k]],yesterdayPoops))):''}</div>${routineTapGuide(selected)}</section>${homeCarePanel(active)}<section class="section"><div class="section-head"><h2 class="home-color-heading palette-stats"><span aria-hidden="true">⭐</span> Preferiti</h2><div class="section-actions"><button class="btn outline small" data-action="favorites">Modifica</button><button class="btn outline small" data-action="choose">Tutti gli eventi</button></div></div><div class="quick home-favorites">${favoriteIconGroups()}</div>${favorites().length?'':'<p class="muted">Seleziona gli eventi preferiti con Modifica.</p>'}</section>${homeAccordion(due,up,!active.length)}<div class="footer-note">Gli aloni indicano i tuoi riferimenti di routine, non una valutazione della salute. I contatori mostrano soltanto ciò che hai registrato, non necessariamente tutte le attività svolte.</div>`;}
 function inRange(e,f,t){const k=dayKey(new Date(e.at));return (!f||k>=f)&&(!t||k<=t);}
 function statisticsDay(e){const at=Date.parse(e.at);if(!Number.isFinite(at))return '';return (['walk','poop','pee','snack','meal'].includes(e.type)||isDoseEvent(e))?careDayKey(at):dayKey(new Date(at));}
 function statsInRange(e,f,t){const k=statisticsDay(e);return !!k&&(!f||k>=f)&&(!t||k<=t);}

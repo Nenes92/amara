@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Polpastrelli interattivi e nuvoletta centrata
+- Nella Home il testo della nuvoletta è centrato e più distante dai bordi.
+- Ogni polpastrello, incluso il palmo, è un pulsante che contiene icona, contatore ed etichetta. I contorni mantengono il colore di stato.
+- File: `index.html`, `sw.js` (cache v114). Verificati in Chromium il layout a 320, 390 e 960 px, il contenuto dentro i contorni e la registrazione dalla zampa.
+
 ## 2026-12-04 — Mignolino della zampa e nuvoletta di Amara
 - Nella Home i primi tre polpastrelli si spostano leggermente a destra. Snack scende a lato del palmo, con un contorno inclinato e separato.
 - Il fumetto della Home è una nuvoletta irregolare rivolta verso il profilo. Amara parla in prima persona e il tocco continua a evidenziare il contatore o la cura indicata.
