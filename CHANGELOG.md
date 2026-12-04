@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Ultimi eventi dal diario in Home
+- La Home usa le stesse curve e la stessa disposizione di icone e orari del Diario. La sezione si chiama «Ultimi eventi dal diario» e il pulsante dei Preferiti «Tutti gli eventi».
+- Rimossa dalla Home la scorciatoia «Crocchette e acquisti», disponibile nelle Statistiche.
+- File: `index.html`, `sw.js` (cache v117). Verificati in Chromium a 320, 390 e 960 px la corrispondenza delle due scie, il selettore degli eventi, gli acquisti nelle Statistiche e la scorciatoia delle scadenze.
+
 ## 2026-12-04 — Icone più grandi nelle zampe
 - In Home, Cure e Programmi di cura le icone occupano più spazio nei polpastrelli. Etichette e contatori restano dentro le sagome.
 - File: `index.html`, `sw.js` (cache v116). Verificati in Chromium il contenimento a 320, 390 e 960 px e i tocchi sui polpastrelli.

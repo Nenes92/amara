@@ -153,7 +153,7 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 @media(max-width:370px){.daily-counters{gap:2px}.daily-counter small{font-size:10px}.daily-shape{width:clamp(42px,13.8vw,60px)}.daily-number{min-width:22px;height:22px;font-size:12px}}
 
 /* Home: warm neutral surfaces, color only on the small identifying accents. */
-.home-accordion{display:flex;flex-direction:column;gap:9px}
+.home-care-fallback>.home-fold{grid-column:2}
 .home-fold{--fold-accent:#94754f;--fold-tint:#f0e2ca;--fold-surface:#fffaf0;border:1px solid var(--line);border-radius:16px;background:var(--fold-surface);overflow:hidden;box-shadow:0 2px 8px #3a302308}
 .home-fold.fold-recent{--fold-accent:#527f83;--fold-tint:#dcebed}
 .home-fold.fold-care{--fold-accent:#a47779;--fold-tint:#f0dfda}
@@ -191,9 +191,6 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .fold-grid .fold-chevron{position:absolute;top:15px;right:11px}
 .fold-grid .fold-toggle[aria-expanded=true]{border-color:var(--fold-accent);box-shadow:inset 0 0 0 1px var(--fold-accent)}
 .fold-grid .fold-body{grid-column:1/-1;order:1;border:1px solid var(--line);border-radius:15px;background:var(--fold-surface);min-width:0;padding:12px}
-.fold-three .home-fold:nth-child(3) .fold-toggle{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;min-height:66px;gap:10px;padding:10px 12px}
-.fold-three .home-fold:nth-child(3) .fold-text{flex:1;padding-right:24px;width:auto}
-.fold-three .home-fold:nth-child(3) .fold-chevron{top:50%;margin-top:-9px}
 .fold-grid .home-fold.fold-nature{--fold-accent:#779566;--fold-tint:#e1e9d4}
 .fold-grid .home-fold.fold-violet{--fold-accent:#8f81a2;--fold-tint:#e8e1ee}
 :root[data-theme="dark"] .fold-grid .home-fold.fold-nature{--fold-accent:#b2c69a;--fold-tint:#4c6048;--fold-surface:#40483a}
@@ -1021,17 +1018,17 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
 .dialog[data-panel-scope] .care-timeline:not(.care-sweep)>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3))>.btn{justify-self:end}
 
 /* Short entries can reach the edges while longer ones keep room to wrap. */
-#historyResults .event-timeline .timeline-day>.event{
+.event-timeline.scent-timeline .timeline-day>.event{
  --scent-position:calc(50% + var(--scent-offset,0) * 46%);
  width:fit-content;max-width:min(53%,330px);margin-inline:0 auto;
  inset-inline-start:var(--scent-position);transform:translateX(calc(-1 * var(--scent-position)));
  flex-direction:row;
 }
-#historyResults .event-timeline .timeline-event-title{flex-direction:row}
-#historyResults .event-timeline .timeline-day>.event[data-scent-side="right"],
-#historyResults .event-timeline [data-scent-side="right"] .timeline-event-title{flex-direction:row-reverse}
-#historyResults .timeline-event-title b{min-width:0;overflow-wrap:anywhere}
-#historyResults .timeline-event-title .event-icon{
+.event-timeline.scent-timeline .timeline-day>.event .timeline-event-title{flex-direction:row}
+.event-timeline.scent-timeline .timeline-day>.event[data-scent-side="right"],
+.event-timeline.scent-timeline .timeline-day>.event[data-scent-side="right"] .timeline-event-title{flex-direction:row-reverse}
+.event-timeline.scent-timeline .timeline-event-title b{min-width:0;overflow-wrap:anywhere}
+.event-timeline.scent-timeline .timeline-event-title .event-icon{
  flex:none;background:radial-gradient(circle,color-mix(in srgb,currentColor 18%,transparent),transparent 74%);
 }
 
@@ -2317,12 +2314,9 @@ function foodFold(scope){
  const sub=t.rows.length?formatKg(t.kg)+' · '+money(t.cost)+' · Tutto':'Quantità e spese';
  return homePanel('food',kibbleIcon(),'Crocchette e acquisti',sub,foodPanel(events),scope,'food');
 }
-function homeAccordion(due,up,showSchedule){
- return `<div class="section"><h2 class="home-color-heading palette-history"><span aria-hidden="true">📖</span> Esplora il suo diario</h2><div class="home-accordion fold-grid fold-three" aria-label="Riepiloghi della home">${foodFold('home')}${showSchedule?careScheduleFold(due,up,'home'):''}</div></div>`;
-}
 function homeRecentEvents(){
  return `<section class="section home-recent-events" aria-labelledby="homeRecentTitle">
-  <div class="section-head"><h2 id="homeRecentTitle" class="home-color-heading palette-history"><span aria-hidden="true">📖</span> Ultimi eventi</h2><button class="btn outline small" data-nav="history">Apri diario</button></div>
+  <div class="section-head"><h2 id="homeRecentTitle" class="home-color-heading palette-history"><span aria-hidden="true">📖</span> Ultimi eventi dal diario</h2><button class="btn outline small" data-nav="history">Apri diario</button></div>
   ${events.length?historyPreview(events,'day',10,eventTrail(diaryBends)):empty('Il diario è ancora vuoto.','📖')}
  </section>`;
 }
@@ -2479,7 +2473,7 @@ function homeCarePanel(active){
   <p class="counter-hint">Dosi giornaliere: dalle 02:00 alle 02:00. Riquadro = prossima dose. Tocca una cura per registrarla.</p>
  </section>`;
 }
-function renderHome(){const t=events.filter(e=>statisticsDay(e)===careDayKey()),m=metrics(t),yesterdayPoops=yesterdayPoopCount(events),due=dueToday(),up=reminders(),active=due.filter(s=>s.started),selected=favoriteCounters();return `<section class="hero" data-sky="${homeSky()}"><div><div class="eyebrow">${esc(profile.greeting??"La mia compagna di avventure")}</div><h1>${esc(profile.name||'Il mio cane')}</h1><p>${esc(dateText(careDayStart()))}</p></div><button style="padding:0;border-radius:50%" data-nav="settings" aria-label="Profilo">${avatar()}</button>${homeCompanion(m,due,up)}</section>${homeProgress(m,due)}<section class="section home-routine"><div class="section-head"><h2 class="home-color-heading palette-home"><span aria-hidden="true">🐾</span> Oggi, in breve</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Personalizza contatori">Personalizza</button><button class="btn outline small" data-nav="stats">Statistiche</button></div></div><div class="daily-counters ${selected.length===5?'paw-menu':''}" style="--daily-count:${Math.max(1,selected.length)}">${selected.map((k,i)=>quickMetric(k,C[k].icon,m[counterKeys[k]],counterLabels[k],yesterdayPoops,m.probablePoops,selected.length===5?homePawBounds[i]:null)).join('')}${selected.length===5?pawPrint('home',pawCounterTypes,selected.map(k=>dailyRoutineState(k,m[counterKeys[k]],yesterdayPoops))):''}</div>${routineTapGuide(selected)}</section>${homeCarePanel(active)}<section class="section"><div class="section-head"><h2 class="home-color-heading palette-stats"><span aria-hidden="true">⭐</span> Registra dai preferiti</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Modifica preferiti">Modifica</button><button class="btn outline small" data-action="choose">Altri eventi</button></div></div><div class="quick home-favorites">${favoriteIconGroups()}</div>${favorites().length?'':'<p class="muted">Aggiungi i tipi di evento che registri più spesso con Modifica.</p>'}</section>${homeAccordion(due,up,!active.length)}${homeRecentEvents()}<div class="footer-note">Gli aloni indicano i tuoi riferimenti di routine, non una valutazione della salute. I contatori mostrano soltanto ciò che hai registrato, non necessariamente tutte le attività svolte.</div>`;}
+function renderHome(){const t=events.filter(e=>statisticsDay(e)===careDayKey()),m=metrics(t),yesterdayPoops=yesterdayPoopCount(events),due=dueToday(),up=reminders(),active=due.filter(s=>s.started),selected=favoriteCounters();return `<section class="hero" data-sky="${homeSky()}"><div><div class="eyebrow">${esc(profile.greeting??"La mia compagna di avventure")}</div><h1>${esc(profile.name||'Il mio cane')}</h1><p>${esc(dateText(careDayStart()))}</p></div><button style="padding:0;border-radius:50%" data-nav="settings" aria-label="Profilo">${avatar()}</button>${homeCompanion(m,due,up)}</section>${homeProgress(m,due)}<section class="section home-routine"><div class="section-head"><h2 class="home-color-heading palette-home"><span aria-hidden="true">🐾</span> Oggi, in breve</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Personalizza contatori">Personalizza</button><button class="btn outline small" data-nav="stats">Statistiche</button></div></div><div class="daily-counters ${selected.length===5?'paw-menu':''}" style="--daily-count:${Math.max(1,selected.length)}">${selected.map((k,i)=>quickMetric(k,C[k].icon,m[counterKeys[k]],counterLabels[k],yesterdayPoops,m.probablePoops,selected.length===5?homePawBounds[i]:null)).join('')}${selected.length===5?pawPrint('home',pawCounterTypes,selected.map(k=>dailyRoutineState(k,m[counterKeys[k]],yesterdayPoops))):''}</div>${routineTapGuide(selected)}</section>${homeCarePanel(active)}<section class="section"><div class="section-head"><h2 class="home-color-heading palette-stats"><span aria-hidden="true">⭐</span> Registra dai preferiti</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Modifica preferiti">Modifica</button><button class="btn outline small" data-action="choose">Tutti gli eventi</button></div></div><div class="quick home-favorites">${favoriteIconGroups()}</div>${favorites().length?'':'<p class="muted">Aggiungi i tipi di evento che registri più spesso con Modifica.</p>'}</section>${active.length?'':`<div class="section fold-grid home-care-fallback">${careScheduleFold(due,up,'home')}</div>`}${homeRecentEvents()}<div class="footer-note">Gli aloni indicano i tuoi riferimenti di routine, non una valutazione della salute. I contatori mostrano soltanto ciò che hai registrato, non necessariamente tutte le attività svolte.</div>`;}
 function inRange(e,f,t){const k=dayKey(new Date(e.at));return (!f||k>=f)&&(!t||k<=t);}
 function statisticsDay(e){const at=Date.parse(e.at);if(!Number.isFinite(at))return '';return (['walk','poop','pee','snack','meal'].includes(e.type)||isDoseEvent(e))?careDayKey(at):dayKey(new Date(at));}
 function statsInRange(e,f,t){const k=statisticsDay(e);return !!k&&(!f||k>=f)&&(!t||k<=t);}
@@ -2532,7 +2526,7 @@ function groupEvents(list,period='day',nextOffset=null){
   if(!groups.has(key))groups.set(key,{label,rows:[]});
   groups.get(key).rows.push(event);
  }
- return '<div class="event-timeline">'+[...groups.values()].map(({label,rows})=>`<section class="timeline-day"><h3 class="group-day">${esc(label)}</h3>${rows.map(e=>eventRow(e,true,period!=='day',nextOffset?nextOffset():null)).join('')}</section>`).join('')+'</div>';
+ return `<div class="event-timeline${nextOffset?' scent-timeline':''}">`+[...groups.values()].map(({label,rows})=>`<section class="timeline-day"><h3 class="group-day">${esc(label)}</h3>${rows.map(e=>eventRow(e,true,period!=='day',nextOffset?nextOffset():null)).join('')}</section>`).join('')+'</div>';
 }
 function activeHistoryTheme(){
  const f=historyFilter;
