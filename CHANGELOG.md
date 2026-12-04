@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Ritocchi visivi alla Home
+- Mini progresso raccolto in un riquadro sottile, con icone distribuite lungo tutta la riga e cifre più leggibili.
+- Guida riconoscibile dal pulsante «Tocchi» e freccia nel fumetto di Amara per suggerire il collegamento al contenuto evidenziato.
+- File: `index.html`, `sw.js` (cache v82). Verifica visiva aperta in TODO.md.
+
 ## 2026-12-04 — Guida e fumetto interattivo nella Home
 - La guida ai tocchi si apre dal pulsante «?» in un fumetto sopra i contatori. L’orario della giornata è allineato a destra.
 - Il fumetto di Amara evidenzia il contatore, il riepilogo o la cura indicata. Se c’è una dose scaduta, indica la prima da registrare in ordine di scadenza.

@@ -667,22 +667,27 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .hero-speech::after{content:"";position:absolute;right:28px;top:-9px;width:14px;height:11px;background:#fff8e9;clip-path:polygon(100% 0,100% 100%,0 100%)}
 .hero-speech b{color:#637d49;font-size:13px}
 :root[data-scenery][data-theme] .hero[data-sky] .hero-speech .hero-message{overflow-wrap:anywhere;font-size:12px;line-height:1.4}
-.home-progress-wrap{margin:9px 2px 0}
+.home-progress-wrap{max-width:640px;margin:9px auto 0;padding:7px 9px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--paper) 64%,transparent)}
 .home-progress-wrap .home-progress-compact{margin:0}
-.progress-mini-row{display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:4px 1px 0}
-.progress-mini{display:inline-flex;align-items:center;gap:2px;padding:2px 5px;border:1px dashed var(--line);border-radius:10px;opacity:.66;color:var(--muted)}
-.progress-mini svg{width:17px;height:17px;display:block}
+.progress-mini-row{display:flex;align-items:center;gap:5px;margin-top:5px}
+.progress-mini{display:flex;flex:1 1 0;justify-content:center;align-items:center;gap:3px;padding:2px 3px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress-mini svg{width:17px;height:17px;flex-shrink:0;display:block}
+.progress-mini[data-done="false"] svg{opacity:.68}
 .progress-mini small{font-size:10px;white-space:nowrap}
 .progress-mini[data-done="true"]{opacity:1;border:1px solid color-mix(in srgb,var(--routine-good) 65%,transparent);background:color-mix(in srgb,var(--routine-good) 13%,transparent);color:var(--ink)}
 .home-progress-wrap + .home-routine{margin-top:12px}
 .hero-speech{text-align:left}
+:root[data-scenery][data-theme] .hero[data-sky] .hero-speech{padding-inline-end:37px}
+.hero-speech .hero-hint-arrow{position:absolute;right:9px;bottom:9px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#627a4922;color:#435936;font-size:15px;line-height:1}
 .routine-footer{display:flex;align-items:center;justify-content:space-between;margin-top:3px}
 .routine-help{position:relative}
-.routine-help summary{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--soft);color:var(--ink);font-weight:800;list-style:none;cursor:pointer}
+.routine-help summary{display:flex;align-items:center;gap:5px;min-height:36px;padding:3px 8px 3px 5px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:11px;font-weight:650;list-style:none;cursor:pointer}
+.routine-help[open] summary{background:var(--soft)}
+.routine-help-mark{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:12px;font-weight:800}
 .routine-help summary::-webkit-details-marker{display:none}
-.tap-guide{position:absolute;z-index:5;left:0;bottom:calc(100% + 9px);display:grid;gap:3px;width:min(240px,calc(100vw - 32px));padding:10px;border:1px solid var(--line);border-radius:15px 15px 15px 5px;background:var(--paper);color:var(--ink);box-shadow:0 6px 24px #0005}
+.tap-guide{position:absolute;z-index:5;left:0;bottom:calc(100% + 9px);display:grid;gap:3px;width:min(240px,calc(100vw - 32px));padding:10px;border:1px solid var(--line);border-radius:17px 17px 17px 7px;background:var(--paper);color:var(--ink);box-shadow:0 6px 24px #0005}
 .tap-guide::after{content:"";position:absolute;left:12px;bottom:-6px;width:10px;height:10px;transform:rotate(45deg);background:var(--paper);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tap-guide > strong{padding:0 5px 2px;font-size:12px}
+.tap-guide > strong{margin:0 4px 3px;padding:0 1px 5px;border-bottom:1px solid var(--line);font-size:13px}
 .tap-guide-item{display:flex;align-items:center;gap:6px;text-align:left;padding:4px 5px;border-radius:10px;color:var(--muted)}
 .tap-guide-item svg,.tap-guide-symbol{width:25px;height:25px;flex:none}
 .tap-guide-symbol{display:grid;place-items:center;color:var(--ink);font-size:11px;font-weight:800;background:var(--soft);border-radius:50%}
@@ -1609,7 +1614,7 @@ function homeCompanion(m,due,up,now=new Date()){
  else if(m.walks>=3)message='Le passeggiate sono complete! Guarda qui come procede il resto della giornata.';
  else if(m.meals>0){message='Ho già '+(m.meals===1?'un pasto registrato':m.meals+' pasti registrati')+'. Ecco come procede la nostra giornata.';target='meal';}
  else message='Una nuova giornata da trascorrere insieme. Qui trovi le nostre attività registrate.';
- return `<button type="button" class="hero-speech" data-home-hint="${target}" data-hint-care="${esc(care?.p.id||'')}"><b>${esc(greeting)}</b><span class="hero-message">${esc(message)}</span></button>`;
+ return `<button type="button" class="hero-speech" data-home-hint="${target}" data-hint-care="${esc(care?.p.id||'')}"><b>${esc(greeting)}</b><span class="hero-message">${esc(message)}</span><span class="hero-hint-arrow" aria-hidden="true">↓</span></button>`;
 }
 const homeHintAnimations=new WeakMap();
 function highlightHomeHint(button){
@@ -1644,7 +1649,7 @@ function routineTapGuide(selected){
  if(selected.some(k=>['walk','pee','snack','meal'].includes(k)))tips.push('<span class="tap-guide-item"><span class="tap-guide-symbol">+1</span><span><b>1 tocco</b><small>Registra attività</small></span></span>');
  if(selected.includes('poop'))tips.push('<span class="tap-guide-item">'+cuteEventArt('poop')+'<span><b>1× Consistenza</b><small>2× Certezza + consistenza</small></span></span>');
  if(selected.includes('meal'))tips.push('<span class="tap-guide-item">'+cuteEventArt('meal')+'<span><b>2× Pasti</b><small>Scegli aggiunte</small></span></span>');
- return `<div class="routine-footer"><details class="routine-help"><summary aria-label="Guida ai tocchi">?</summary><div class="tap-guide"><strong>Guida ai tocchi</strong>${tips.join('')}</div></details><p class="routine-reset-note">Giornata 02:00 – 02:00</p></div>`;
+ return `<div class="routine-footer"><details class="routine-help"><summary aria-label="Guida ai tocchi"><span class="routine-help-mark" aria-hidden="true">?</span>Tocchi</summary><div class="tap-guide"><strong>Guida ai tocchi</strong>${tips.join('')}</div></details><p class="routine-reset-note">Giornata 02:00 – 02:00</p></div>`;
 }
 function updateHomeSky(){const el=document.querySelector('.hero[data-sky]');if(el)el.dataset.sky=homeSky();}
 function renderHome(){const t=events.filter(e=>statisticsDay(e)===careDayKey()),m=metrics(t),yesterdayPoops=yesterdayPoopCount(events),due=dueToday(),up=reminders();return `<section class="hero" data-sky="${homeSky()}"><div><div class="eyebrow">${esc(profile.greeting??"La mia compagna di avventure")}</div><h1>${esc(profile.name||'Il mio cane')}</h1><p>${esc(dateText(careDayStart()))}</p></div><button style="padding:0;border-radius:50%" data-nav="settings" aria-label="Profilo">${avatar()}</button>${homeCompanion(m,due,up)}</section>${homeProgress(m,due)}<section class="section home-routine"><div class="section-head"><h2>Oggi, in breve</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Personalizza contatori">Personalizza</button><button class="btn outline small" data-nav="stats">Statistiche</button></div></div><div class="daily-counters ${favoriteCounters().length===5?'daily-pyramid':''}" style="--daily-count:${Math.max(1,favoriteCounters().length)}">${favoriteCounters().map(k=>quickMetric(k,C[k].icon,m[counterKeys[k]],counterLabels[k],yesterdayPoops,m.probablePoops)).join('')}</div>${routineTapGuide(favoriteCounters())}</section>${due.some(s=>s.started)?`<section class="section home-care-panel"><div class="section-head"><h2>Cure attive</h2><button class="btn outline small" data-nav="care">Gestisci</button></div><div class="home-care-grid">${due.filter(s=>s.started).map(careCard).join('')}</div><p class="counter-hint">Dosi giornaliere: dalle 02:00 alle 02:00. Riquadro = prossima dose. Tocca una cura per registrarla.</p></section>`:''}<section class="section"><div class="section-head"><h2>Preferiti</h2><div class="section-actions"><button class="btn outline small" data-action="favorites">Modifica</button><button class="btn outline small" data-action="choose">Tutti gli eventi</button></div></div><div class="quick home-favorites">${favoriteIconGroups()}</div>${favorites().length?'':'<p class="muted">Seleziona gli eventi preferiti con Modifica.</p>'}</section>${homeAccordion(due,up)}<div class="footer-note">Gli aloni indicano i tuoi riferimenti di routine, non una valutazione della salute. I contatori mostrano soltanto ciò che hai registrato, non necessariamente tutte le attività svolte.</div>`;}
