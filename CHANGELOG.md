@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Mignolino della zampa e nuvoletta di Amara
+- Nella Home i primi tre polpastrelli si spostano leggermente a destra. Snack scende a lato del palmo, con un contorno inclinato e separato.
+- Il fumetto della Home è una nuvoletta irregolare rivolta verso il profilo. Amara parla in prima persona e il tocco continua a evidenziare il contatore o la cura indicata.
+- File: `index.html`, `sw.js` (cache v113). Verificati in Chromium il layout a 320, 390 e 960 px, il testo in prima persona, il tocco sul fumetto e la scorciatoia delle scadenze.
+
 ## 2026-12-04 — Contorni della zampa e scorciatoia nella griglia Cure
 - Il colore di stato resta sul contorno dei polpastrelli nella Home, lasciando in primo piano le icone.
 - Prossime scadenze usa un’icona arrotondata nello slot in basso a destra quando l’ultima riga delle cure attive è incompleta. Con righe piene compare accanto al titolo. Il tocco porta a Cure ed evidenzia la destinazione.

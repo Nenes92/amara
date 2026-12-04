@@ -635,23 +635,35 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 @keyframes amara-wiggle{0%,100%{transform:rotate(0)}40%{transform:rotate(-12deg)}70%{transform:rotate(9deg)}}
 @media(prefers-reduced-motion:reduce){.daily-counter:active .daily-art,.care-counter:active .care-art{animation:none}.companion-track>span{transition:none}}
 
-/* Speech comes from Amara's profile, without a second row of activity icons. */
-:root[data-scenery][data-theme] .hero[data-sky] .hero-speech{position:absolute;right:15px;bottom:13px;left:auto;width:min(72%,340px);padding:9px 12px;border-radius:17px 6px 17px 17px;background:#fff8e8f2;color:#3d4b37;border:1px solid #a0ab8a70;box-shadow:0 3px 12px #1b261b22;z-index:2}
-.hero-speech::before{content:"";position:absolute;right:26px;top:-12px;width:19px;height:15px;background:#fff8e8;clip-path:polygon(100% 0,100% 100%,0 100%)}
-.hero-speech b{display:block;font-size:12px;line-height:1.25;font-weight:800}
-:root[data-scenery][data-theme] .hero[data-sky] .hero-speech .hero-message{display:block;color:#3d4b37;text-shadow:none;font-size:12px;line-height:1.35;margin:3px 0 0;max-width:none}
+/* Keep the speech shape below the profile even when the message wraps. */
+.hero[data-sky]{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;
+ gap:0 12px;padding-bottom:8px;
+}
+.hero[data-sky]>div{min-width:0;overflow-wrap:anywhere}
+:root[data-scenery][data-theme] .hero[data-sky] .hero-speech{
+ position:relative;grid-column:1/-1;align-self:end;justify-self:end;
+ width:min(86%,340px);min-height:77px;padding:20px 34px 16px 21px;
+ border:0;border-radius:33% 24% 31% 26%;background:transparent;
+ color:#3d4b37;text-align:left;isolation:isolate;z-index:2;
+}
+.hero-speech-cloud{
+ position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
+ filter:drop-shadow(0 3px 4px #25342142);
+}
+.hero-speech-cloud path{fill:#fff8e9;stroke:#a7b98b;stroke-width:1.75;vector-effect:non-scaling-stroke}
+.hero-speech b{display:block;color:#56723d;font-size:13px;line-height:1.25;font-weight:800}
+:root[data-scenery][data-theme] .hero[data-sky] .hero-speech .hero-message{
+ display:block;color:#3d4b37;text-shadow:none;font-size:12px;line-height:1.4;margin:3px 0 0;
+ max-width:none;overflow-wrap:anywhere;
+}
 .home-progress-compact{display:flex;align-items:center;gap:9px;margin:10px 2px 0;padding:0 2px;font-size:11px;color:var(--muted)}
 .home-progress-compact .companion-track{flex:1;height:6px;margin:0}
 .home-progress-compact b{color:var(--ink);font-size:12px;white-space:nowrap}
 .home-progress-caption{white-space:nowrap}
-@media(max-width:350px){:root[data-scenery][data-theme] .hero[data-sky] .hero-speech{right:10px;bottom:10px;width:78%;padding:7px 9px}.hero-speech b,:root[data-scenery][data-theme] .hero[data-sky] .hero-speech .hero-message{font-size:11px}}
-
-/* Soft cartoon speech and compact progress details. */
-:root[data-scenery][data-theme] .hero[data-sky] .hero-speech{padding:10px 13px 11px;border:2px solid #a7b98b;border-radius:21px 11px 21px 21px;background:linear-gradient(145deg,#fff8e9,#eaf0d9);box-shadow:0 5px 0 #71835748,0 8px 17px #25342138}
-.hero-speech::before{right:25px;top:-13px;width:21px;height:14px;background:#a7b98b;clip-path:polygon(100% 0,100% 100%,0 100%)}
-.hero-speech::after{content:"";position:absolute;right:28px;top:-9px;width:14px;height:11px;background:#fff8e9;clip-path:polygon(100% 0,100% 100%,0 100%)}
-.hero-speech b{color:#637d49;font-size:13px}
-:root[data-scenery][data-theme] .hero[data-sky] .hero-speech .hero-message{overflow-wrap:anywhere;font-size:12px;line-height:1.4}
+@media(max-width:350px){
+ :root[data-scenery][data-theme] .hero[data-sky] .hero-speech{width:93%;padding-inline-start:18px}
+}
 .home-progress-wrap{max-width:640px;margin:9px auto 0;padding:7px 9px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--paper) 64%,transparent)}
 .home-progress-wrap .home-progress-compact{margin:0}
 .progress-mini-row{display:flex;align-items:center;gap:5px;margin-top:5px}
@@ -661,9 +673,7 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .progress-mini small{font-size:10px;white-space:nowrap}
 .progress-mini[data-done="true"]{opacity:1;border:1px solid color-mix(in srgb,var(--routine-good) 65%,transparent);background:color-mix(in srgb,var(--routine-good) 13%,transparent);color:var(--ink)}
 .home-progress-wrap + .home-routine{margin-top:12px}
-.hero-speech{text-align:left}
-:root[data-scenery][data-theme] .hero[data-sky] .hero-speech{padding-inline-end:37px}
-.hero-speech .hero-hint-arrow{position:absolute;right:9px;bottom:9px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#627a4922;color:#435936;font-size:15px;line-height:1}
+.hero-speech .hero-hint-arrow{position:absolute;right:12px;bottom:19px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#627a4922;color:#435936;font-size:15px;line-height:1}
 .routine-footer{display:flex;align-items:center;justify-content:space-between;margin-top:3px}
 .routine-help{position:relative}
 .routine-help summary{display:flex;align-items:center;gap:5px;min-height:36px;padding:3px 8px 3px 5px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:11px;font-weight:650;list-style:none;cursor:pointer}
@@ -1139,7 +1149,8 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 .daily-counters.paw-menu .paw-pad[data-routine-state]{
  stroke:var(--routine-glow);stroke-opacity:.62;
 }
-.daily-counters.paw-menu .paw-pad[data-paw-counter="snack"]{transform:translate(6px,11px) scale(.98)}
+.daily-counters.paw-menu .paw-pad:nth-child(-n+3){transform:translateX(12px)}
+.daily-counters.paw-menu .daily-counter:nth-child(-n+3){position:relative;inset-inline-start:12%}
 .paw-menu>:not(.paw-print){grid-column:span 2;min-width:0}
 .paw-menu>:is(:nth-child(1),:nth-child(4)){margin-block-start:18px}
 .paw-menu>:nth-child(5){grid-column:3 / span 4}
@@ -1160,6 +1171,7 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 :root[data-theme][data-scenery] .daily-counters.paw-menu .daily-number{background:var(--accent);color:var(--paper)}
 .daily-counters.paw-menu [data-count-event="snack"]{
  justify-self:end;width:calc(100% - 8px);margin-block-start:32px;
+ position:relative;inset-block-start:clamp(56px,17vw,80px);
 }
 .daily-counters.paw-menu [data-count-event="snack"] .daily-shape{
  width:calc(var(--paw-toe-width) * .86);height:calc(var(--paw-toe-height) * .86);
@@ -2340,16 +2352,19 @@ function homeCompanion(m,due,up,now=new Date()){
  const followup=up.some(e=>followupAlert(e)==='due');
  let message,target='progress';
  if(care||followup){
-  message=care?'Da registrare: '+care.p.name+'.':'C’è un richiamo da verificare.';
+  message=care?'Mi dai una zampa a segnare '+care.p.name+'?':'Controlliamo insieme il mio richiamo?';
   target=care?'care':'followup';
  }
- else if(p.completed===p.goals.length)message='Tutti i riferimenti di oggi risultano raggiunti. Che bella giornata insieme!';
- else if(m.walks===2){message='Abbiamo già registrato due passeggiate. Ne manca una al nostro riferimento!';target='walk';}
- else if(m.walks===1){message='Abbiamo già registrato una passeggiata oggi. Che bello stare insieme!';target='walk';}
- else if(m.walks>=3)message='Le passeggiate sono complete! Guarda qui come procede il resto della giornata.';
- else if(m.meals>0){message='Ho già '+(m.meals===1?'un pasto registrato':m.meals+' pasti registrati')+'. Ecco come procede la nostra giornata.';target='meal';}
- else message='Una nuova giornata da trascorrere insieme. Qui trovi le nostre attività registrate.';
- return `<button type="button" class="hero-speech" data-home-hint="${target}" data-hint-care="${esc(care?.p.id||'')}"><b>${esc(greeting)}</b><span class="hero-message">${esc(message)}</span><span class="hero-hint-arrow" aria-hidden="true">↓</span></button>`;
+ else if(p.completed===p.goals.length)message='Abbiamo fatto tutto per oggi. Che bello stare con te!';
+ else if(m.walks===2){message='Mi va un altro giretto con te!';target='walk';}
+ else if(m.walks===1){message='Che bella la nostra passeggiata! Facciamo un altro giretto?';target='walk';}
+ else if(m.walks>=3)message='Quante passeggiate insieme oggi! Vediamo come va il resto della giornata?';
+ else if(m.meals>0){message=m.meals===1?'Ho già mangiato una volta! Ti ricordi di segnare anche il prossimo pasto?':'Abbiamo già segnato '+m.meals+' dei miei pasti. Grazie!';target='meal';}
+ else message='Pronti per un’altra giornata insieme? Ti faccio vedere come va!';
+ return `<button type="button" class="hero-speech" data-home-hint="${target}" data-hint-care="${esc(care?.p.id||'')}">
+  <svg class="hero-speech-cloud" viewBox="0 0 250 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+   <path d="M12 58C2 53 4 41 13 35C12 25 27 19 50 21C62 11 91 10 116 16C136 10 164 11 182 18C194 12 207 8 221 3C217 12 216 18 215 24C233 23 244 31 244 42C252 49 247 61 235 67C235 77 212 81 192 76C178 86 148 85 134 79C117 86 90 85 72 79C53 85 26 81 20 73C12 72 8 64 12 58Z"/>
+  </svg><b>${esc(greeting)}</b><span class="hero-message">${esc(message)}</span><span class="hero-hint-arrow" aria-hidden="true">↓</span></button>`;
 }
 const homeHintAnimations=new WeakMap();
 function pulseHomeHint(element,duration){
@@ -2403,9 +2418,10 @@ const pawOutlines=[
  'M310 104C300 78 322 38 350 32C376 25 398 50 391 82C382 125 322 137 310 104Z',
  'M105 183C106 155 140 156 155 129C170 101 231 102 246 129C262 157 296 157 296 183C296 223 242 213 201 213C163 213 105 225 105 183Z'
 ];
+const homeSnackOutline='M300 167C301 143 322 113 345 96C365 83 384 88 392 105C402 127 382 148 350 164C324 178 300 181 300 167Z';
 function pawPrint(states=[]){
  const types=['walk','poop','pee','snack','meal'];
- return `<svg class="paw-print" viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true" focusable="false">${pawOutlines.map((d,i)=>`<path class="paw-pad" data-paw-counter="${types[i]}" ${states[i]?`data-routine-state="${states[i]}"`:''} d="${d}"/>`).join('')}</svg>`;
+ return `<svg class="paw-print" viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true" focusable="false">${pawOutlines.map((d,i)=>`<path class="paw-pad" data-paw-counter="${types[i]}" ${states[i]?`data-routine-state="${states[i]}"`:''} d="${states.length&&types[i]==='snack'?homeSnackOutline:d}"/>`).join('')}</svg>`;
 }
 function homeCarePanel(active){
  if(!active.length)return '';
