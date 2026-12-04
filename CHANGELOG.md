@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Guida e fumetto interattivo nella Home
+- La guida ai tocchi si apre dal pulsante «?» in un fumetto sopra i contatori. L’orario della giornata è allineato a destra.
+- Il fumetto di Amara evidenzia il contatore, il riepilogo o la cura indicata. Se c’è una dose scaduta, indica la prima da registrare in ordine di scadenza.
+- File: `index.html`, `sw.js` (cache v81). Verificati sintassi JavaScript e instradamento delle evidenziazioni. Verifica visiva su dispositivo aperta in TODO.md.
+
 ## 2026-12-04 — baseline documentale
 Ultimi commit osservati (messaggi GitHub, non attestazione di test):
 - `d8c7a4f` Bump cache to v80

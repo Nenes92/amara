@@ -1,7 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
-- [ ] Home: fumetto, mini progresso con icone, guida tap/doppio tap, temi chiaro/scuro.
+- [ ] Home: fumetto, mini progresso con icone, guida ai tocchi in sovrimpressione, evidenziazione della cura in scadenza e dei riferimenti di routine, temi chiaro/scuro e movimento ridotto.
 - [ ] Statistiche: tap breve per riepilogo e pressione lunga per dettagli; legenda espandibile.
 - [ ] Routine, cure e contatori senza regressioni.
 - [ ] Installazione PWA, aggiornamento cache, importazione foto da condivisione Android, funzionamento offline.
