@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Cronologie leggere e varianti del pasto
+- Gli eventi negli elenchi per data sono centrati e appena alternati, senza riquadri pieni. Data e ora si spostano sul lato opposto. I titoli usano colori tematici.
+- Sotto Pasto sono raggruppati tutti i pasti, solo crocchette e con aggiunte. Guinzagli verdi e giochi hanno simboli distinti anche per gli acquisti con categoria generica e nome riconoscibile.
+- File: `index.html`, `sw.js` (cache v97). Verifica su dispositivo aperta in TODO.md.
+
 ## 2026-12-04 — Ritocchi alle cronologie e alle categorie
 - Gli elenchi per data sono centrati e sfalsati, con date alternate. Il titolo del Diario segue il filtro attivo. L’icona Passeggiate e bisogni combina zampa, cacca e goccia.
 - Acquisti separa crocchette e altri articoli. Alimentazione separa pasti di sole crocchette e pasti con aggiunte. Terapie e prevenzione è distinta da Salute e benessere.
