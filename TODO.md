@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] Diario: aloni e icone delle macrocategorie, ricerca, periodo e cronologia sfalsata con fumetti negli storici.
 - [ ] Filtri illustrati del Diario e dell’album e fumetto sulla giornata 02:00–02:00.
 - [ ] Grafico unico Spese: simboli e peso leggibili, inserimento del prezzo mancante, scorciatoie dalla Home a statistiche e programmi di cura.
 - [ ] Selettore delle statistiche con e senza distanze registrate e controlli Mostra più / Mostra meno dello Storico salute.

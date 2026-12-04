@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Diario per macrocategorie e cronologia
+- Icone tematiche sempre visibili con aloni distinti e doppia icona per passeggiate e bisogni. Ricerca e periodo sono comandi compatti.
+- Tutti gli eventi sono mostrati in ordine di data all’apertura. La selezione aggiorna la cronologia sotto le icone, con separatori e righe sfalsate, riutilizzate negli altri storici per data.
+- File: `index.html`, `sw.js` (cache v95). Verifica su dispositivo aperta in TODO.md.
+
 ## 2026-12-04 — Filtri illustrati e guida alla giornata
 - Il Diario usa una griglia di categorie illustrate, con il periodo in un riquadro a scomparsa. L’album usa le stesse scelte visive per foto, video e ricordi.
 - Dalla Home il pulsante Giornata apre una spiegazione del cambio alle 02:00 con un esempio.
