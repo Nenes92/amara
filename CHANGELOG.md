@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Fumetti di Amara e nuove guide
+- Più spazio tra testi e contorni nella nuvoletta della Home e nelle guide, anche quando il testo va a capo. La nuvola delle guide resta fissa se il contenuto scorre.
+- Nuovi punti interrogativi presso Preferiti, periodo del Diario, Programmi di cura, filtri dello Storico salute, Alimentazione e Conservazione dei dati.
+- File: `index.html`, `sw.js` (cache v133). Verificati in Chromium i fumetti a 320, 390 e 960 px nei due temi, apertura dalle schede e dai pannelli, foto e chiusura da tastiera.
+
 ## 2026-12-05 — Diario compatto e pressione prolungata in Home
 - Accanto a «Tutti», le tre coppie sono disposte in colonne oblique, con Acquisti sopra Ricordi. La guida dell’album distingue i filtri Foto e Video dai contenuti salvati come Ricordi.
 - In Home la pressione prolungata su Pasti apre le aggiunte. Su Cacche apre certezza e consistenza. Il fumetto «Tocchi» spiega i gesti.

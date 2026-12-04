@@ -648,7 +648,7 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .hero[data-sky]>div{min-width:0;overflow-wrap:anywhere}
 :root[data-scenery][data-theme] .hero[data-sky] .hero-speech{
  position:relative;grid-column:1/-1;align-self:end;justify-self:end;
- display:grid;align-content:center;width:min(86%,340px);min-height:82px;padding:24px 34px 20px;
+ display:grid;align-content:center;width:min(96%,370px);min-height:92px;padding:32px 43px 25px;
  border:0;border-radius:33% 24% 31% 26%;background:transparent;
  color:#3d4b37;text-align:center;isolation:isolate;z-index:2;
 }
@@ -667,7 +667,7 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .home-progress-compact b{color:var(--ink);font-size:12px;white-space:nowrap}
 .home-progress-caption{white-space:nowrap}
 @media(max-width:350px){
- :root[data-scenery][data-theme] .hero[data-sky] .hero-speech{width:93%}
+ :root[data-scenery][data-theme] .hero[data-sky] .hero-speech{width:100%;padding-inline:39px}
 }
 .home-progress-wrap{max-width:640px;margin:9px auto 0;padding:7px 9px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--paper) 64%,transparent)}
 .home-progress-wrap .home-progress-compact{margin:0}
@@ -678,7 +678,7 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .progress-mini small{font-size:10px;white-space:nowrap}
 .progress-mini[data-done="true"]{opacity:1;border:1px solid color-mix(in srgb,var(--routine-good) 65%,transparent);background:color-mix(in srgb,var(--routine-good) 13%,transparent);color:var(--ink)}
 .home-progress-wrap + .home-routine{margin-top:12px}
-.hero-speech .hero-hint-arrow{position:absolute;right:12px;bottom:19px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#627a4922;color:#435936;font-size:15px;line-height:1}
+.hero-speech .hero-hint-arrow{position:absolute;right:15px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#627a4922;color:#435936;font-size:15px;line-height:1}
 .routine-footer{display:flex;align-items:center;justify-content:space-between;margin-top:3px}
 .tap-guide{position:absolute;z-index:5;left:0;bottom:calc(100% + 9px);display:grid;gap:3px;width:min(240px,calc(100vw - 32px));padding:10px;border:1px solid var(--line);border-radius:17px 17px 17px 7px;background:var(--paper);color:var(--ink);box-shadow:0 6px 24px #0005}
 .tap-guide::after{content:"";position:absolute;left:12px;bottom:-6px;width:10px;height:10px;transform:rotate(45deg);background:var(--paper);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -807,11 +807,16 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .event-detail-bubble.event-bubble-below::before{top:-7px;bottom:auto;transform:translateX(-50%) rotate(225deg)}
 .event-detail-bubble.amara-guide-bubble{
  --guide-surface:color-mix(in srgb,var(--paper) 88%,var(--tone-icon));
- border:0;background:transparent;box-shadow:none;
+ border:0;background:transparent;box-shadow:none;isolation:isolate;
  filter:drop-shadow(0 6px 9px #0004);
 }
 .amara-guide-bubble::before{background:var(--guide-surface);z-index:1}
-.amara-guide-bubble .event-bubble-scroll{isolation:isolate;padding:15px 20px 19px}
+.amara-guide-bubble .event-bubble-scroll{padding:28px 32px 35px;overflow-wrap:anywhere;clip-path:inset(15px 0 round 18px)}
+.amara-guide-head>div{min-width:0}
+.amara-guide-heading{display:flex;align-items:center;gap:8px}
+.amara-guide-heading h3{margin:0}
+.amara-guide-heading:has(.care-history-filter){align-items:flex-start;margin-bottom:10px}
+.amara-guide-heading>.care-history-filter{flex:1;min-width:0;margin:0}
 .amara-guide-cloud{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;fill:var(--guide-surface);stroke:var(--tone-icon,var(--line));stroke-width:1.6}
 .amara-guide-head{display:flex;align-items:center;gap:8px}
 .amara-guide-head small,.amara-guide-head strong{display:block;line-height:1.2}
@@ -1535,7 +1540,7 @@ function mealNutrition(list){
 }
 function mealFoodPanel(list){
  const {base,legacy,withExtras,counts}=mealNutrition(list),nextOffset=eventTrail();
- return `${statsRangeButtons('Periodo di Alimentazione')}<section class="meal-summary"><h3>Aggiunte alle crocchette</h3>
+ return `${statsRangeButtons('Periodo di Alimentazione')}<section class="meal-summary"><div class="amara-guide-heading"><h3>Aggiunte alle crocchette</h3>${amaraGuideButton('foodPeriod')}</div>
   <div class="meal-breakdown">
    ${Object.entries(mealExtras).map(([k,o])=>`<div data-meal-kind="${k}"><span aria-hidden="true">${o.icon}</span><b>${counts[k]}</b><small>${o.label}</small></div>`).join('')}
   </div>
@@ -2557,7 +2562,7 @@ function homeCompanion(m,due,up,now=new Date()){
  else message='Pronti per un’altra giornata insieme? Ti faccio vedere come va!';
  return `<button type="button" class="hero-speech" data-home-hint="${target}" data-hint-care="${esc(care?.p.id||'')}">
   <svg class="hero-speech-cloud" viewBox="0 0 250 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-   <path d="M12 58C2 53 4 41 13 35C12 25 27 19 50 21C62 11 91 10 116 16C136 10 164 11 182 18C194 12 207 8 221 3C217 12 216 18 215 24C233 23 244 31 244 42C252 49 247 61 235 67C235 77 212 81 192 76C178 86 148 85 134 79C117 86 90 85 72 79C53 85 26 81 20 73C12 72 8 64 12 58Z"/>
+   <path d="M10 60C1 53 3 39 12 34C9 24 23 16 48 18C66 10 93 9 116 14C136 9 164 10 185 15C198 10 208 7 224 3C220 12 219 16 219 20C237 21 245 30 242 39C252 48 248 62 239 66C237 77 215 83 192 79C178 87 148 88 134 83C115 89 89 88 72 82C50 88 26 83 20 75C10 73 7 66 10 60Z"/>
   </svg><b>${esc(greeting)}</b><span class="hero-message">${esc(message)}</span><span class="hero-hint-arrow" aria-hidden="true">↓</span></button>`;
 }
 const homeHintAnimations=new WeakMap();
@@ -2640,6 +2645,12 @@ const amaraGuides={
  care:['Orientarsi in Cure','Nel palmo trovi le prossime scadenze. Programmi di cura serve a impostare o cambiare le cadenze. In Storico salute puoi rivedere tutto quello che mi hai già registrato.'],
  stats:['Leggere le statistiche','Scegli un periodo per rivedere le mie abitudini. Tocca un punto per un riepilogo e tienilo premuto per vedere i dettagli.'],
  gallery:['Usare l’album dei ricordi','Foto e Video mostrano gli allegati di tutto il Diario. Con Ricordi vedi invece le foto e i video che hai salvato come ricordo, ad esempio dal tasto Aggiungi un ricordo.'],
+ favorites:['Registrare dai preferiti','Tocca un preferito per segnare subito un mio evento. Con Modifica scegli le scorciatoie da tenere qui. Con Tutti gli eventi trovi anche le altre voci.'],
+ diaryPeriod:['Filtrare per periodo','Scegli una data di inizio, di fine o entrambe. Il periodo si combina con il sentiero che hai scelto e con Cerca. Azzera filtri riporta tutto il Diario.'],
+ carePrograms:['Gestire un programma','Tocca una delle mie cure per aprirne il programma. Da lì puoi cambiare gli orari o metterla in pausa. Le somministrazioni già registrate restano nello Storico salute.'],
+ healthFilters:['Scegliere cosa vedere nello Storico salute','Puoi spuntare più voci insieme, per esempio Omega-3 e Vaccini se le hai già registrate. L’elenco mostra solo i tipi di eventi presenti nel mio storico.'],
+ foodPeriod:['Capire il riepilogo dei pasti','Usa i pulsanti del periodo per vedere cosa ho mangiato in quei giorni. Se nello stesso pasto ho mangiato sia umido sia verdure, quel pasto compare nel conteggio di entrambe le aggiunte.'],
+ storage:['Conservare il diario','Il mio diario resta nel browser di questo dispositivo. Proteggi archivio locale aiuta il browser a conservarlo. Per recuperarlo se cambi telefono o cancelli i dati del browser ti serve un backup.'],
  settings:['Tenere al sicuro il diario','Il mio diario è salvato su questo dispositivo. Prima di cambiare telefono, apri Backup e cambio telefono per salvare una copia da ripristinare sul nuovo.']
 };
 function amaraGuideButton(key,caption=''){
@@ -2650,13 +2661,13 @@ function showAmaraGuide(source){
  if(!guide)return;
  const name=profile.name||'Amara';
  const portrait=profile.photo instanceof Blob?`<img alt="" src="${objectURL(profile.photo)}">`:cuteEventArt('profile');
- const content=`<svg class="amara-guide-cloud" viewBox="0 0 280 150" preserveAspectRatio="none" aria-hidden="true"><path d="M25 25C24 10 54 4 75 13C98 0 133 1 152 12C174 2 206 4 220 16C244 11 267 24 265 42C282 54 281 78 268 88C279 108 263 134 243 133C228 148 196 150 178 140C157 151 121 150 105 141C84 152 52 148 42 135C17 138 4 118 11 100C-1 88 0 65 11 55C4 40 12 28 25 25Z"/></svg>
-  <div class="amara-guide-head">
+ const cloud=`<svg class="amara-guide-cloud" viewBox="0 0 280 150" preserveAspectRatio="none" aria-hidden="true"><path d="M18 28C16 12 47 5 73 11C96 1 132 2 152 9C177 2 204 4 220 12C244 6 270 18 267 38C279 48 281 72 270 85C281 107 274 137 249 137C231 146 202 149 180 140C157 149 122 149 103 141C78 149 45 147 31 139C11 140 1 119 9 100C0 88 1 64 9 53C3 42 8 32 18 28Z"/></svg>`;
+ const content=`<div class="amara-guide-head">
    <span class="amara-guide-portrait" aria-hidden="true">${portrait}</span>
    <div><small id="eventBubbleTitle">${esc(guide[0])}</small><strong>${esc(name)}</strong></div>
    <button type="button" class="close" data-event-bubble-close="1" aria-label="Chiudi fumetto">×</button>
   </div><p class="amara-guide-copy">${esc(guide[1])}</p>`;
- openAnchoredBubble(source,content,null,'amara-guide-bubble');
+ openAnchoredBubble(source,content,null,'amara-guide-bubble',cloud);
 }
 function homeCarePanel(active){
  if(!active.length)return '';
@@ -2674,7 +2685,7 @@ function homeFollowup(up,today=dayKey()){
   ${cuteEventArt('calendar')}<span>${esc(eventTitle(event))} · ${timing}</span><span class="home-followup-arrow" aria-hidden="true">›</span>
  </button>`;
 }
-function renderHome(){const t=events.filter(e=>statisticsDay(e)===careDayKey()),m=metrics(t),yesterdayPoops=yesterdayPoopCount(events),due=dueToday(),up=reminders(),active=due.filter(s=>s.started),selected=favoriteCounters();return `<section class="hero" data-sky="${homeSky()}"><div><div class="eyebrow">${esc(profile.greeting??"La mia compagna di avventure")}</div><h1>${esc(profile.name||'Il mio cane')}</h1><p>${esc(dateText(careDayStart()))}</p></div><button style="padding:0;border-radius:50%" data-nav="settings" aria-label="Profilo">${avatar()}</button>${homeCompanion(m,due,up)}</section>${homeProgress(m,due)}<section class="section home-routine"><div class="section-head"><h2 class="home-color-heading palette-home"><span aria-hidden="true">🐾</span> Oggi, in breve</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Personalizza contatori">Personalizza</button><button class="btn outline small" data-nav="stats">Statistiche</button></div></div><div class="daily-counters ${selected.length===5?'paw-menu':''}" style="--daily-count:${Math.max(1,selected.length)}">${selected.map((k,i)=>quickMetric(k,C[k].icon,m[counterKeys[k]],counterLabels[k],yesterdayPoops,m.probablePoops,selected.length===5?homePawBounds[i]:null)).join('')}${selected.length===5?pawPrint('home',pawCounterTypes,selected.map(k=>dailyRoutineState(k,m[counterKeys[k]],yesterdayPoops))):''}</div>${routineTapGuide(selected)}</section>${homeCarePanel(active)}${homeFollowup(up)}<section class="section"><div class="section-head"><h2 class="home-color-heading palette-stats"><span aria-hidden="true">⭐</span> Registra dai preferiti</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Modifica preferiti">Modifica</button><button class="btn outline small" data-action="choose">Tutti gli eventi</button></div></div><div class="quick home-favorites">${favoriteIconGroups()}</div>${favorites().length?'':'<p class="muted">Aggiungi i tipi di evento che registri più spesso con Modifica.</p>'}</section>${homeRecentEvents()}`;}
+function renderHome(){const t=events.filter(e=>statisticsDay(e)===careDayKey()),m=metrics(t),yesterdayPoops=yesterdayPoopCount(events),due=dueToday(),up=reminders(),active=due.filter(s=>s.started),selected=favoriteCounters();return `<section class="hero" data-sky="${homeSky()}"><div><div class="eyebrow">${esc(profile.greeting??"La mia compagna di avventure")}</div><h1>${esc(profile.name||'Il mio cane')}</h1><p>${esc(dateText(careDayStart()))}</p></div><button style="padding:0;border-radius:50%" data-nav="settings" aria-label="Profilo">${avatar()}</button>${homeCompanion(m,due,up)}</section>${homeProgress(m,due)}<section class="section home-routine"><div class="section-head"><h2 class="home-color-heading palette-home"><span aria-hidden="true">🐾</span> Oggi, in breve</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Personalizza contatori">Personalizza</button><button class="btn outline small" data-nav="stats">Statistiche</button></div></div><div class="daily-counters ${selected.length===5?'paw-menu':''}" style="--daily-count:${Math.max(1,selected.length)}">${selected.map((k,i)=>quickMetric(k,C[k].icon,m[counterKeys[k]],counterLabels[k],yesterdayPoops,m.probablePoops,selected.length===5?homePawBounds[i]:null)).join('')}${selected.length===5?pawPrint('home',pawCounterTypes,selected.map(k=>dailyRoutineState(k,m[counterKeys[k]],yesterdayPoops))):''}</div>${routineTapGuide(selected)}</section>${homeCarePanel(active)}${homeFollowup(up)}<section class="section"><div class="section-head"><h2 class="home-color-heading palette-stats"><span aria-hidden="true">⭐</span> Registra dai preferiti</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Modifica preferiti">Modifica</button><button class="btn outline small" data-action="choose">Tutti gli eventi</button>${amaraGuideButton('favorites')}</div></div><div class="quick home-favorites">${favoriteIconGroups()}</div>${favorites().length?'':'<p class="muted">Aggiungi i tipi di evento che registri più spesso con Modifica.</p>'}</section>${homeRecentEvents()}`;}
 function inRange(e,f,t){const k=dayKey(new Date(e.at));return (!f||k>=f)&&(!t||k<=t);}
 function statisticsDay(e){const at=Date.parse(e.at);if(!Number.isFinite(at))return '';return (['walk','poop','pee','snack','meal'].includes(e.type)||isDoseEvent(e))?careDayKey(at):dayKey(new Date(at));}
 function statsInRange(e,f,t){const k=statisticsDay(e);return !!k&&(!f||k>=f)&&(!t||k<=t);}
@@ -2824,7 +2835,7 @@ function renderHistory(){
   +`${amaraGuideButton('diary')}<button class="btn" data-action="choose">＋ Evento</button></div>
  <div class="history-search-bar"><details class="history-search" ${f.q?'open':''}><summary>🔎 Cerca</summary><input id="hQ" aria-label="Cerca nel diario" placeholder="Crocchette, guinzaglio, sintomi…" value="${esc(f.q)}"></details></div>
  ${historyCategoryFilters()}
- <div class="history-period-bar"><details class="history-date-picker"><summary>📅 Periodo${f.from||f.to?' · filtrato':''}</summary><div class="filters"><label>Dal<input id="hFrom" type="date" value="${esc(f.from)}"></label><label>Al<input id="hTo" type="date" value="${esc(f.to)}"></label></div></details><button class="btn outline small" data-action="reset-history">Azzera filtri</button></div>
+ <div class="history-period-bar"><details class="history-date-picker"><summary>📅 Periodo${f.from||f.to?' · filtrato':''}</summary><div class="filters"><label>Dal<input id="hFrom" type="date" value="${esc(f.from)}"></label><label>Al<input id="hTo" type="date" value="${esc(f.to)}"></label></div></details><button class="btn outline small" data-action="reset-history">Azzera filtri</button>${amaraGuideButton('diaryPeriod')}</div>
  <section id="historyResults" class="diary-surface">${historyList()}</section>`;
 }
 
@@ -2849,7 +2860,7 @@ let selectedCareProgram='';
 function careProgramPicker(){
  if(!plans.length)return empty('Crea un programma di cura.','🌸');
  const p=plans.find(plan=>plan.id===selectedCareProgram),paw=plans.length===5;
- return `<div class="care-program-picker"><div class="care-program-grid${paw?' paw-menu':''}">
+ return `<div class="care-program-picker"><div class="fold-actions">${amaraGuideButton('carePrograms','Gestire le cure')}</div><div class="care-program-grid${paw?' paw-menu':''}">
   ${plans.map((plan,i)=>`<button type="button"${paw?` class="paw-button"${pawPlacement('program',i,carePawBounds[i])}`:''} data-care-program="${esc(plan.id)}" aria-expanded="${plan===p}" aria-controls="careProgramDetail">
    <span class="program-pad" aria-hidden="true">${careIcon(plan.name)}</span><b>${esc(plan.name)}</b><small>${plan.active?'Attiva':'In pausa'}</small>
   </button>`).join('')}${paw?pawPrint('program',[0,1,2,3,4]):''}
@@ -2893,13 +2904,13 @@ function careHealthHistory(rows){
   const {key,label}=careHealthCategory(event);
   if(!options.has(key))options.set(key,label);
  }
- return `<details class="care-history-filter">
+ return `<div class="amara-guide-heading"><details class="care-history-filter">
   <summary>🔎 Filtra eventi <span data-care-history-count aria-live="polite"></span></summary>
   <div class="care-history-options" role="group" aria-label="Tipi di evento registrati">
    ${[...options].sort((a,b)=>a[1].localeCompare(b[1],'it')).map(([key,label])=>`<label><input type="checkbox" value="${esc(key)}"> ${esc(label)}</label>`).join('')}
   </div>
   <button type="button" class="btn outline small" data-care-history-clear>Azzera filtri</button>
- </details>
+ </details>${amaraGuideButton('healthFilters')}</div>
  <div data-care-history-results>${historyPreview(rows,'year',8)}</div>`;
 }
 function updateCareHealthHistory(filter){
@@ -3630,7 +3641,7 @@ async function stopAutoBackup(){
 }
 
 function backupStorageCard(){return `<section class="card backup-priority"><h3>💾 Backup e cambio telefono</h3><div class="notice backup-guide"><b>Prima di cambiare telefono, fai un backup.</b><ol><li>Premi Crea backup e salva il file in un luogo sicuro, ad esempio Drive o un altro archivio personale.</li><li>Sul nuovo telefono installa l’app e crea un account locale.</li><li>Vai nelle impostazioni e premi Importa backup. Seleziona il file salvato per recuperare il diario.</li></ol></div><p class="muted">Il backup contiene profilo, foto, video, eventi e programmi di cura. Non contiene la password. Non c’è sincronizzazione automatica: custodisci il file, perché contiene i tuoi dati personali.</p><div class="backup-last">${profile.lastBackupAt?'Ultimo backup preparato: '+esc(dateText(profile.lastBackupAt))+' · '+esc(timeText(profile.lastBackupAt)):'Nessun backup registrato su questo dispositivo.'}</div><div class="form-actions" style="justify-content:flex-start"><button class="btn" data-action="export">💾 Crea backup</button><button class="btn outline" data-action="import">Importa backup</button></div><input type="file" id="importFile" class="hidden-input" accept=".json,application/json">${autoBackupMarkup()}</section>`;}
-function storageSafetyCard(){return `<section class="card"><h3>🔒 Conservazione dei dati</h3><p class="muted">Il diario e l’account sono salvati in IndexedDB sul dispositivo, separati dalla cache dell’app. Nessun dato del diario è inviato a un server.</p><div class="storage-status" id="storageProtection" data-state="${storageProtection}">${esc(storageProtectionLabel())}</div><button class="btn outline small" id="protectStorageButton" data-action="protect-storage" ${['granted','unsupported'].includes(storageProtection)?'hidden':''} ${storageProtection==='checking'?'disabled':''}>Proteggi archivio locale</button><div class="storage-rules"><p><b>Conservati:</b> riavvio del telefono, normale aggiornamento dell’app, eliminazione della sola cache.</p><p><b>Rischio di perdita:</b> cancellazione dei dati dei siti web, ripristino del telefono, eliminazione dell’account o pulizia completa dei dati del browser. Anche il sistema può rimuovere archivi non protetti.</p></div><div class="tagline">${events.length} eventi · ${plans.length} programmi · ${events.reduce((n,e)=>n+(e.media||[]).length,0)} allegati</div></section>`;}
+function storageSafetyCard(){return `<section class="card"><div class="amara-guide-heading"><h3>🔒 Conservazione dei dati</h3>${amaraGuideButton('storage')}</div><p class="muted">Il diario e l’account sono salvati in IndexedDB sul dispositivo, separati dalla cache dell’app. Nessun dato del diario è inviato a un server.</p><div class="storage-status" id="storageProtection" data-state="${storageProtection}">${esc(storageProtectionLabel())}</div><button class="btn outline small" id="protectStorageButton" data-action="protect-storage" ${['granted','unsupported'].includes(storageProtection)?'hidden':''} ${storageProtection==='checking'?'disabled':''}>Proteggi archivio locale</button><div class="storage-rules"><p><b>Conservati:</b> riavvio del telefono, normale aggiornamento dell’app, eliminazione della sola cache.</p><p><b>Rischio di perdita:</b> cancellazione dei dati dei siti web, ripristino del telefono, eliminazione dell’account o pulizia completa dei dati del browser. Anche il sistema può rimuovere archivi non protetti.</p></div><div class="tagline">${events.length} eventi · ${plans.length} programmi · ${events.reduce((n,e)=>n+(e.media||[]).length,0)} allegati</div></section>`;}
 
 
 function settingsArt(k){
@@ -3963,7 +3974,7 @@ function placeEventBubble(){
  const leftEdge=10,rightEdge=window.innerWidth-10,topEdge=10,bottomEdge=window.innerHeight-10,gap=11;
  if(!source.isConnected||row.bottom<Math.max(topEdge,bounds.top)||row.top>Math.min(bottomEdge,bounds.bottom)){closeEventBubble();return;}
  const anchor=(source.querySelector('.timeline-event-title')||source).getBoundingClientRect();
- const width=Math.min(265,rightEdge-leftEdge),center=(anchor.left+anchor.right)/2;
+ const width=Math.min(panel.classList.contains('amara-guide-bubble')?320:265,rightEdge-leftEdge),center=(anchor.left+anchor.right)/2;
  const left=Math.max(leftEdge,Math.min(center-width/2,rightEdge-width));
  panel.style.width=width+'px';
  panel.style.left=left+'px';
@@ -3984,7 +3995,7 @@ function showStoryMetricBubble(source){
  if(template?.tagName!=='TEMPLATE')return;
  openAnchoredBubble(source,template.innerHTML,()=>modal(source.querySelector('small').textContent,template.content.querySelector('.story-metric-info').outerHTML));
 }
-function openAnchoredBubble(source,content,fallback,variant=''){
+function openAnchoredBubble(source,content,fallback,variant='',decoration=''){
  if(eventBubble?.source===source){closeEventBubble(true);return;}
  closeEventBubble();
  const panel=document.createElement('div'),frame=source.closest('#dialog')||$('#main');
@@ -3993,7 +4004,7 @@ function openAnchoredBubble(source,content,fallback,variant=''){
  panel.id='eventBubble';panel.className=['event-detail-bubble',variant,supportsPopover?'':'event-bubble-inline'].filter(Boolean).join(' ');
  if(supportsPopover)panel.setAttribute('popover','manual');
  panel.setAttribute('role','dialog');panel.setAttribute('aria-labelledby','eventBubbleTitle');
- panel.innerHTML='<div class="event-bubble-scroll">'+content+'</div>';
+ panel.innerHTML=decoration+'<div class="event-bubble-scroll">'+content+'</div>';
  frame.append(panel);
  eventBubble={panel,source,frame};
  source.classList.add('event-bubble-source');
