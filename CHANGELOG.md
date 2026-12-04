@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-04 — Sfondo leggero per Ultimi eventi dal diario
+- In Home la sezione è più distante dai Preferiti. Titolo e cronologia condividono un fondo tenue con croccantini sparsi, in tema chiaro e scuro.
+- File: `index.html`, `sw.js` (cache v118). Verificati in Chromium il layout a 320, 390 e 960 px, il motivo di sfondo, la serpentina e il fumetto degli eventi.
+
 ## 2026-12-04 — Ultimi eventi dal diario in Home
 - La Home usa le stesse curve e la stessa disposizione di icone e orari del Diario. La sezione si chiama «Ultimi eventi dal diario» e il pulsante dei Preferiti «Tutti gli eventi».
 - Rimossa dalla Home la scorciatoia «Crocchette e acquisti», disponibile nelle Statistiche.
