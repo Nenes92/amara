@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Serpentina nelle Cure e negli elenchi
+- L’alternanza sinistra/destra prosegue oltre i separatori di data. Vale anche per Antiparassitario, Ultimi eventi e le cronologie del Diario.
+- Card sfalsate in Prossime scadenze, Programmi di cura e Richiami e controlli, anche nei riepiloghi della Home. Lo stesso layout si applica alla durata delle scorte e alle registrazioni nei dettagli dei grafici.
+- File: `index.html`, `sw.js` (cache v101). Verificati in Chromium sfalsamento, contenimento, apertura del fumetto e installazione della cache a 320, 390 e 960 px tra tema chiaro e scuro. Verifica sui dispositivi aperta in TODO.md.
+
 ## 2026-12-04 — Inserimenti a fumetto
 - Salute e sintomi apre il fumetto «Che cosa hai notato?» dal cuore. I campi si aprono al tocco, mostrano il valore confermato e le tendine diventano pulsanti affiancati.
 - Gli inserimenti compatti si applicano anche a programmi di cura, profilo, accesso, ricerca e filtri. I dialoghi di registrazione sono più stretti.
