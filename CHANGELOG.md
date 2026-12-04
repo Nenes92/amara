@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Promemoria più chiari e approfondimenti consultabili
+- Rimossi i testi ripetitivi da Home e Statistiche. Cure spiega con orari concreti come si ricalcola il promemoria dopo una registrazione. Il fumetto della giornata spiega il passaggio delle 02:00.
+- Alimentazione permette di cambiare il periodo delle Statistiche direttamente dal pannello. La consistenza delle feci si consulta per data e ora. Le categorie mostrano i conteggi e aprono il Diario filtrato.
+- File: `index.html`, `sw.js` (cache v129). Verificati in Chromium il periodo condiviso, i dettagli della cronologia e i collegamenti al Diario, il peso e la tabella.
+
 ## 2026-12-04 — Filtri dello Storico salute e nuovo ordine in Cure
 - La zampa ha un dito «Vaccini» e termina con «Storico salute». «Visite e controlli» raccoglie i promemoria datati. L’antiparassitario si ritrova nello Storico salute e nelle cure attive quando programmato.
 - «Filtra eventi» nello Storico salute consente di combinare le sole categorie e cure già registrate. Il sentiero delle Impostazioni usa più spazio sugli schermi alti.
