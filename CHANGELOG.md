@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Scia del Diario, pasti leggeri e colori nei fumetti
+- I primi tornanti del Diario riprendono il tracciato dello schizzo. Le curve possono rientrare e tornare verso lo stesso lato, oppure attraversare la schermata. Le voci brevi si spingono più ai bordi.
+- Ultimi pasti con aggiunte mantiene la scia e il tocco per il dettaglio, con righe senza riquadro di sfondo. I fumetti dei contatori usano colori distinti in entrambi i temi e mettono in risalto le quantità.
+- File: `index.html`, `sw.js` (cache v108). Verificati in Chromium il percorso a 320, 390 e 960 px, l’apertura dei pasti e i colori dei fumetti in chiaro e scuro.
+
 ## 2026-12-04 — Fumetti dei contatori e confronto acquisti
 - I contatori di Programmi di cura, Prossime scadenze e Alimentazione aprono fumetti ancorati al tocco. Riaprendo Programmi di cura si riparte dalla zampa senza selezione.
 - Ultimo acquisto e prossima stima sono affiancati. In Alimentazione, Ultimi pasti con aggiunte è separato dai conteggi e segue una scia.
