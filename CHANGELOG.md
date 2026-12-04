@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Scadenze delle cure illustrate
+- Icone più grandi, nomi colorati e contatori lilla. Toni rosa, ambra e verde distinguono le scadenze nei due temi.
+- Orario e ultima registrazione restano visibili. Su schermi stretti il pulsante va sotto i dettagli.
+- File: `index.html`, `sw.js` (cache v86). Verifica visiva aperta in TODO.md.
+
 ## 2026-12-04 — Storico più leggero nelle schede
 - Elenco del Diario più stretto, righe con fondo appena sfumato e pulsante di espansione centrato e compatto.
 - File: `index.html`, `sw.js` (cache v85). Verifica visiva aperta in TODO.md.
