@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] Intestazioni illustrate e barra di navigazione delle sei sezioni in tema chiaro e scuro, anche su schermi stretti.
 - [ ] Prossime scadenze: colori e leggibilità nei due temi, pulsante Registra su schermi stretti.
 - [ ] Schede in sovrimpressione: Alimentazione e categorie simili, date, apertura eventi e espansione dello storico nei due temi.
 - [ ] Verificare su schermi stretti il riquadro filtri del Diario, le schede di Cure e Profilo, il periodo selezionato in Statistiche e il pulsante di Ricordi.

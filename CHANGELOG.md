@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Più colore nelle sezioni
+- Intestazioni illustrate e colori coordinati per Home, Diario, Cure, Statistiche, Ricordi e Profilo. Gli stessi colori tornano sulle icone della navigazione.
+- Sfumature sulle schede illustrate e accenti più visibili su scadenze, contatori e pulsanti di registrazione.
+- File: `index.html`, `sw.js` (cache v87). Verifica visiva aperta in TODO.md.
+
 ## 2026-12-04 — Scadenze delle cure illustrate
 - Icone più grandi, nomi colorati e contatori lilla. Toni rosa, ambra e verde distinguono le scadenze nei due temi.
 - Orario e ultima registrazione restano visibili. Su schermi stretti il pulsante va sotto i dettagli.
