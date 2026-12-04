@@ -1,4 +1,10 @@
 # Registro modifiche
+## 2026-12-04 — Fumetti dei contatori e confronto acquisti
+- I contatori di Programmi di cura, Prossime scadenze e Alimentazione aprono fumetti ancorati al tocco. Riaprendo Programmi di cura si riparte dalla zampa senza selezione.
+- Ultimo acquisto e prossima stima sono affiancati. In Alimentazione, Ultimi pasti con aggiunte è separato dai conteggi e segue una scia.
+- Le scie del Diario e dei pasti alternano curve di durata e ampiezza variabili, mantenendo la posizione delle voci quando la vista viene ridisegnata.
+- File: `index.html`, `sw.js` (cache v107). Verificati in Chromium i fumetti e il ripristino del focus, la riapertura di Programmi, l’affiancamento degli acquisti a 320 e 390 px, la disposizione delle scie e l’installazione della cache.
+
 ## 2026-12-04 — Riepiloghi apribili e scia irregolare
 - La stima delle crocchette sta a destra in un riquadro autonomo, sopra Durata delle scorte. Ultimi eventi mostra dieci voci e Antiparassitario otto prima di «Mostra più».
 - I contatori delle dosi mostrano il dettaglio per cura. Attive e In pausa aprono gli elenchi dei programmi corrispondenti. Un contorno leggero evidenzia la zampa nei due menu.

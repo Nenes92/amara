@@ -11,11 +11,11 @@ Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono a
 - [ ] Grafico unico Spese: simboli e peso leggibili, inserimento del prezzo mancante, scorciatoie dalla Home a statistiche e programmi di cura.
 - [ ] Selettore delle statistiche con e senza distanze registrate e controlli Mostra più / Mostra meno dello Storico salute dopo le prime otto voci.
 - [ ] Registrazione guidata nei due temi: gioco, pasto, acquisto, modifica di un evento già salvato e condivisione di allegati.
-- [ ] Crocchette e acquisti: contrasto tra ultimo acquisto, stima e scorte nei due temi, simbolo GG e aggiornamento dopo modifica del peso o registrazione della fine scorta.
+- [ ] Crocchette e acquisti: leggibilità di ultimo acquisto e stima affiancati nei due temi, simbolo GG e aggiornamento dopo modifica del peso o registrazione della fine scorta.
 - [ ] Fumetto eventi: posizione su schermi stretti, cambio evento, scorrimento, chiusura e apertura della scheda completa.
 - [ ] Intestazioni illustrate e barra di navigazione delle sei sezioni in tema chiaro e scuro, anche su schermi stretti.
-- [ ] Cure e Home: verificare su dispositivo reale contorno a zampa e contatori apribili, anteprime da 10 e 8 voci, Richiami nei due temi e aggiornamento PWA a v106.
-- [ ] Schede in sovrimpressione: controllare Alimentazione e Crocchette e acquisti nei due temi, compresi riepiloghi, date, apertura dei pasti e modifica degli acquisti.
+- [ ] Cure e Home: verificare su dispositivo reale contorno a zampa, ripristino della selezione alla riapertura, fumetti dei contatori, anteprime da 10 e 8 voci e aggiornamento PWA a v107.
+- [ ] Schede in sovrimpressione: controllare Alimentazione e Crocchette e acquisti nei due temi, compresi fumetti dei contatori, scia dei pasti con aggiunte, date, apertura dei pasti e modifica degli acquisti.
 - [ ] Verificare su schermi stretti il riquadro filtri del Diario, le schede di Cure e Profilo, il periodo selezionato in Statistiche e il pulsante di Ricordi.
 - [ ] Home: fumetto, mini progresso con icone, guida ai tocchi in sovrimpressione, evidenziazione della cura in scadenza e dei riferimenti di routine, temi chiaro/scuro, schermi stretti e movimento ridotto.
 - [ ] Statistiche: tap breve per riepilogo e pressione lunga per dettagli; legenda espandibile.
