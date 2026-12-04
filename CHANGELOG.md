@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-04 — Impostazioni in una schermata
+- Il sentiero delle Impostazioni passa su tre curve orizzontali. Sulle finestre più basse, due curve raccolgono le stesse sei icone.
+- File: `index.html`, `sw.js` (cache v127). Verificati in Chromium i sei comandi visibili senza scorrere e l’apertura dei pannelli a 320×568, 360×640, 390×735 e 960×720 px.
+
 ## 2026-12-04 — Icone delle Impostazioni in primo piano
 - Le sei icone lungo il sentiero sono più grandi e distanziate. Scia, abeti e ape sono più tenui e leggermente sfocati.
 - File: `index.html`, `sw.js` (cache v126). Verificati in Chromium dimensioni, spaziatura e apertura dei sei pannelli a 320, 390 e 960 px.

@@ -1234,23 +1234,31 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 .care-fold-grid .home-fold:nth-child(5) .paw-button>*,
 .care-program-grid .paw-button:nth-child(5)>*{translate:0 8px}
 .care-fold-grid .paw-button[data-care-alert]:not([data-care-alert=""]) .fold-text small{color:var(--alert-ink)}
-/* The settings stops and the trail use the same positions across six rows. */
+/* Three paired bends keep all six settings in view. */
 :root[data-scenery][data-theme] .settings-fold-grid.settings-trail{
- --settings-stop-icon:clamp(83px,25vw,116px);
+ --settings-stop-icon:clamp(68px,min(25vw,12svh),116px);
  position:relative;isolation:isolate;max-width:585px;margin-inline:auto;gap:0;padding:0;
- grid-template-columns:minmax(0,1fr);grid-auto-rows:calc(var(--settings-stop-icon) + 66px);
+ grid-template-columns:minmax(0,1fr);grid-auto-rows:calc(var(--settings-stop-icon) + 62px);
 }
 .settings-trail-art{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;filter:blur(.85px)}
 .settings-trail .home-fold{
- position:relative;justify-self:center;align-self:start;width:min(47%,218px);
+ position:relative;grid-column:1;justify-self:center;align-self:start;width:min(46%,240px);
  inset-inline-start:calc(var(--trail-x) - 50%);
 }
-.settings-trail .home-fold:nth-child(1){--trail-x:30.75%}
-.settings-trail .home-fold:nth-child(2){--trail-x:69.5%}
-.settings-trail .home-fold:nth-child(3){--trail-x:64.75%}
-.settings-trail .home-fold:nth-child(4){--trail-x:26%}
-.settings-trail .home-fold:nth-child(5){--trail-x:40.25%}
-.settings-trail .home-fold:nth-child(6){--trail-x:70.25%}
+.settings-trail .home-fold:nth-child(-n+2){grid-row:1}
+.settings-trail .home-fold:nth-child(3),.settings-trail .home-fold:nth-child(4){grid-row:2}
+.settings-trail .home-fold:nth-child(5),.settings-trail .home-fold:nth-child(6){grid-row:3}
+.settings-trail .home-fold:nth-child(1){--trail-x:26%}
+.settings-trail .home-fold:nth-child(2){--trail-x:74%;margin-top:6px}
+.settings-trail .home-fold:nth-child(3){--trail-x:73%;margin-top:6px}
+.settings-trail .home-fold:nth-child(4){--trail-x:24%}
+.settings-trail .home-fold:nth-child(5){--trail-x:28%}
+.settings-trail .home-fold:nth-child(6){--trail-x:76%;margin-top:6px}
+.shell:has(.settings-trail){padding-bottom:12px}
+@media(max-width:650px){
+ .shell:has(.settings-trail){padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ #main:has(>.settings-trail)>.page-title{margin-block:4px 7px}
+}
 :root[data-scenery][data-theme] .settings-trail .home-fold .fold-toggle .fold-icon{
  width:var(--settings-stop-icon);height:var(--settings-stop-icon);
 }
@@ -1258,6 +1266,19 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 :root[data-scenery][data-theme] .settings-trail .home-fold .fold-toggle[data-home-fold]{gap:4px}
 .settings-trail .fold-toggle:focus-visible{outline-offset:0}
 .settings-trail-path{color:var(--accent);opacity:.34}
+.settings-trail-path--short{display:none}
+@media(max-height:730px){
+ :root[data-scenery][data-theme] .settings-fold-grid.settings-trail{grid-auto-rows:calc(var(--settings-stop-icon) + 72px)}
+ .settings-trail .home-fold{width:min(32%,178px);margin-top:0}
+ .settings-trail .home-fold:nth-child(-n+3){grid-row:1}
+ .settings-trail .home-fold:nth-child(n+4){grid-row:2}
+ .settings-trail .home-fold:nth-child(1),.settings-trail .home-fold:nth-child(6){--trail-x:17%}
+ .settings-trail .home-fold:nth-child(2),.settings-trail .home-fold:nth-child(5){--trail-x:50%;margin-top:5px}
+ .settings-trail .home-fold:nth-child(3),.settings-trail .home-fold:nth-child(4){--trail-x:83%}
+ .settings-trail-path--tall{display:none}
+ .settings-trail-path--short{display:inline}
+}
+
 .settings-trail-trees{color:var(--tone-icon);opacity:.30}
 .settings-trail-bee{opacity:.48}
 
@@ -3442,17 +3463,18 @@ function settingsArt(k){
 }
 
 function settingsTrailArt(){
- const trail='M69 4Q77 29 123 34C180 40 315 59 278 134S189 187 259 234S165 301 104 334S91 405 161 434S322 487 281 534Q270 553 301 588';
- return `<svg class="settings-trail-art" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+ const trail='M28 12Q58 41 104 43C180 46 218 30 296 49C374 66 385 153 292 189C225 214 159 168 96 183C17 199 19 294 112 323C195 350 222 318 304 329Q353 337 370 376';
+ const shortTrail='M17 24Q35 55 68 61C112 76 161 61 200 68S285 47 332 61C389 77 395 238 332 271C281 299 246 259 200 278S111 290 68 271Q35 258 27 321';
+ return `<svg class="settings-trail-art" viewBox="0 0 400 420" preserveAspectRatio="none" aria-hidden="true" focusable="false">
   <defs><g id="settings-pine"><path d="M0-16 7-5H4l6 9H-10l6-9h-3Z" fill="currentColor"/><path d="M0 4v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g></defs>
-  <g class="settings-trail-path" fill="none" stroke="currentColor" stroke-linecap="round">
-   <path d="${trail}" stroke-width="13" opacity=".22"/>
-   <path d="${trail}" stroke-width="2.1" stroke-dasharray="1 9"/>
-  </g>
-  <g class="settings-trail-trees"><use href="#settings-pine" transform="translate(326 68) scale(1.3)"/><use href="#settings-pine" transform="translate(350 75) scale(.8)"/>
-   <use href="#settings-pine" transform="translate(56 196) scale(1.45)"/><use href="#settings-pine" transform="translate(76 202) scale(.78)"/>
-   <use href="#settings-pine" transform="translate(344 352) scale(1.25)"/><use href="#settings-pine" transform="translate(85 491) scale(.92)"/></g>
-  <g class="settings-trail-bee" transform="translate(318 432) rotate(-23)">
+  ${[[trail,'tall'],[shortTrail,'short']].map(([path,layout])=>`<g class="settings-trail-path settings-trail-path--${layout}" fill="none" stroke="currentColor" stroke-linecap="round">
+   <path d="${path}" stroke-width="13" opacity=".22"/>
+   <path d="${path}" stroke-width="2.1" stroke-dasharray="1 9"/>
+  </g>`).join('')}
+  <g class="settings-trail-trees"><use href="#settings-pine" transform="translate(180 107) scale(1.3)"/><use href="#settings-pine" transform="translate(204 116) scale(.8)"/>
+   <use href="#settings-pine" transform="translate(29 126) scale(1.45)"/><use href="#settings-pine" transform="translate(53 135) scale(.78)"/>
+   <use href="#settings-pine" transform="translate(366 267) scale(1.25)"/><use href="#settings-pine" transform="translate(40 371) scale(.92)"/></g>
+  <g class="settings-trail-bee" transform="translate(215 247) rotate(-23)">
    <ellipse cx="-3" cy="-6" rx="3.5" ry="5" fill="#c6dacd"/><ellipse cx="4" cy="-6" rx="3" ry="4.5" fill="#dfebe1"/>
    <ellipse rx="8" ry="4.5" fill="#e1ae61"/><path d="M-3-4v8m5-8v8" stroke="#584939" stroke-width="2"/>
    <path d="M7-2 10-5m-2 5 4-2" stroke="#94754f" stroke-linecap="round"/>
