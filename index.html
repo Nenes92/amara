@@ -1830,7 +1830,7 @@ function mealCareNext(p,interval,now,doses,start){
  let lastIndex=-1;
  for(const d of doses){
   const at=Date.parse(d.at);
-  if(careDayKey(at)!==day)continue;
+  if(d.unscheduled||careDayKey(at)!==day)continue;
   const planned=Date.parse(d.scheduledAt||'');
   let i=(!Number.isFinite(scheduledSince)||at>=scheduledSince)?slots.indexOf(planned):-1;
   if(i<0)i=Math.abs(at-slots[0])<=Math.abs(at-slots[1])?0:1;
@@ -1849,7 +1849,7 @@ function careDailyTotal(interval,start,end,next,doses,now=Date.now()){
  const day=careDayStart(now),tomorrow=careDayEnd(now);
  const first=day.getTime(),limit=Math.min(tomorrow.getTime(),end+1);
  if(start>=limit||first>=limit)return 0;
- const completed=doses.filter(e=>{const at=Date.parse(e.at);return at>=first&&at<tomorrow.getTime();}).length;
+ const completed=doses.filter(e=>{const at=Date.parse(e.at);return !e.unscheduled&&at>=first&&at<tomorrow.getTime();}).length;
  if(interval.unit==='meals'){
   const key=dayKey(day);
   return careMealSlots(key,interval.times).filter(at=>at>=start&&at<limit).length;
@@ -2256,18 +2256,22 @@ function updateCareClocks(){
   document.querySelectorAll('[data-care-next]').forEach(el=>{const p=plans.find(x=>x.id===el.dataset.careNext),s=p&&careState(p);if(s)el.textContent=s.next<=s.end?'Prossima: '+careDate(s.next):'Fine programma: '+(p.end||'');});
 }
 function quickCare(id){
-  const tappedAt=Date.now();
-  return queueCounter(async()=>{
-    await load();
-    const p=plans.find(x=>x.id===id),s=p&&careState(p,Date.now());
-    if(!s||!s.started){notify('Programma non attivo in questo momento.');return;}
-    if(s.last&&tappedAt-Date.parse(s.last.at)<15000){notify('Somministrazione appena registrata.');return;}
-    if(s.next>s.end){notify('Non ci sono altre somministrazioni nel programma.');return;}
-    if(s.interval.unit==='meals'&&careDayKey(s.next)!==careDayKey(tappedAt)){notify('Nessun altro pasto previsto oggi.');return;}
-    if(tappedAt<s.next&&!confirm(s.interval.unit==='meals'?'Il prossimo pasto è previsto alle '+timeText(s.next)+'. Registra soltanto se hai già effettuato la somministrazione prevista. Confermi?':'L’intervallo non è ancora trascorso. Registra soltanto se hai già somministrato la dose, secondo le indicazioni ricevute. Confermi la registrazione?'))return;
-    const row={id:uid(),type:'dose',at:new Date(tappedAt).toISOString(),title:p.name,notes:'',data:{product:p.name,quantity:p.dose||''},media:[],planId:p.id,scheduledAt:new Date(s.next).toISOString()};
-    await req('events','put',row);await load();render();counterNotice(row);
-  });
+ const tappedAt=Date.now();
+ return queueCounter(async()=>{
+  await load();
+  const p=plans.find(x=>x.id===id),s=p&&careState(p,tappedAt);
+  if(!s||!s.started){notify('Programma non attivo in questo momento.');return;}
+  const elapsed=s.last?tappedAt-Date.parse(s.last.at):Infinity;
+  if(elapsed<400)return; // Ignore an accidental double tap.
+  const unscheduled=tappedAt<s.next||s.next>s.end;
+  if((unscheduled||elapsed<15000)&&!confirm('Confermi la registrazione di una somministrazione già effettuata di '+p.name+'?'))return;
+  const row={
+   id:uid(),type:'dose',at:new Date(tappedAt).toISOString(),title:p.name,notes:'',
+   data:{product:p.name,quantity:p.dose||''},media:[],planId:p.id,
+   ...(unscheduled?{unscheduled:true}:{scheduledAt:new Date(s.next).toISOString()})
+  };
+  await req('events','put',row);await load();render();counterNotice(row);
+ });
 }
 function reminders(){const now=dayKey(),limit=dayKey(dayShift(30));return events.filter(e=>e.data?.followup&&e.data.followup>=now&&e.data.followup<=limit).sort((a,b)=>a.data.followup.localeCompare(b.data.followup));}
 
@@ -3656,7 +3660,7 @@ function editEvent(type,e=null,link=null,shared=null){const c=C[type];if(!c)retu
   const stamp=new Date(ev.target.value),summary=entryForm.querySelector('.entry-date summary');
   summary.textContent=Number.isFinite(stamp.getTime())?'🕒 '+(dayKey(stamp)===dayKey()?'Oggi':dateText(stamp))+' · '+timeText(stamp):'🕒 Data e ora';
  });
- showDraft();if(type==='purchase'){const form=$('#eventForm');form.addEventListener('input',updatePurchaseFields);form.addEventListener('change',updatePurchaseFields);updatePurchaseFields();}const addMedia=ev=>{for(const f of ev.target.files){if(!/^(image|video)\//.test(f.type)){notify('Tipo di file non supportato');continue;}mediaDraft.push({id:uid(),name:f.name,kind:f.type.startsWith('video/')?'video':'image',blob:f});}ev.target.value='';showDraft();};$('#eventMediaGallery').onchange=addMedia;$('#eventMediaCamera').onchange=addMedia;$('#eventForm').onsubmit=async ev=>{ev.preventDefault();const b=ev.submitter;b.disabled=true;try{const fd=new FormData(ev.target),d={};for(const [k] of c.fields)d[k]=String(fd.get(k)||'');if(type==='meal')d.extras=Object.keys(mealExtras).filter(k=>fd.getAll('mealExtra').includes(k)).join(',');const row={id:e?.id||shared?.eventId||uid(),type,at:iso(fd.get('at')),title:String(fd.get('title')).trim(),notes:String(fd.get('notes')).trim(),data:d,media:[...mediaDraft],...(e?.estimated?{estimated:true,estimateBatch:e.estimateBatch,acceptedHistory:!!e.acceptedHistory}:{}),...(formPlanLink?{planId:formPlanLink.id,scheduledAt:formPlanLink.at}:{})};if(formPlanLink&&events.some(x=>x.id!==row.id&&x.planId===row.planId&&x.scheduledAt===row.scheduledAt)){notify('Dose già registrata.');b.disabled=false;return;}await req('events','put',row);if(shared){try{await clearSharedImport(shared.id);}catch(err){console.warn('Pulizia condivisione:',err);}forgetShareURL();pendingShared=null;}await load();closeModal();render();notify('Evento salvato.');}catch(err){b.disabled=false;fail(err);}};}
+ showDraft();if(type==='purchase'){const form=$('#eventForm');form.addEventListener('input',updatePurchaseFields);form.addEventListener('change',updatePurchaseFields);updatePurchaseFields();}const addMedia=ev=>{for(const f of ev.target.files){if(!/^(image|video)\//.test(f.type)){notify('Tipo di file non supportato');continue;}mediaDraft.push({id:uid(),name:f.name,kind:f.type.startsWith('video/')?'video':'image',blob:f});}ev.target.value='';showDraft();};$('#eventMediaGallery').onchange=addMedia;$('#eventMediaCamera').onchange=addMedia;$('#eventForm').onsubmit=async ev=>{ev.preventDefault();const b=ev.submitter;b.disabled=true;try{const fd=new FormData(ev.target),d={};for(const [k] of c.fields)d[k]=String(fd.get(k)||'');if(type==='meal')d.extras=Object.keys(mealExtras).filter(k=>fd.getAll('mealExtra').includes(k)).join(',');const row={id:e?.id||shared?.eventId||uid(),type,at:iso(fd.get('at')),title:String(fd.get('title')).trim(),notes:String(fd.get('notes')).trim(),data:d,media:[...mediaDraft],...(e?.estimated?{estimated:true,estimateBatch:e.estimateBatch,acceptedHistory:!!e.acceptedHistory}:{}),...(formPlanLink?{planId:formPlanLink.id,scheduledAt:formPlanLink.at}:{}),...(e?.unscheduled?{unscheduled:true}:{})};if(formPlanLink?.at&&events.some(x=>x.id!==row.id&&x.planId===row.planId&&x.scheduledAt===row.scheduledAt)){notify('Dose già registrata.');b.disabled=false;return;}await req('events','put',row);if(shared){try{await clearSharedImport(shared.id);}catch(err){console.warn('Pulizia condivisione:',err);}forgetShareURL();pendingShared=null;}await load();closeModal();render();notify('Evento salvato.');}catch(err){b.disabled=false;fail(err);}};}
 
 function eventFacts(e){
  const c=C[e.type]||C.memory;
@@ -3666,6 +3670,7 @@ function eventFacts(e){
   .map(([k,label])=>({label,value:k==='certainty'?poopCertaintyText(e.data[k]):e.data[k]}));
  if(e.notes)fields.push({label:'Note',value:e.notes,multiline:true});
  if(e.scheduledAt)fields.push({label:'Dose prevista',value:dateText(e.scheduledAt)+' · '+timeText(e.scheduledAt)});
+ else if(e.unscheduled)fields.push({label:'Registrazione',value:'Fuori programma'});
  return fields;
 }
 function eventBubbleHTML(e){

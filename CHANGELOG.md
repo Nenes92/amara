@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Registrazione delle somministrazioni fuori programma
+- Dalle card di Home e da Prossime scadenze si può confermare una somministrazione già effettuata anche fuori orario. Il contatore include le registrazioni extra e può superare il previsto.
+- Le cure a intervallo si ricalcolano dall’ultima somministrazione effettiva. Quelle ai pasti mantengono gli orari impostati e una registrazione extra non occupa il prossimo pasto.
+- File: `index.html`, `sw.js` (cache v124). Verificati in Chromium conferma e annullamento, doppio tocco, modifica, soglia delle 02:00, pasti e intervalli a ore, giorni, settimane e mesi.
+
 ## 2026-12-04 — Cure in Home e archivio acquisti
 - In Home le card delle cure continuano a mostrare la prossima dose. «Prossime scadenze» è nella scheda Cure. In Home compare un avviso per il richiamo o controllo più vicino, se è previsto oggi o entro tre giorni. L’avviso apre il dettaglio.
 - In Statistiche «Scorte di crocchette» raccoglie la durata e la stima delle scorte. Da lì e da Spese, «Vedi acquisti nel Diario» apre lo storico degli acquisti.

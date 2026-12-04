@@ -14,12 +14,12 @@ Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono a
 - [ ] Scorte di crocchette: leggibilità di ultimo acquisto e stima affiancati nei due temi, simbolo GG e aggiornamento dopo modifica del peso o registrazione della fine scorta.
 - [ ] Fumetto eventi: posizione su schermi stretti, cambio evento, scorrimento, chiusura e apertura della scheda completa.
 - [ ] Intestazioni illustrate, sfondo a ciuffi d’erba e barra di navigazione delle sei sezioni in tema chiaro e scuro, anche su schermi stretti.
-- [ ] Cure e Home: verificare su dispositivo reale leggibilità delle icone e dei contorni delle zampe sullo sfondo a ciuffi d’erba, ripristino della selezione alla riapertura, fumetti dei contatori, anteprime da 10 e 8 voci e aggiornamento PWA a v123.
+- [ ] Cure e Home: verificare su dispositivo reale leggibilità delle icone e dei contorni delle zampe sullo sfondo a ciuffi d’erba, ripristino della selezione alla riapertura, fumetti dei contatori, anteprime da 10 e 8 voci e aggiornamento PWA a v124.
 - [ ] Schede in sovrimpressione: controllare Alimentazione e Scorte di crocchette nei due temi, compresi colori dei fumetti, scia senza riquadri dei pasti con aggiunte, date, apertura dei pasti e modifica degli acquisti.
 - [ ] Verificare su schermi stretti il riquadro filtri del Diario, le schede di Cure e Profilo, il periodo selezionato in Statistiche e il pulsante di Ricordi.
 - [ ] Home: zampa con polpastrelli interattivi, Snack inclinato e contorni colorati, tessere compatte, avviso per il prossimo richiamo o controllo imminente, testo centrato nella nuvoletta di Amara, mini progresso, guida ai tocchi e aggiornamento della scia di Ultimi eventi dal diario dopo una registrazione e leggibilità del suo sfondo sui dispositivi reali, nei due temi e con movimento ridotto.
 - [ ] Statistiche: tap breve per riepilogo e pressione lunga per dettagli; legenda espandibile.
-- [ ] Routine, cure e contatori senza regressioni.
+- [ ] Routine, cure e contatori senza regressioni, comprese le registrazioni fuori programma da Home e Cure.
 - [ ] Installazione PWA, aggiornamento cache, importazione foto da condivisione Android, funzionamento offline.
 - [ ] Backup e ripristino senza perdita dati e separazione account dove prevista.
 ## Nuove richieste
