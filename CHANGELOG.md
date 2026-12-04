@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-04 — Storico più leggero nelle schede
+- Elenco del Diario più stretto, righe con fondo appena sfumato e pulsante di espansione centrato e compatto.
+- File: `index.html`, `sw.js` (cache v85). Verifica visiva aperta in TODO.md.
+
 ## 2026-12-04 — Schede illustrate in sovrimpressione
 - Titolo unico e riepilogo illustrato più compatto nelle schede aperte dalle sezioni. Riepilogo caldo per Alimentazione e Acquisti.
 - Date separate da una linea, righe dello storico più compatte e orari evidenziati. L’elenco espanso mostra «Mostra meno».

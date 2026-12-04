@@ -724,9 +724,11 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .dialog[data-panel-scope] #dialogBody>.story-bubble .story-metric{flex:0 1 auto;padding:4px 8px;border-radius:10px}
 .dialog[data-panel-scope] .story-details .group-day{display:flex;align-items:center;gap:8px;margin:14px 0 6px;font-size:12px}
 .dialog[data-panel-scope] .story-details .group-day::after{content:"";flex:1;height:1px;background:var(--line)}
-.dialog[data-panel-scope] .story-details .event{align-items:center;gap:8px;padding:8px 9px;margin-bottom:6px;border-radius:13px;background:color-mix(in srgb,var(--paper) 72%,var(--bg))}
-.dialog[data-panel-scope] .story-details .event time{align-self:flex-start;border-radius:7px;padding:1px 5px;background:var(--soft);font-size:11px;font-variant-numeric:tabular-nums}
-.dialog[data-panel-scope] .story-more>summary{padding:7px 10px;background:var(--soft);border-radius:13px}
+.dialog[data-panel-scope="history"] .story-details{width:calc(100% - clamp(12px,5%,32px));max-width:480px;margin-inline:auto}
+.dialog[data-panel-scope] .story-details .event{align-items:center;gap:8px;padding:8px;margin:0 6px 6px;border:1px solid transparent;border-radius:12px;background:color-mix(in srgb,var(--paper) 68%,var(--soft))}
+.dialog[data-panel-scope] .story-details .event:hover,.dialog[data-panel-scope] .story-details .event:focus-visible{border-color:var(--tone-icon,var(--accent))}
+.dialog[data-panel-scope] .story-details .event time{align-self:flex-start;border-radius:7px;padding:1px 5px;background:color-mix(in srgb,var(--paper) 60%,transparent);font-size:11px;font-variant-numeric:tabular-nums}
+.dialog[data-panel-scope] .story-more>summary{width:fit-content;max-width:100%;margin-inline:auto;padding:7px 10px;background:transparent;border-radius:999px}
 .story-more-less,.story-more[open] .story-more-count{display:none}
 .story-more[open] .story-more-less{display:inline}
 </style></head><body><div class="shell"><header><div class="brand"><div class="brand-mark">🐾</div><div><b id="brandName">Il suo diario</b><small>Una vita da ricordare</small></div></div><div class="header-actions"><button class="btn outline" type="button" id="themeToggle" aria-label="Cambia tema">☾</button><button class="btn outline" id="settingsTop" data-nav="settings" aria-label="Impostazioni">⚙</button><button class="btn" id="addTop">＋ Registra</button></div></header><nav class="nav" id="nav" aria-label="Navigazione"></nav><main id="main"><div class="empty">Apertura del diario…</div></main></div><div class="modal" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="closeModal" aria-label="Chiudi">×</button></div><div id="dialogBody"></div></div></div><div class="toast" id="toast" hidden role="status"></div>
