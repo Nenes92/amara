@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] Selettore delle statistiche con e senza distanze registrate e controlli Mostra più / Mostra meno dello Storico salute.
 - [ ] Registrazione guidata nei due temi: gioco, pasto, acquisto, modifica di un evento già salvato e condivisione di allegati.
 - [ ] Crocchette e acquisti: leggibilità della stima, simbolo GG e aggiornamento dopo modifica del peso o registrazione della fine scorta.
 - [ ] Fumetto eventi: posizione su schermi stretti, cambio evento, scorrimento, chiusura e apertura della scheda completa.

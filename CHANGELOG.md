@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Indicatori essenziali e storico compatto
+- Il selettore illustrato distingue gli indicatori di routine dagli altri dati. La distanza compare quando è stata registrata nel periodo e la sua media usa solo i giorni con misurazioni.
+- Lo Storico salute apre con quattro eventi e permette di estendere o richiudere l’elenco, anche dal fondo.
+- File: `index.html`, `sw.js` (cache v91). Verifica su dispositivo aperta in TODO.md.
+
 ## 2026-12-04 — Registrazione guidata degli eventi
 - I moduli mostrano per primi i campi principali del tipo di evento, con icone e una domanda guida. Note, data e allegati facoltativi hanno riquadri apribili.
 - Il gioco offre quattro idee selezionabili. Il pasto offre pulsanti per il momento della giornata e scelte visive per le aggiunte.
