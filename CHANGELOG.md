@@ -1,4 +1,10 @@
 # Registro modifiche
+## 2026-12-04 — Popup condivisi e Cure a zampa
+- Crocchette e acquisti in Home e Statistiche apre lo stesso riepilogo. Ultimo acquisto in verde, stima isolata a destra, durata separata e scorte storiche in riquadri sfalsati.
+- Cure e prossime scadenze in Home e Prossime scadenze in Cure condividono titoli, riepilogo, dosi e richiami. Lo sfalsamento delle dosi è più vicino al centro.
+- Le cinque icone di Cure formano una zampa, con Scadenze al centro. Con cinque programmi, anche il selettore dei programmi forma una zampa. Il tocco apre dose, cadenza, note e comandi. Storico salute mostra i primi otto eventi prima di «Mostra più».
+- File: `index.html`, `sw.js` (cache v105). Verificati in Chromium equivalenza dei popup, propagazione della modifica di un acquisto, azioni sulle cure e sui programmi, espansione dello storico e installazione cache.
+
 ## 2026-12-04 — Riepiloghi della Home e serpentine più marcate
 - Cure e prossime scadenze nella Home condivide l’elenco di Scadenze. Le voci di Scadenze e Programmi si alternano sui due lati, con icone e comandi accanto ai dettagli.
 - Crocchette e acquisti riunisce peso, spesa e prezzo medio nel riepilogo. La stima della scorta è in evidenza e gli acquisti si alternano nello storico.

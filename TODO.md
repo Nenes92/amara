@@ -9,12 +9,12 @@ Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono a
 - [ ] Diario: aloni e icone delle macrocategorie, ricerca, periodo e cronologia sfalsata con fumetti negli storici.
 - [ ] Filtri illustrati del Diario e dell’album e fumetto sulla giornata 02:00–02:00.
 - [ ] Grafico unico Spese: simboli e peso leggibili, inserimento del prezzo mancante, scorciatoie dalla Home a statistiche e programmi di cura.
-- [ ] Selettore delle statistiche con e senza distanze registrate e controlli Mostra più / Mostra meno dello Storico salute.
+- [ ] Selettore delle statistiche con e senza distanze registrate e controlli Mostra più / Mostra meno dello Storico salute dopo le prime otto voci.
 - [ ] Registrazione guidata nei due temi: gioco, pasto, acquisto, modifica di un evento già salvato e condivisione di allegati.
-- [ ] Crocchette e acquisti: leggibilità della stima, simbolo GG e aggiornamento dopo modifica del peso o registrazione della fine scorta.
+- [ ] Crocchette e acquisti: contrasto tra ultimo acquisto, stima e scorte nei due temi, simbolo GG e aggiornamento dopo modifica del peso o registrazione della fine scorta.
 - [ ] Fumetto eventi: posizione su schermi stretti, cambio evento, scorrimento, chiusura e apertura della scheda completa.
 - [ ] Intestazioni illustrate e barra di navigazione delle sei sezioni in tema chiaro e scuro, anche su schermi stretti.
-- [ ] Cure e Home: verificare su dispositivo reale lo sfalsamento di Scadenze e Programmi, la leggibilità di Richiami e Antiparassitario nei due temi e l’aggiornamento della PWA a v104.
+- [ ] Cure e Home: verificare su dispositivo reale la zampa delle icone e dei programmi, lo sfalsamento delle scadenze, Richiami e Antiparassitario nei due temi e l’aggiornamento PWA a v105.
 - [ ] Schede in sovrimpressione: controllare Alimentazione e Crocchette e acquisti nei due temi, compresi riepiloghi, date, apertura dei pasti e modifica degli acquisti.
 - [ ] Verificare su schermi stretti il riquadro filtri del Diario, le schede di Cure e Profilo, il periodo selezionato in Statistiche e il pulsante di Ricordi.
 - [ ] Home: fumetto, mini progresso con icone, guida ai tocchi in sovrimpressione, evidenziazione della cura in scadenza e dei riferimenti di routine, temi chiaro/scuro, schermi stretti e movimento ridotto.
