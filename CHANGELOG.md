@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-04 — Icone delle Impostazioni in primo piano
+- Le sei icone lungo il sentiero sono più grandi e distanziate. Scia, abeti e ape sono più tenui e leggermente sfocati.
+- File: `index.html`, `sw.js` (cache v126). Verificati in Chromium dimensioni, spaziatura e apertura dei sei pannelli a 320, 390 e 960 px.
+
 ## 2026-12-04 — Zampa di Cure e sentiero delle Impostazioni
 - In Cure la zampa è più grande, al centro e prima del riepilogo. Il palmo evidenzia «Prossime scadenze» con un’icona più grande.
 - Le sei Impostazioni si susseguono lungo una scia punteggiata, con piccoli abeti e un’ape.
