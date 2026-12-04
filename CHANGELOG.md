@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Polpastrelli di Cure e cronologia in Home
+- In Cure e nel selettore a cinque programmi le sagome sono pulsanti, con icone e testi dentro i contorni. La scorciatoia dalla Home illumina il palmo di Prossime scadenze.
+- «Registra dai preferiti» rende esplicito il ruolo delle scorciatoie. «Ultimi eventi» mostra direttamente in Home le dieci voci più recenti, lungo la scia del Diario, con «Mostra più» e i dettagli al tocco.
+- File: `index.html`, `sw.js` (cache v115). Verificati in Chromium a 320, 390 e 960 px il layout delle zampe, i popup, la scia e la comparsa di un evento appena salvato in Home e nel Diario.
+
 ## 2026-12-04 — Polpastrelli interattivi e nuvoletta centrata
 - Nella Home il testo della nuvoletta è centrato e più distante dai bordi.
 - Ogni polpastrello, incluso il palmo, è un pulsante che contiene icona, contatore ed etichetta. I contorni mantengono il colore di stato.
