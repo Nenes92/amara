@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-04 — Ciuffi d’erba e scie olfattive
+- Piccoli ciuffi d’erba e brevi scie tratteggiate accompagnano lo sfondo generale e i dialoghi. Il motivo è appena più visibile dei semi e compare anche dietro le zampe. Le cronologie di Home e Diario conservano gli ossicini.
+- File: `index.html`, `sw.js` (cache v121). Verificati in Chromium i due temi, le sei schede, i dialoghi e i tocchi sui polpastrelli a 320, 390 e 960 px.
+
 ## 2026-12-04 — Sfondo del Diario e delle zampe
 - Tutta la cronologia del Diario riprende lo sfondo a ossicini degli Ultimi eventi in Home. Dietro le zampe principali di Home e Cure compaiono piccoli semi d’erba più tenui.
 - File: `index.html`, `sw.js` (cache v120). Verificati in Chromium i due temi, la cronologia e i tocchi sui polpastrelli a 320, 390 e 960 px.
