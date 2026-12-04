@@ -141,6 +141,7 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 
 .daily-counters{display:grid;grid-template-columns:repeat(var(--daily-count,4),minmax(0,1fr));gap:4px;align-items:start;max-width:640px;margin:0 auto}
 .daily-counter{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 1px 5px;width:100%;min-width:0;min-height:74px;background:transparent;border:0;border-radius:12px;box-shadow:none;color:var(--ink);cursor:pointer;touch-action:manipulation;user-select:none;transition:transform .12s}
+.daily-counter:is([data-count-event="meal"],[data-count-event="poop"]){-webkit-touch-callout:none}
 .daily-counter:active{transform:scale(.88)}
 .daily-counter:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .daily-shape{position:relative;display:grid;place-items:center;width:clamp(44px,14vw,76px);max-width:100%;aspect-ratio:1}
@@ -931,12 +932,15 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
 .history-search summary{margin-left:auto}
 .history-search summary::-webkit-details-marker,.history-period-bar summary::-webkit-details-marker{display:none}
 .history-search input{margin-top:5px;width:100%}
-.history-themes{display:grid;grid-template-columns:minmax(56px,1fr) minmax(0,3.8fr);gap:4px 9px;align-items:center;max-width:530px;margin:auto;padding:5px 0 11px}
-.history-themes>.history-theme-all{grid-row:1/4}
-.history-theme-pair{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
-.history-theme-pair>.history-theme[data-history-theme]:last-of-type{margin-top:11px}
-.history-theme-pair:nth-of-type(even)>.history-theme[data-history-theme]:first-of-type{margin-top:11px}
-.history-theme-pair:nth-of-type(even)>.history-theme[data-history-theme]:last-of-type{margin-top:0}
+.history-themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-items:center;max-width:530px;margin:auto;padding:5px 0 11px}
+.history-theme-pair{
+ --pair-slant:clamp(7px,2.4vw,14px);
+ position:relative;isolation:isolate;display:grid;justify-items:center;gap:8px;
+}
+.history-theme-pair:nth-of-type(even){--pair-slant:clamp(-14px,-2.4vw,-7px)}
+.history-theme-pair>.history-theme{width:calc(100% - 10px)}
+.history-theme-pair>.history-theme:first-of-type{transform:translateX(calc(-1 * var(--pair-slant)))}
+.history-theme-pair>.history-theme:last-of-type{transform:translateX(var(--pair-slant))}
 .history-theme{--halo:#a2b3c4;display:grid;justify-items:center;gap:4px;width:100%;padding:0 1px;color:var(--ink);font-size:11px;font-weight:650;line-height:1.15;text-align:center;overflow-wrap:anywhere}
 .history-theme-icons{
  width:clamp(40px,11vw,61px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--halo) 58%,var(--line));border-radius:44% 51% 47% 50%;
@@ -1503,10 +1507,7 @@ function bindDiaryMeal(form,row){
 function extrasFields(e){
  return `<fieldset class="full meal-edit-extras"><legend>Aggiunte alle crocchette</legend>${Object.entries(mealExtras).map(([k,o])=>`<label class="meal-extra-check"><input type="checkbox" name="mealExtra" value="${k}" ${extrasOf(e||{}).includes(k)?'checked':''}> ${o.icon} ${o.label}</label>`).join('')}</fieldset>`;
 }
-let lastMealTap=null,mealExtraTarget=null,mealExtraSelection=new Set();
-function mealTapDecision(previous,now){
- return previous&&now>=previous.time&&now-previous.time<=450?'extras':'new';
-}
+let mealExtraTarget=null,mealExtraSelection=new Set();
 function mealChooser(row){
  mealExtraTarget=row.id;mealExtraSelection=new Set(extrasOf(row));
  modal('Aggiunte alle crocchette',`<p class="meal-added-note">${kibbleIcon()} Pasto di crocchette già registrato.</p><p class="muted meal-picker-note">Seleziona una o più aggiunte.</p><div class="meal-pick-alt extras-picker">${Object.entries(mealExtras).map(([k,o])=>`<button type="button" class="meal-pick meal-pick-${k}" data-meal-extra="${k}" aria-pressed="${mealExtraSelection.has(k)}"><span class="meal-pick-art">${o.icon}</span><b>${o.label}</b></button>`).join('')}</div><div class="form-actions"><button class="btn outline" data-action="close">Solo crocchette</button><button class="btn" data-action="save-meal-extras">Salva aggiunte</button></div><p class="tagline">Le aggiunte non aumentano il numero di pasti.</p>`);
@@ -1525,17 +1526,6 @@ function saveMealExtras(){
   await req('events','put',{...row,data:{...row.data,extras}});
   await load();render();notify(extras?'Aggiunte salvate.':'Pasto di crocchette salvato.');
  });
-}
-function quickMealTap(){
- const now=Date.now();
- if(mealTapDecision(lastMealTap,now)==='extras'){
-  const previous=lastMealTap;lastMealTap=null;
-  return previous.saved.then(async()=>{const row=await req('events','get',previous.id);if(row&&page==='home'&&$('#modal').hidden)mealChooser(row);});
- }
- const row={id:uid(),type:'meal',at:new Date(now).toISOString(),title:'',notes:'',data:{foodType:'Crocchette',product:'Crocchette',extras:''},media:[]};
- const saved=queueCounter(async()=>{await req('events','put',row);await load();render();counterNotice(row);});
- lastMealTap={time:now,id:row.id,saved};
- return saved;
 }
 function mealNutrition(list){
  const meals=list.filter(e=>e.type==='meal'),base=meals.filter(e=>mealKind(e)==='kibble'),legacy=meals.length-base.length;
@@ -1558,7 +1548,7 @@ function mealFoodPanel(list){
   </button>`).join('')}</div>`:'<p class="muted">Nessuna aggiunta nel periodo.</p>'}
  </section><div class="fold-actions"><button class="btn outline small" data-action="meal-history">Apri diario dei pasti</button></div>`;
 }
-// A single tap opens consistency; a double tap adds certainty, updating the same event.
+// A tap opens consistency; holding also shows certainty for the same event.
 const poopStoolOptions=[
  {value:'Dura / secca',label:'Secca / dura',icon:'🪨'},
  {value:'Normale / formata',label:'Normale',icon:'💩'},
@@ -1593,22 +1583,56 @@ function bindPoopDetails(form,row,editing=false){
  for(const button of stoolButtons)button.onclick=()=>{stool=stool===button.dataset.poopStool?'':button.dataset.poopStool;for(const b of stoolButtons)b.setAttribute('aria-pressed',String(b.dataset.poopStool===stool));};
  form.onsubmit=async event=>{event.preventDefault();const b=event.submitter;b.disabled=true;if(!editing)closeModal();await savePoopDetails(row.id,certainty,stool,editing?form:null);if(form.isConnected)b.disabled=false;};
 }
-let pendingPoopTap=null;
-const poopTapWindow=450;
-function finishPoopTap(tap,details=false){
- if(pendingPoopTap!==tap)return;
- pendingPoopTap=null;clearTimeout(tap.timer);
- const row={id:uid(),type:'poop',at:new Date(tap.time).toISOString(),title:'',notes:'',data:{count:'1',certainty:'Certa'},media:[]};
- return queueCounter(async()=>{await req('events','put',row);await load();render();counterNotice(row);if(page==='home'&&$('#modal').hidden)poopChooser(row,details);});
+function registerCounter(type,details=false){
+ if(!counterTypes.includes(type))return;
+ const data=type==='meal'?{foodType:'Crocchette',product:'Crocchette',extras:''}
+  :type==='poop'?{count:'1',certainty:'Certa'}:type==='pee'?{count:'1'}:{};
+ const row={id:uid(),type,at:new Date().toISOString(),title:'',notes:'',data,media:[]};
+ return queueCounter(async()=>{
+  await req('events','put',row);await load();render();counterNotice(row);
+  if(page!=='home'||!$('#modal').hidden)return;
+  if(type==='poop')poopChooser(row,details);
+  if(type==='meal'&&details)mealChooser(row);
+ });
 }
-function quickPoopTap(){
- const now=Date.now(),previous=pendingPoopTap;
- if(previous&&now>=previous.time&&now-previous.time<=poopTapWindow)return finishPoopTap(previous,true);
- if(previous)finishPoopTap(previous);
- const tap={time:now,timer:null};pendingPoopTap=tap;
- tap.timer=setTimeout(()=>finishPoopTap(tap),poopTapWindow);
-}
-function registerCounter(type){if(!counterTypes.includes(type))return;if(type==='meal')return quickMealTap();if(type==='poop')return quickPoopTap();const row={id:uid(),type,at:new Date().toISOString(),title:'',notes:'',data:type==='poop'||type==='pee'?{count:'1'}:{},media:[]};return queueCounter(async()=>{await req('events','put',row);await load();render();counterNotice(row);});}
+const detailCounterSelector='[data-count-event="meal"],[data-count-event="poop"]';
+let counterPress=null,suppressCounterClick=null;
+document.addEventListener('pointerdown',event=>{
+ if(!event.isPrimary||event.button!==0)return;
+ suppressCounterClick=null;
+ const button=event.target.closest?.(detailCounterSelector);
+ counterPress=button?{button,id:event.pointerId,x:event.clientX,y:event.clientY,start:performance.now(),moved:false}:null;
+},{passive:true});
+document.addEventListener('pointermove',event=>{
+ if(counterPress?.id===event.pointerId&&Math.hypot(event.clientX-counterPress.x,event.clientY-counterPress.y)>10)counterPress.moved=true;
+},{passive:true});
+document.addEventListener('pointercancel',event=>{
+ if(counterPress?.id===event.pointerId)counterPress=null;
+},{passive:true});
+document.addEventListener('pointerup',event=>{
+ if(counterPress?.id!==event.pointerId)return;
+ const {button,start,moved,x,y}=counterPress;
+ counterPress=null;
+ if(!button.isConnected||!button.contains(event.target))return;
+ if(moved||Math.hypot(event.clientX-x,event.clientY-y)>10){suppressCounterClick=button;return;}
+ if(performance.now()-start<500)return;
+ suppressCounterClick=button;
+ registerCounter(button.dataset.countEvent,true);
+},{passive:true});
+document.addEventListener('click',event=>{
+ if(event.detail&&suppressCounterClick?.contains(event.target)){
+  suppressCounterClick=null;event.preventDefault();event.stopImmediatePropagation();
+ }
+},true);
+document.addEventListener('contextmenu',event=>{
+ if(event.target.closest?.(detailCounterSelector))event.preventDefault();
+});
+document.addEventListener('keydown',event=>{
+ const button=event.target.closest?.(detailCounterSelector);
+ if(!button||!event.shiftKey||!['Enter',' '].includes(event.key))return;
+ event.preventDefault();
+ if(!event.repeat)registerCounter(button.dataset.countEvent,true);
+});
 function undoCounter(id){return queueCounter(async()=>{const row=await req('events','get',id);if(!row)return;await req('events','delete',id);await load();render();notify('Registrazione annullata.');});}
 function fail(e){console.error(e);notify('Operazione non riuscita. Controlla lo spazio disponibile e riprova.');}
 let eventBubble=null;
@@ -1889,7 +1913,7 @@ function yesterdayPoopCount(rows,now=new Date()){
 }
 function quickMetric(type,i,n,l,yesterday=null,probable=0,pad=null){
  const state=dailyRoutineState(type,n,yesterday),label={good:'Obiettivo raggiunto',warn:'Da completare',low:'Sotto il riferimento'}[state]||'';
- return `<button type="button" class="daily-counter${pad?' paw-button':''}"${pad?pawPlacement('home',type,pad):''} ${state?'data-routine-state="'+state+'"':''} data-count-event="${type}" aria-label="Registra ${esc(C[type].label)}: aggiungi uno. Totale di oggi: ${esc(n)}${type==='poop'?'. Tap: consistenza. Doppio tap: certezza e consistenza'+(probable?'. Di cui '+probable+' incerte':''):''}${label?'. '+label:''}"><span class="daily-shape">${counterArt(type)}<strong class="daily-number">${esc(n)}</strong></span><small>${esc(l)}${type==='poop'&&probable?`<span class="probable-count">${esc(probable)} inc.</span>`:''}</small></button>`;
+ return `<button type="button" class="daily-counter${pad?' paw-button':''}"${pad?pawPlacement('home',type,pad):''} ${state?'data-routine-state="'+state+'"':''} data-count-event="${type}" aria-label="Registra ${esc(C[type].label)}: aggiungi uno. Totale di oggi: ${esc(n)}${type==='poop'?'. Tocco breve: consistenza. Pressione prolungata: certezza e consistenza'+(probable?'. Di cui '+probable+' incerte':''):type==='meal'?'. Pressione prolungata: scegli le aggiunte':''}${label?'. '+label:''}"><span class="daily-shape">${counterArt(type)}<strong class="daily-number">${esc(n)}</strong></span><small>${esc(l)}${type==='poop'&&probable?`<span class="probable-count">${esc(probable)} inc.</span>`:''}</small></button>`;
 }
 
 const DEFAULT_MEAL_TIMES=['12:00','19:00'];
@@ -2610,12 +2634,12 @@ function pawPrint(scope,keys,states=[]){
 }
 const careReminderHelp='Tocca una cura per segnare una dose che hai già dato. Per una cura impostata ogni 6 ore, se la registri alle 15:00, il nuovo promemoria sarà alle 21:00, anche se quello precedente era a un altro orario. Le cure ai pasti seguono sempre gli orari che hai scelto. I promemoria si vedono quando apri l’app. Per le dosi, segui le indicazioni ricevute.';
 const amaraGuides={
- routine:['Registrare in un tocco','Tocca una zampa o un’altra icona per segnare cosa ho appena fatto. Con due tocchi sul pasto puoi scegliere le aggiunte. Per la cacca, un tocco apre la consistenza e due aggiungono anche la certezza.'],
+ routine:['Registrare in un tocco','Tocca una zampa o un’altra icona per segnare cosa ho appena fatto. Tieni premuto sul pasto per scegliere le aggiunte. Per la cacca, un tocco apre la consistenza e una pressione prolungata aggiunge anche la certezza.'],
  reminders:['Come funzionano i promemoria delle cure',careReminderHelp],
  diary:['Orientarsi nel Diario','Segui i sentieri per scegliere cosa vuoi rivedere. Puoi anche scegliere un periodo o usare Cerca. Tocca una voce per aprire il suo riepilogo.'],
  care:['Orientarsi in Cure','Nel palmo trovi le prossime scadenze. Programmi di cura serve a impostare o cambiare le cadenze. In Storico salute puoi rivedere tutto quello che mi hai già registrato.'],
  stats:['Leggere le statistiche','Scegli un periodo per rivedere le mie abitudini. Tocca un punto per un riepilogo e tienilo premuto per vedere i dettagli.'],
- gallery:['Usare l’album dei ricordi','Qui ritrovi anche le foto e i video che hai allegato a un evento del Diario. Con Aggiungi un ricordo puoi salvarne uno al volo.'],
+ gallery:['Usare l’album dei ricordi','Foto e Video mostrano gli allegati di tutto il Diario. Con Ricordi vedi invece le foto e i video che hai salvato come ricordo, ad esempio dal tasto Aggiungi un ricordo.'],
  settings:['Tenere al sicuro il diario','Il mio diario è salvato su questo dispositivo. Prima di cambiare telefono, apri Backup e cambio telefono per salvare una copia da ripristinare sul nuovo.']
 };
 function amaraGuideButton(key,caption=''){
@@ -2787,12 +2811,12 @@ function historyCategoryFilters(){
  const theme=activeHistoryTheme(),group=eventThemes[theme||'all'];
  const themes=[['','Tutti gli eventi','book','all','Tutti'],...eventThemes.map((g,i)=>[String(i),g.name,['walk','meal','dose','health','purchase','memory'][i],['routine','food','care','wellness','shopping','play'][i],['Passeggiate','Cibo','Terapie','Benessere','Acquisti','Ricordi'][i]])];
  const picks=themes.map(([id,label,icon,color,caption])=>`<button type="button" class="history-theme history-theme-${color}" data-history-theme="${id}" title="${esc(label)}" aria-label="${esc(label)}" aria-pressed="${id===theme}"><span class="history-theme-icons" aria-hidden="true">${cuteEventArt(icon)}${id==='0'?'<span class="history-needs">'+cuteEventArt('poop')+cuteEventArt('pee')+'</span>':''}</span><span>${esc(caption)}</span></button>`);
- const pairs=[[1,2,'Attività e alimentazione'],[3,4,'Cure e benessere'],[6,5,'Ricordi e acquisti']];
+ const pairs=[[1,2,'Attività e alimentazione'],[3,4,'Cure e benessere'],[5,6,'Acquisti e ricordi']];
  let types=group?group.keys.map(key=>[key,historyIconLabels[key]||C[key].label,key,key==='dose'?'Terapie':C[key].label]):[];
  if(theme==='4')types=[['kibble','Crocchette','kibble'],['supplies','Altro materiale','leash']];
  const selected=historyFilter.kibble?'kibble':historyFilter.subtype||(historyFilter.type==='purchase'&&theme==='4'?'':historyFilter.type);
  const options=theme==='1'?mealFilterTree(selected):group?diaryFilterTree([['','Tutti','book'],...types],selected,'Categorie di '+group.name):'';
- return `<div id="historyCategoryFilters"><div class="history-themes" role="group" aria-label="Macrocategorie del diario">${picks[0]}${pairs.map(([left,right,label],i)=>`<div class="history-theme-pair" role="group" aria-label="${label}">${diaryMiniTrail(i===1?'M75 38C114 19 131 42 150 32S191 17 225 24':'M75 24C110 21 128 45 150 35S193 28 225 38','0 0 300 84')}${picks[left]}${picks[right]}</div>`).join('')}</div>${options}</div>`;
+ return `<div id="historyCategoryFilters"><div class="history-themes" role="group" aria-label="Macrocategorie del diario">${picks[0]}${pairs.map(([left,right,label],i)=>`<div class="history-theme-pair" role="group" aria-label="${label}">${diaryMiniTrail(i===1?'M62 23C17 39 85 48 38 82':'M38 23C83 39 15 48 62 82','0 0 100 130')}${picks[left]}${picks[right]}</div>`).join('')}</div>${options}</div>`;
 }
 function renderHistory(){
  const f=historyFilter;

@@ -6,7 +6,7 @@ Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono a
 - [ ] Cronologie: orari e icone vicini alla descrizione, icone di più aggiunte su schermi stretti, sottotitolo del Diario e separatori giornalieri, settimanali e annuali.
 - [ ] Cronologie senza riquadri, date ai lati, colori nei due temi e simboli di giochi e guinzagli.
 - [ ] Controllare le applicazioni antiparassitarie del profilo locale in Diario, Cure e Statistiche, oltre al titolo scorrevole e ai nuovi filtri del Diario.
-- [ ] Diario: coppie diagonali di macrocategorie, alberi dei filtri e sentieri, apertura a inizio pagina, ricerca, periodo e cronologia sfalsata con fumetti negli storici.
+- [ ] Diario: tre colonne oblique di macrocategorie, alberi dei filtri e sentieri, apertura a inizio pagina, ricerca, periodo e cronologia sfalsata con fumetti negli storici.
 - [ ] Filtri illustrati del Diario e dell’album e fumetto sulla giornata 02:00–02:00.
 - [ ] Grafico unico Spese: simboli e peso leggibili, inserimento del prezzo mancante, scorciatoie dalla Home a statistiche e programmi di cura.
 - [ ] Selettore delle statistiche con e senza distanze registrate e controlli Mostra altri / Mostra meno dello Storico salute dopo le prime otto voci, anche con filtri combinati.
@@ -14,10 +14,10 @@ Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono a
 - [ ] Scorte di crocchette: leggibilità di ultimo acquisto e stima affiancati nei due temi, simbolo GG e aggiornamento dopo modifica del peso o registrazione della fine scorta.
 - [ ] Fumetto eventi: posizione su schermi stretti, cambio evento, scorrimento, chiusura e apertura della scheda completa.
 - [ ] Intestazioni illustrate, nuvolette di guida, sfondo a ciuffi d’erba e barra di navigazione delle sei sezioni in tema chiaro e scuro, anche su schermi stretti.
-- [ ] Cure e Home: verificare su dispositivo reale leggibilità delle icone e dei contorni delle zampe sullo sfondo a ciuffi d’erba, ripristino della selezione alla riapertura, fumetti dei contatori, anteprime da 10 e 8 voci e aggiornamento PWA a v131.
+- [ ] Cure e Home: verificare su dispositivo reale leggibilità delle icone e dei contorni delle zampe sullo sfondo a ciuffi d’erba, ripristino della selezione alla riapertura, fumetti dei contatori, anteprime da 10 e 8 voci e aggiornamento PWA a v132.
 - [ ] Schede in sovrimpressione: controllare Alimentazione e Scorte di crocchette nei due temi, compresi colori dei fumetti, scia senza riquadri dei pasti con aggiunte, date, apertura dei pasti e modifica degli acquisti.
 - [ ] Verificare su schermi stretti il riquadro filtri del Diario, la zampa di Cure e le sei icone del sentiero delle Impostazioni visibili senza scorrere, il periodo selezionato in Statistiche e il pulsante di Ricordi.
-- [ ] Home: zampa con polpastrelli interattivi, Snack inclinato e contorni colorati, tessere compatte, avviso per il prossimo richiamo o controllo imminente, testo centrato nella nuvoletta di Amara, mini progresso, guida ai tocchi e aggiornamento della scia di Ultimi eventi dal diario dopo una registrazione e leggibilità del suo sfondo sui dispositivi reali, nei due temi e con movimento ridotto.
+- [ ] Home: zampa con polpastrelli interattivi, Snack inclinato e contorni colorati, tessere compatte, avviso per il prossimo richiamo o controllo imminente, testo centrato nella nuvoletta di Amara, mini progresso, pressione prolungata su Cacche e Pasti, guida ai tocchi e aggiornamento della scia di Ultimi eventi dal diario dopo una registrazione e leggibilità del suo sfondo sui dispositivi reali, nei due temi e con movimento ridotto.
 - [ ] Statistiche: tap breve per riepilogo e pressione lunga per dettagli; legenda espandibile. Verificare anche i periodi in Alimentazione, le osservazioni sulle feci per data e le categorie collegate al Diario.
 - [ ] Routine, cure e contatori senza regressioni, comprese le registrazioni fuori programma da Home e Cure.
 - [ ] Installazione PWA, aggiornamento cache, importazione foto da condivisione Android, funzionamento offline.

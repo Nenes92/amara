@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Diario compatto e pressione prolungata in Home
+- Accanto a «Tutti», le tre coppie sono disposte in colonne oblique, con Acquisti sopra Ricordi. La guida dell’album distingue i filtri Foto e Video dai contenuti salvati come Ricordi.
+- In Home la pressione prolungata su Pasti apre le aggiunte. Su Cacche apre certezza e consistenza. Il fumetto «Tocchi» spiega i gesti.
+- File: `index.html`, `sw.js` (cache v132). Verificati in Chromium disposizione a 320, 390 e 960 px, filtri dell’album, pressione prolungata con mouse e tocco simulato e uso da tastiera.
+
 ## 2026-12-05 — Sentieri del Diario e guida di Amara
 - Le categorie del Diario si aprono come alberi collegati da mini sentieri punteggiati. Le coppie di icone sono disposte in diagonale con un sentiero curvo.
 - I punti interrogativi nelle sei sezioni aprono nuvolette accanto al comando, con la foto del cane o l’icona del profilo. Le guide spiegano registrazione, promemoria, filtri, grafici, ricordi e backup.
