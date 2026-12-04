@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Polpastrelli colorati nella Home
+- La Home riusa la sagoma della zampa di Cure, con le stesse dimensioni per i tre polpastrelli principali e il palmo dei Pasti. Snack è più in basso e più esterno.
+- Giallo, verde e rosso riempiono i polpastrelli in base allo stato del contatore. Le scorciatoie e l’icona Prossime scadenze conservano il comportamento precedente.
+- File: `index.html`, `sw.js` (cache v111). Verificati in Chromium dimensioni comparabili a 320, 390 e 960 px, colori nei due temi, registrazione e scorciatoia delle scadenze.
+
 ## 2026-12-04 — Contatori della Home a zampa
 - Quando sono visibili tutti e cinque i contatori, i Pasti occupano il palmo. Passeggiate, Cacche e Pipì sono allineati da sinistra a destra, con Snack più in basso ed esterno.
 - Le tessere delle cure attive sono più compatte. La scorciatoia con la stessa icona di Prossime scadenze apre Cure e illumina il tasto corrispondente per un secondo. In assenza di cure attive resta il riepilogo nella posizione precedente.

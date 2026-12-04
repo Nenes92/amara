@@ -14,10 +14,10 @@ Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono a
 - [ ] Crocchette e acquisti: leggibilità di ultimo acquisto e stima affiancati nei due temi, simbolo GG e aggiornamento dopo modifica del peso o registrazione della fine scorta.
 - [ ] Fumetto eventi: posizione su schermi stretti, cambio evento, scorrimento, chiusura e apertura della scheda completa.
 - [ ] Intestazioni illustrate e barra di navigazione delle sei sezioni in tema chiaro e scuro, anche su schermi stretti.
-- [ ] Cure e Home: verificare su dispositivo reale contorno a zampa, ripristino della selezione alla riapertura, fumetti dei contatori, anteprime da 10 e 8 voci e aggiornamento PWA a v110.
+- [ ] Cure e Home: verificare su dispositivo reale contorno a zampa, ripristino della selezione alla riapertura, fumetti dei contatori, anteprime da 10 e 8 voci e aggiornamento PWA a v111.
 - [ ] Schede in sovrimpressione: controllare Alimentazione e Crocchette e acquisti nei due temi, compresi colori dei fumetti, scia senza riquadri dei pasti con aggiunte, date, apertura dei pasti e modifica degli acquisti.
 - [ ] Verificare su schermi stretti il riquadro filtri del Diario, le schede di Cure e Profilo, il periodo selezionato in Statistiche e il pulsante di Ricordi.
-- [ ] Home: zampa dei contatori, tessere compatte, scorciatoia con evidenziazione di Prossime scadenze, fumetto, mini progresso e guida ai tocchi sui dispositivi reali, nei due temi e con movimento ridotto.
+- [ ] Home: zampa dei contatori con polpastrelli colorati, tessere compatte, scorciatoia con evidenziazione di Prossime scadenze, fumetto, mini progresso e guida ai tocchi sui dispositivi reali, nei due temi e con movimento ridotto.
 - [ ] Statistiche: tap breve per riepilogo e pressione lunga per dettagli; legenda espandibile.
 - [ ] Routine, cure e contatori senza regressioni.
 - [ ] Installazione PWA, aggiornamento cache, importazione foto da condivisione Android, funzionamento offline.
