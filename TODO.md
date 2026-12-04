@@ -1,0 +1,10 @@
+# Attività e verifiche
+Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
+## Da verificare sul dispositivo
+- [ ] Home: fumetto, mini progresso con icone, guida tap/doppio tap, temi chiaro/scuro.
+- [ ] Statistiche: tap breve per riepilogo e pressione lunga per dettagli; legenda espandibile.
+- [ ] Routine, cure e contatori senza regressioni.
+- [ ] Installazione PWA, aggiornamento cache, importazione foto da condivisione Android, funzionamento offline.
+- [ ] Backup e ripristino senza perdita dati e separazione account dove prevista.
+## Nuove richieste
+Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e commit. Non segnare confermato senza conferma esplicita.
