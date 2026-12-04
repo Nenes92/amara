@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Sentieri del Diario e guida di Amara
+- Le categorie del Diario si aprono come alberi collegati da mini sentieri punteggiati. Le coppie di icone sono disposte in diagonale con un sentiero curvo.
+- I punti interrogativi nelle sei sezioni aprono nuvolette accanto al comando, con la foto del cane o l’icona del profilo. Le guide spiegano registrazione, promemoria, filtri, grafici, ricordi e backup.
+- File: `index.html`, `sw.js` (cache v131). Verificati in Chromium alberi e coppie a 320, 390 e 960 px, apertura delle guide, foto e chiusura da tastiera.
+
 ## 2026-12-05 — Filtri del Diario e guida alle cure in Home
 - Accanto a «Cure attive» il punto interrogativo apre la stessa guida ai promemoria della scheda Cure. Il Diario si apre dall’inizio anche quando si arriva da una finestra di dialogo.
 - Nel Diario «Tutti» precede tre coppie di categorie. Un filtro ad albero distingue tutti gli alimenti, i pasti, gli snack e le varianti del pasto. I pasti con aggiunte sono separati per mese.
