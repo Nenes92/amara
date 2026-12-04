@@ -1,0 +1,13 @@
+# Registro modifiche
+## 2026-12-04 — baseline documentale
+Ultimi commit osservati (messaggi GitHub, non attestazione di test):
+- `d8c7a4f` Bump cache to v80
+- `13a9523` Polish home speech, mini progress, and visual tap guide
+- `db54d8d` Bump cache to v79
+- `097edab` Place speech beside profile and compact daily progress
+- `a9ad8e6` Bump service worker cache to v78
+- `1148510` Add living landscape and interactive daily companion to Home
+- `013d436` Bump service worker cache to v77
+- `7f827e3` Make icon menus and dialogs more illustrative with contextual summaries
+- Predisposta documentazione di continuità, senza modifiche al codice applicativo.
+Per lo storico completo consultare Git. Aggiungere nuove voci sintetiche con data, modifiche, file e test.
