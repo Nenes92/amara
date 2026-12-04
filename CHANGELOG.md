@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Cronologia a serpentina e nuvolette
+- Le righe si alternano con più slancio, mostrano icona, titolo e orario ravvicinato. La descrizione resta nel dettaglio.
+- Il fumetto si ancora sopra l’evento e passa sotto vicino al bordo superiore. La voce selezionata resta ferma.
+- File: `index.html`, `sw.js` (cache v99). Verifica su dispositivo aperta in TODO.md.
+
 ## 2026-12-04 — Orari centrali e separatori adattati
 - Orari vicini alla descrizione e icone orientate verso il lato esterno nelle righe alternate. Il titolo mantiene «Diario» e un sottotitolo più piccolo per il filtro attivo.
 - Separatori giornalieri per routine e terapie, settimanali per alimentazione, annuali per acquisti, salute e ricordi.

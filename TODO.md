@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] Cronologia a serpentina, orari vicini alle voci e nuvoletta sopra o sotto l’evento senza spostare la riga.
 - [ ] Cronologie: orari e icone vicini alla descrizione, sottotitolo del Diario e separatori giornalieri, settimanali e annuali.
 - [ ] Cronologie senza riquadri, date ai lati, colori nei due temi e simboli di giochi e guinzagli.
 - [ ] Controllare le applicazioni antiparassitarie del profilo locale in Diario, Cure e Statistiche, oltre al titolo scorrevole e ai nuovi filtri del Diario.
