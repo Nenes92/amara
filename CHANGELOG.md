@@ -1,4 +1,11 @@
 # Registro modifiche
+## 2026-12-04 — Ritocchi alle sezioni del diario
+- Diario: filtri e modalità di ordinamento raccolti nello stesso riquadro.
+- Cure e Profilo: freccia sulle icone che aprono una scheda.
+- Statistiche: evidenziato il periodo selezionato, incluso «Tutto».
+- Ricordi: un solo pulsante illustrato e compatto per aggiungere foto o video.
+- File: `index.html`, `sw.js` (cache v83). Verifica su dispositivo aperta in TODO.md.
+
 ## 2026-12-04 — Ritocchi visivi alla Home
 - Mini progresso raccolto in un riquadro sottile, con icone distribuite lungo tutta la riga e cifre più leggibili.
 - Guida riconoscibile dal pulsante «Tocchi» e freccia nel fumetto di Amara per suggerire il collegamento al contenuto evidenziato.
