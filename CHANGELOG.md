@@ -1,4 +1,10 @@
 # Registro modifiche
+## 2026-12-04 — Riepiloghi apribili e scia irregolare
+- La stima delle crocchette sta a destra in un riquadro autonomo, sopra Durata delle scorte. Ultimi eventi mostra dieci voci e Antiparassitario otto prima di «Mostra più».
+- I contatori delle dosi mostrano il dettaglio per cura. Attive e In pausa aprono gli elenchi dei programmi corrispondenti. Un contorno leggero evidenzia la zampa nei due menu.
+- La scia del Diario varia l’ampiezza e la lunghezza delle curve tra i gruppi di date. Alimentazione separa i conteggi delle aggiunte dai pasti recenti, che si aprono al tocco.
+- File: `index.html`, `sw.js` (cache v106). Verificati in Chromium ampliamento delle anteprime, apertura dei contatori, equivalenza dei popup Home/Statistiche e Home/Cure, layout a 320, 390 e 960 px e installazione cache.
+
 ## 2026-12-04 — Popup condivisi e Cure a zampa
 - Crocchette e acquisti in Home e Statistiche apre lo stesso riepilogo. Ultimo acquisto in verde, stima isolata a destra, durata separata e scorte storiche in riquadri sfalsati.
 - Cure e prossime scadenze in Home e Prossime scadenze in Cure condividono titoli, riepilogo, dosi e richiami. Lo sfalsamento delle dosi è più vicino al centro.
