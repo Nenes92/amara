@@ -1162,6 +1162,14 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 .story-metric-info li+li{margin-top:5px}
 .story-metric-quantity{white-space:nowrap;color:var(--ink)}
 
+.care-history-filter{margin-bottom:10px}
+.care-history-filter summary{width:fit-content;padding:6px 9px;border:1px solid var(--line);border-radius:11px;cursor:pointer;font-size:13px;font-weight:650}
+.care-history-filter summary span{color:var(--muted)}
+.care-history-options{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.care-history-options label{display:flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:12px;cursor:pointer}
+.care-history-options label:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.care-history-options input{margin:0}
+
 /* Each pad outline is also the hit area of its button. */
 .paw-menu,:root[data-scenery][data-theme] .care-fold-grid.paw-menu{
  position:relative;isolation:isolate;width:100%;max-width:440px;margin-inline:auto;
@@ -1238,7 +1246,7 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 :root[data-scenery][data-theme] .settings-fold-grid.settings-trail{
  --settings-stop-icon:clamp(68px,min(25vw,12svh),116px);
  position:relative;isolation:isolate;max-width:585px;margin-inline:auto;gap:0;padding:0;
- grid-template-columns:minmax(0,1fr);grid-auto-rows:calc(var(--settings-stop-icon) + 62px);
+ grid-template-columns:minmax(0,1fr);grid-auto-rows:max(calc(var(--settings-stop-icon) + 62px),calc((100svh - 290px) / 3));
 }
 .settings-trail-art{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;filter:blur(.85px)}
 .settings-trail .home-fold{
@@ -1268,7 +1276,7 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 .settings-trail-path{color:var(--accent);opacity:.34}
 .settings-trail-path--short{display:none}
 @media(max-height:730px){
- :root[data-scenery][data-theme] .settings-fold-grid.settings-trail{grid-auto-rows:calc(var(--settings-stop-icon) + 72px)}
+ :root[data-scenery][data-theme] .settings-fold-grid.settings-trail{grid-auto-rows:max(calc(var(--settings-stop-icon) + 72px),calc((100svh - 290px) / 2))}
  .settings-trail .home-fold{width:min(32%,178px);margin-top:0}
  .settings-trail .home-fold:nth-child(-n+3){grid-row:1}
  .settings-trail .home-fold:nth-child(n+4){grid-row:2}
@@ -2380,7 +2388,7 @@ function panelStory(id,scope,icon,sub,rows,color){
    +storyMetricDetail('dose',paused.length,'In pausa',paused.length?'Programmi sospesi. Le loro scadenze non vengono mostrate finché restano in pausa.':'Nessun programma in pausa.',paused,'paused');
   tone='rose';
  }
- else if(id==='reminders'){const up=reminders();message=up.length?'Il prossimo richiamo registrato è '+eventTitle(up[0])+', '+followupLabel(up[0])+'.':'Non risultano richiami nei prossimi 30 giorni.';items=storyMetric('calendar',up.length,'Richiami');}
+ else if(id==='reminders'){const up=reminders();message=up.length?'Prossimo promemoria: '+eventTitle(up[0])+' · '+followupLabel(up[0])+'.':'Qui trovi le visite, i controlli e gli eventuali richiami vaccinali di cui hai segnato una data nei prossimi 30 giorni.';items=storyMetric('calendar',up.length,'In programma');}
  else if(id==='stools'){message='Qui vedrai soltanto le consistenze che hai indicato nel diario.';tone='warm';}
  else if(id==='categories'){message='Scopri quali tipi di eventi hai registrato più spesso nel periodo.';items=storyMetric('book',period.length,'Eventi');}
  else if(id==='table'){message='Tutti i valori del periodo, giorno per giorno. Scorri la tabella per consultare le attività.';}
@@ -2409,7 +2417,7 @@ function historyPreview(rows,period='day',limit=4,nextOffset=null){
 function homePanel(id,icon,title,sub,body,scope='home',color=id,rows=null){
  const pad=scope==='care'?carePawKeys.indexOf(id):-1;
  const bodyId='fold-body-'+scope+'-'+id;icon=id==='food'?cuteEventArt('kibblebag'):id==='meals'?cuteEventArt('meal'):cartoonIcon(icon);
- return `<section class="home-fold fold-${color}"><button type="button" class="fold-toggle${pad>=0?' paw-button':''}"${pad>=0?pawPlacement('care',id,carePawBounds[pad]):''} data-care-alert="${sub.startsWith('🔴')?'due':sub.startsWith('🔔')?'soon':''}" data-home-fold="${id}" data-fold-scope="${scope}" aria-haspopup="dialog"><span class="fold-icon" aria-hidden="true">${icon}${scope==='settings'?'<span class="fold-open-indicator">›</span>':''}</span><span class="fold-text"><strong>${pad>=0&&id==='parasite'?'Antiparas<wbr>sitario':esc(title)}</strong><small>${esc(sub)}</small></span></button><template id="${bodyId}">${panelStory(id,scope,icon,sub,rows,color)}<div class="story-details">${body}</div></template></section>`;
+ return `<section class="home-fold fold-${color}"><button type="button" class="fold-toggle${pad>=0?' paw-button':''}"${pad>=0?pawPlacement('care',id,carePawBounds[pad]):''} data-care-alert="${sub.startsWith('🔴')?'due':sub.startsWith('🔔')?'soon':''}" data-home-fold="${id}" data-fold-scope="${scope}" aria-haspopup="dialog"><span class="fold-icon" aria-hidden="true">${icon}${scope==='settings'?'<span class="fold-open-indicator">›</span>':''}</span><span class="fold-text"><strong>${esc(title)}</strong><small>${esc(sub)}</small></span></button><template id="${bodyId}">${panelStory(id,scope,icon,sub,rows,color)}<div class="story-details">${body}</div></template></section>`;
 }
 function foodFold(){
  const t=foodTotals(events);
@@ -2532,7 +2540,7 @@ const homePawBounds=[
  {x:299,y:87,width:99,height:90,shift:0},
  {x:104,y:107,width:194,height:111,shift:0}
 ];
-const carePawKeys=['plans','reminders','history','parasite','due'];
+const carePawKeys=['plans','reminders','vaccines','history','due'];
 const carePawBounds=[
  {x:4,y:29,width:89,height:98,shift:0},
  {x:102,y:3,width:91,height:94,shift:0},
@@ -2713,7 +2721,7 @@ function careScheduleFold(due,up){
  const next=due.find(s=>s.next<=s.end),alert=alertSummary(due,up);
  const sub=alert.label?(alert.state==='due'?'🔴 ':'🔔 ')+alert.label:next?next.p.name+' · '+careDate(next.next):'Nessuna scadenza';
  const schedule=due.length?`<div class="care-timeline care-sweep care-schedule">${due.map(dueHTML).join('')}</div>`:empty('Nessuna somministrazione pianificata.','💊');
- const followups=up.length?`<div class="fold-reminders"><h3>Prossimi richiami / controlli</h3>${careFollowups(up.slice(0,4))}</div>`:'';
+ const followups=up.length?`<div class="fold-reminders"><h3>Visite e controlli in programma</h3>${careFollowups(up.slice(0,4))}</div>`:'';
  return homePanel('due',careScheduleIcon,careScheduleTitle,sub,`${schedule}${followups}
   <div class="fold-actions care-schedule-links"><button class="btn outline small" data-nav="care">Gestisci cure</button></div>`,'care','care');
 }
@@ -2748,10 +2756,44 @@ function selectCareProgram(id){
  [...$('#dialogBody').querySelectorAll('[data-care-program]')].find(button=>button.dataset.careProgram===id)?.focus({preventScroll:true});
  if(selectedCareProgram)$('#careProgramDetail').scrollIntoView({block:'nearest'});
 }
+function careHealthEvents(){
+ return events.filter(e=>['dose','vet','vaccine','parasite','health'].includes(e.type));
+}
+function careHealthCategory(e){
+ if(isAntiparasiteEvent(e))return {key:'parasite',label:'Antiparassitario'};
+ if(e.type==='dose'){
+  const label=doseGraphNameFor(e);
+  return {key:'dose:'+mergeName(label),label};
+ }
+ return {key:e.type,label:{vet:'Visite veterinarie',vaccine:'Vaccini',health:'Osservazioni sanitarie'}[e.type]};
+}
+function careHealthHistory(rows){
+ if(!rows.length)return empty('Non ci sono ancora eventi sanitari.','🩺');
+ const options=new Map();
+ for(const event of rows){
+  const {key,label}=careHealthCategory(event);
+  if(!options.has(key))options.set(key,label);
+ }
+ return `<details class="care-history-filter">
+  <summary>🔎 Filtra eventi <span data-care-history-count aria-live="polite"></span></summary>
+  <div class="care-history-options" role="group" aria-label="Tipi di evento registrati">
+   ${[...options].sort((a,b)=>a[1].localeCompare(b[1],'it')).map(([key,label])=>`<label><input type="checkbox" value="${esc(key)}"> ${esc(label)}</label>`).join('')}
+  </div>
+  <button type="button" class="btn outline small" data-care-history-clear>Azzera filtri</button>
+ </details>
+ <div data-care-history-results>${historyPreview(rows,'year',8)}</div>`;
+}
+function updateCareHealthHistory(filter){
+ const selected=new Set([...filter.querySelectorAll('input:checked')].map(input=>input.value));
+ const rows=careHealthEvents().filter(e=>!selected.size||selected.has(careHealthCategory(e).key));
+ filter.querySelector('[data-care-history-count]').textContent=selected.size?'· '+rows.length+' '+(rows.length===1?'risultato':'risultati'):'';
+ filter.nextElementSibling.innerHTML=rows.length?historyPreview(rows,'year',8):empty('Nessun evento corrisponde ai filtri.','🩺');
+}
+
 function renderCare(){
- const due=dueToday(),up=reminders(),health=events.filter(e=>['dose','vet','vaccine','parasite','health'].includes(e.type));
- const antiparasites=health.filter(isAntiparasiteEvent);
- return `<div class="page-title illustrated-page-title palette-care">${illustratedPageHeading('health','Cure e salute','Programmi, somministrazioni, richiami.')}<button class="btn" data-action="new-plan">＋ Cura</button></div><div class="fold-grid care-fold-grid paw-menu">${homePanel('plans','🌸','Programmi di cura',plans.length+' programmi',careProgramPicker(),'care','nature')}${homePanel('reminders','📅','Richiami e controlli',(up.some(e=>followupAlert(e)==='due')?'🔴 ':up.some(e=>followupAlert(e)==='soon')?'🔔 ':'')+up.length+' entro 30 gg',up.length?careFollowups(up):empty('Nessun richiamo nei prossimi 30 giorni.','📅'),'care','food')}${homePanel('history','📖','Storico salute',health.length+' eventi',health.length?historyPreview(health,'year',8):empty('Non ci sono ancora eventi sanitari.','🩺'),'care','recent')}${homePanel('parasite','🛡️','Antiparassitario',antiparasites.length+' registrazioni',antiparasites.length?historyPreview(antiparasites,'year',8):empty('Nessuna applicazione registrata.','🛡️'),'care','nature')}${careScheduleFold(due,up)}${pawPrint('care',carePawKeys)}</div>${careStory(due,up)}<div class="notice">Le scadenze a intervallo si ricalcolano dall’ultima dose registrata; quelle ai pasti seguono gli orari scelti. Sono promemoria interni, non notifiche ad app chiusa. Rispetta le indicazioni ricevute: il diario non suggerisce di anticipare, posticipare o recuperare dosi.</div>`;
+ const due=dueToday(),up=reminders(),health=careHealthEvents();
+ const vaccines=health.filter(e=>e.type==='vaccine');
+ return `<div class="page-title illustrated-page-title palette-care">${illustratedPageHeading('health','Cure e salute','Programmi, somministrazioni e visite.')}<button class="btn" data-action="new-plan">＋ Cura</button></div><div class="fold-grid care-fold-grid paw-menu">${homePanel('plans','🌸','Programmi di cura',plans.length+' programmi',careProgramPicker(),'care','nature')}${homePanel('reminders','📅','Visite e controlli',(up.some(e=>followupAlert(e)==='due')?'🔴 ':up.some(e=>followupAlert(e)==='soon')?'🔔 ':'')+up.length+' entro 30 gg',up.length?careFollowups(up):empty('Nessun promemoria nei prossimi 30 giorni.','📅'),'care','food')}${homePanel('vaccines','💉','Vaccini',vaccines.length+' '+(vaccines.length===1?'vaccino':'vaccini'),vaccines.length?historyPreview(vaccines,'year',8):empty('Nessun vaccino registrato.','💉'),'care','nature')}${homePanel('history','📖','Storico salute',health.length+' '+(health.length===1?'evento':'eventi'),careHealthHistory(health),'care','recent')}${careScheduleFold(due,up)}${pawPrint('care',carePawKeys)}</div>${careStory(due,up)}<div class="notice">Le scadenze a intervallo si ricalcolano dall’ultima dose registrata; quelle ai pasti seguono gli orari scelti. Sono promemoria interni, non notifiche ad app chiusa. Rispetta le indicazioni ricevute: il diario non suggerisce di anticipare, posticipare o recuperare dosi.</div>`;
 }
 
 const metricNames={overview:'Riepilogo giornaliero',walks:'Passeggiate',poops:'Cacche',pees:'Pipì',distance:'Distanza (km)',meals:'Pasti',snacks:'Snack',doses:'Somministrazioni',cost:'Spese',events:'Eventi totali'};
@@ -3943,7 +3985,7 @@ async function action(e){const help=document.querySelector('.routine-footer deta
  document.querySelector('#historyCategoryFilters '+selected+'[aria-pressed="true"]')?.focus({preventScroll:true});
  }else if(d.filterKind==='gallery'){
  galleryFilter=d.filterValue;render();document.querySelector('.filter-gallery [aria-pressed="true"]')?.focus({preventScroll:true});
- }else if(d.homeHint)highlightHomeHint(b);else if(d.statPoint){if(e.detail>0)b.classList.add('graph-pointer-focus');showGraphMini(b);}else if(d.pickPhoto)document.getElementById(d.pickPhoto)?.click();else if(d.action==='shared-open')openSharedDraft();else if(d.action==='shared-discard')await discardSharedImport();else if(d.mealExtra)toggleMealExtra(d.mealExtra,b);else if(d.action==='save-meal-extras'){b.disabled=true;await saveMealExtras();}else if(d.historyCollapse){const details=b.closest('details');details.open=false;const summary=details.querySelector('summary');summary.focus();summary.scrollIntoView({block:'nearest'});}else if(d.statLink){statsFilter.metric=d.statLink;go('stats');document.querySelector('.stats-card')?.scrollIntoView({block:'start'});}else if(d.expensePrice){const costEvent=events.find(e=>e.id===d.expensePrice);if(costEvent){editEvent(costEvent.type,costEvent);const price=$('#eventForm')?.elements.cost;const section=price?.closest('details');if(section)section.open=true;price?.focus();}}else if(d.statMetric){const fromMenu=b.closest('.stats-metric-menu');chooseStatMetric(d.statMetric,b.classList.contains('stat-tile'));if(fromMenu)document.querySelector('.stats-metric-menu summary')?.focus({preventScroll:true});}else if(d.homeFold)toggleHomePanel(d.homeFold,d.foldScope);else if(d.careTap)await quickCare(d.careTap);else if(d.countEvent)await registerCounter(d.countEvent);else if(d.undoCounter){b.disabled=true;await undoCounter(d.undoCounter);}else if(d.nav)go(d.nav);else if(d.new)editEvent(d.new);else if(d.mediaStep)stepMedia(Number(d.mediaStep));else if(d.view)viewMedia(d.view,Number(d.index),d.galleryMedia?'gallery':'event');else if(d.storyDetail)showStoryMetricBubble(b);else if(d.eventBubbleClose)closeEventBubble(true);else if(d.eventDetail){closeEventBubble(true);showEvent(d.eventDetail);}else if(d.event){if(b.matches('article')||(activeFoldModal&&$('#dialogBody').contains(b)))showEventBubble(d.event,b);else showEvent(d.event);}else if(d.edit){const ev=events.find(x=>x.id===d.edit);if(ev)editEvent(ev.type,ev);}else if(d.delete){if(confirm('Eliminare questo evento e i suoi allegati?')){await req('events','delete',d.delete);await load();closeModal();render();notify('Evento eliminato.');}}else if(d.removeMedia!==undefined){mediaDraft.splice(Number(d.removeMedia),1);showDraft();}else if(d.careProgram){selectCareProgram(d.careProgram);}else if(d.plan){editPlan(plans.find(x=>x.id===d.plan));}else if(d.togglePlan){const p=plans.find(x=>x.id===d.togglePlan);if(p){await req('plans','put',{...p,active:!p.active});await load();render();}}else if(d.deletePlan){if(confirm('Eliminare il programma? Le somministrazioni già registrate rimarranno nello storico.')){await req('plans','delete',d.deletePlan);await load();closeModal();render();}}else if(d.dose)registerDose(d.dose,d.slot);else if(d.download){const m=events.find(x=>x.id===d.download)?.media?.[Number(d.index)];if(m)download(m.blob,m.name||'allegato');}else if(d.range){statsFilter.range=d.range;refreshStatsRange();render();}else if(d.action==='buy-kibble')startKibblePurchase();else if(d.action==='meal-history'){historyFilter={q:'',type:'meal',from:statsFilter.from,to:statsFilter.to,routineDay:true};go('history');}else if(d.action==='kibble-history'||d.action==='purchase-history'){historyFilter={q:'',type:'purchase',from:'',to:'',kibble:d.action==='kibble-history'};go('history');}else if(d.action==='favorites')favoriteEditor();else if(d.action==='reset-favorites')await saveFavorites(defaultShortcuts,['walk','poop','pee','snack','meal']);else if(d.action==='choose')choose();else if(d.action==='close')closeModal();else if(d.action==='new-plan')editPlan();else if(d.action==='edit-profile')editProfile();else if(d.action==='share-app')shareAppDialog();else if(d.action==='share-app-native')await shareAppNative();else if(d.action==='copy-app-invite')await copyAppText(appInvite+'\n\n'+publicAppURL);else if(d.action==='copy-app-link')await copyAppText(publicAppURL);else if(d.action==='install-app')await installApp();else if(d.action==='account-password')changeAccountPassword();else if(d.action==='account-logout')logoutAccount();else if(d.action==='account-delete')await deleteAccount();else if(d.action==='reset-history'){historyFilter={q:'',type:'',from:'',to:''};render();}else if(d.action==='protect-storage'){await protectStorage(true);notify(storageProtectionLabel());}else if(d.action==='auto-backup-select')await selectAutoBackup();else if(d.action==='auto-backup-now')await writeAutoBackup(true,true);else if(d.action==='auto-backup-off')await stopAutoBackup();else if(d.action==='export')backup();else if(d.action==='import')$('#importFile')?.click();else if(d.action==='csv')csv();}catch(err){fail(err);}}
+ }else if(d.homeHint)highlightHomeHint(b);else if(d.statPoint){if(e.detail>0)b.classList.add('graph-pointer-focus');showGraphMini(b);}else if(d.pickPhoto)document.getElementById(d.pickPhoto)?.click();else if(d.action==='shared-open')openSharedDraft();else if(d.action==='shared-discard')await discardSharedImport();else if(d.mealExtra)toggleMealExtra(d.mealExtra,b);else if(d.action==='save-meal-extras'){b.disabled=true;await saveMealExtras();}else if(d.careHistoryClear!==undefined){const filter=b.closest('.care-history-filter');filter.querySelectorAll('input:checked').forEach(input=>{input.checked=false;});updateCareHealthHistory(filter);}else if(d.historyCollapse){const details=b.closest('details');details.open=false;const summary=details.querySelector('summary');summary.focus();summary.scrollIntoView({block:'nearest'});}else if(d.statLink){statsFilter.metric=d.statLink;go('stats');document.querySelector('.stats-card')?.scrollIntoView({block:'start'});}else if(d.expensePrice){const costEvent=events.find(e=>e.id===d.expensePrice);if(costEvent){editEvent(costEvent.type,costEvent);const price=$('#eventForm')?.elements.cost;const section=price?.closest('details');if(section)section.open=true;price?.focus();}}else if(d.statMetric){const fromMenu=b.closest('.stats-metric-menu');chooseStatMetric(d.statMetric,b.classList.contains('stat-tile'));if(fromMenu)document.querySelector('.stats-metric-menu summary')?.focus({preventScroll:true});}else if(d.homeFold)toggleHomePanel(d.homeFold,d.foldScope);else if(d.careTap)await quickCare(d.careTap);else if(d.countEvent)await registerCounter(d.countEvent);else if(d.undoCounter){b.disabled=true;await undoCounter(d.undoCounter);}else if(d.nav)go(d.nav);else if(d.new)editEvent(d.new);else if(d.mediaStep)stepMedia(Number(d.mediaStep));else if(d.view)viewMedia(d.view,Number(d.index),d.galleryMedia?'gallery':'event');else if(d.storyDetail)showStoryMetricBubble(b);else if(d.eventBubbleClose)closeEventBubble(true);else if(d.eventDetail){closeEventBubble(true);showEvent(d.eventDetail);}else if(d.event){if(b.matches('article')||(activeFoldModal&&$('#dialogBody').contains(b)))showEventBubble(d.event,b);else showEvent(d.event);}else if(d.edit){const ev=events.find(x=>x.id===d.edit);if(ev)editEvent(ev.type,ev);}else if(d.delete){if(confirm('Eliminare questo evento e i suoi allegati?')){await req('events','delete',d.delete);await load();closeModal();render();notify('Evento eliminato.');}}else if(d.removeMedia!==undefined){mediaDraft.splice(Number(d.removeMedia),1);showDraft();}else if(d.careProgram){selectCareProgram(d.careProgram);}else if(d.plan){editPlan(plans.find(x=>x.id===d.plan));}else if(d.togglePlan){const p=plans.find(x=>x.id===d.togglePlan);if(p){await req('plans','put',{...p,active:!p.active});await load();render();}}else if(d.deletePlan){if(confirm('Eliminare il programma? Le somministrazioni già registrate rimarranno nello storico.')){await req('plans','delete',d.deletePlan);await load();closeModal();render();}}else if(d.dose)registerDose(d.dose,d.slot);else if(d.download){const m=events.find(x=>x.id===d.download)?.media?.[Number(d.index)];if(m)download(m.blob,m.name||'allegato');}else if(d.range){statsFilter.range=d.range;refreshStatsRange();render();}else if(d.action==='buy-kibble')startKibblePurchase();else if(d.action==='meal-history'){historyFilter={q:'',type:'meal',from:statsFilter.from,to:statsFilter.to,routineDay:true};go('history');}else if(d.action==='kibble-history'||d.action==='purchase-history'){historyFilter={q:'',type:'purchase',from:'',to:'',kibble:d.action==='kibble-history'};go('history');}else if(d.action==='favorites')favoriteEditor();else if(d.action==='reset-favorites')await saveFavorites(defaultShortcuts,['walk','poop','pee','snack','meal']);else if(d.action==='choose')choose();else if(d.action==='close')closeModal();else if(d.action==='new-plan')editPlan();else if(d.action==='edit-profile')editProfile();else if(d.action==='share-app')shareAppDialog();else if(d.action==='share-app-native')await shareAppNative();else if(d.action==='copy-app-invite')await copyAppText(appInvite+'\n\n'+publicAppURL);else if(d.action==='copy-app-link')await copyAppText(publicAppURL);else if(d.action==='install-app')await installApp();else if(d.action==='account-password')changeAccountPassword();else if(d.action==='account-logout')logoutAccount();else if(d.action==='account-delete')await deleteAccount();else if(d.action==='reset-history'){historyFilter={q:'',type:'',from:'',to:''};render();}else if(d.action==='protect-storage'){await protectStorage(true);notify(storageProtectionLabel());}else if(d.action==='auto-backup-select')await selectAutoBackup();else if(d.action==='auto-backup-now')await writeAutoBackup(true,true);else if(d.action==='auto-backup-off')await stopAutoBackup();else if(d.action==='export')backup();else if(d.action==='import')$('#importFile')?.click();else if(d.action==='csv')csv();}catch(err){fail(err);}}
 
 const LEGACY_DB='amara-life-diary-v1',ACCOUNT_DB='amara-local-accounts-v1',SESSION_KEY='amara-local-session-v1';
 let accountDB,currentAccount=null,accountSetup=false,legacyAvailable=false;
@@ -4123,7 +4165,7 @@ async function bootAccounts(){
 }
 
 document.addEventListener('click',action);document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-stat-point]')){e.preventDefault();if(e.shiftKey)showStatPoint(e.target.dataset);else showGraphMini(e.target,true);}else if((e.key==='Enter'||e.key===' ')&&e.target.matches('article[data-event]')){e.preventDefault();showEventBubble(e.target.dataset.event,e.target);}});$('#addTop').onclick=choose;
-document.addEventListener('input',e=>{if(e.target.id==='hQ'){closeEventBubble();historyFilter.q=e.target.value;$('#historyResults').innerHTML=historyList();}});document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value;if(id==='hFrom'||id==='hTo'){closeEventBubble();historyFilter[id==='hFrom'?'from':'to']=v;$('.history-date-picker summary').textContent=historyFilter.from||historyFilter.to?'📅 Periodo · filtrato':'📅 Periodo';$('#historyResults').innerHTML=historyList();}else if(id==='sFrom'||id==='sTo'){statsFilter.range=null;statsFilter[id==='sFrom'?'from':'to']=v;render();}else if(id==='importFile')restore(e.target.files[0]);});
+document.addEventListener('input',e=>{if(e.target.id==='hQ'){closeEventBubble();historyFilter.q=e.target.value;$('#historyResults').innerHTML=historyList();}});document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value;const filter=e.target.closest('.care-history-options');if(filter){updateCareHealthHistory(filter.closest('details'));return;}if(id==='hFrom'||id==='hTo'){closeEventBubble();historyFilter[id==='hFrom'?'from':'to']=v;$('.history-date-picker summary').textContent=historyFilter.from||historyFilter.to?'📅 Periodo · filtrato':'📅 Periodo';$('#historyResults').innerHTML=historyList();}else if(id==='sFrom'||id==='sTo'){statsFilter.range=null;statsFilter[id==='sFrom'?'from':'to']=v;render();}else if(id==='importFile')restore(e.target.files[0]);});
 (async()=>{try{await bootAccounts();window.addEventListener('hashchange',()=>{if(currentAccount?.dbName===LEGACY_DB){handleCareImport();handleRoutineImport();}});setInterval(()=>{if(currentAccount&&!accountSetup&&db){updateCareClocks();void writeAutoBackup();}},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentAccount&&!accountSetup&&db){updateCareClocks();void writeAutoBackup();}});}catch(e){console.error(e);authShell(false);$('#main').innerHTML='<div class="notice">Impossibile aprire il diario locale. Controlla che il browser consenta IndexedDB, poi riapri la pagina.</div>';}})();
 </script><script>
 (function(){const b=document.getElementById('themeToggle');const root=document.documentElement;function apply(mode){root.dataset.theme=mode;const dark=mode==='dark';syncThemeChrome();b.innerHTML=dark?cuteEventArt('sun'):cuteEventArt('moon');b.setAttribute('aria-label',dark?'Attiva tema chiaro':'Attiva tema scuro');b.title=b.getAttribute('aria-label');}apply(root.dataset.theme);b.addEventListener('click',()=>{const mode=root.dataset.theme==='dark'?'light':'dark';apply(mode);try{localStorage.setItem('amara-ui-theme',mode)}catch(e){}});if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Amara offline:',e));}})();

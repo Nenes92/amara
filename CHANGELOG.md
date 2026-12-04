@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Filtri dello Storico salute e nuovo ordine in Cure
+- La zampa ha un dito «Vaccini» e termina con «Storico salute». «Visite e controlli» raccoglie i promemoria datati. L’antiparassitario si ritrova nello Storico salute e nelle cure attive quando programmato.
+- «Filtra eventi» nello Storico salute consente di combinare le sole categorie e cure già registrate. Il sentiero delle Impostazioni usa più spazio sugli schermi alti.
+- File: `index.html`, `sw.js` (cache v128). Verificati in Chromium combinazione e azzeramento dei filtri, apertura dei pannelli, geometria e visibilità dei comandi senza scorrere.
+
 ## 2026-12-04 — Impostazioni in una schermata
 - Il sentiero delle Impostazioni passa su tre curve orizzontali. Sulle finestre più basse, due curve raccolgono le stesse sei icone.
 - File: `index.html`, `sw.js` (cache v127). Verificati in Chromium i sei comandi visibili senza scorrere e l’apertura dei pannelli a 320×568, 360×640, 390×735 e 960×720 px.
