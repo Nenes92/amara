@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-04 — Sfondo del Diario e delle zampe
+- Tutta la cronologia del Diario riprende lo sfondo a ossicini degli Ultimi eventi in Home. Dietro le zampe principali di Home e Cure compaiono piccoli semi d’erba più tenui.
+- File: `index.html`, `sw.js` (cache v120). Verificati in Chromium i due temi, la cronologia e i tocchi sui polpastrelli a 320, 390 e 960 px.
+
 ## 2026-12-04 — Croccantini a osso e cronologie più leggere
 - Lo sfondo di Ultimi eventi dal diario usa piccoli croccantini a forma di osso. Le anteprime delle cronologie condividono il comando centrato «+ Mostra altri», con due filetti ai lati, e «Mostra meno» quando sono aperte.
 - File: `index.html`, `sw.js` (cache v119). Verificati in Chromium il motivo, i due temi, il comando con tocco e tastiera e lo Storico salute.

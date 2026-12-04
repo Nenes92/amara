@@ -2,7 +2,7 @@
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
 - [ ] Fumetti di inserimento su Android e iOS con tastiera, foto e video, date nei Ricordi, accesso con compilazione automatica e movimento ridotto. Verificare anche la riapertura offline dopo aggiornamento a v100.
-- [ ] Diario: verificare su dispositivo reale le curve asimmetriche tra le date, gli orari vicino alle voci e la posizione delle nuvolette.
+- [ ] Diario: verificare su dispositivo reale le curve asimmetriche tra le date, gli orari vicino alle voci e la posizione delle nuvolette e lo sfondo a ossicini nella lista.
 - [ ] Cronologie: orari e icone vicini alla descrizione, icone di più aggiunte su schermi stretti, sottotitolo del Diario e separatori giornalieri, settimanali e annuali.
 - [ ] Cronologie senza riquadri, date ai lati, colori nei due temi e simboli di giochi e guinzagli.
 - [ ] Controllare le applicazioni antiparassitarie del profilo locale in Diario, Cure e Statistiche, oltre al titolo scorrevole e ai nuovi filtri del Diario.
@@ -14,7 +14,7 @@ Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono a
 - [ ] Crocchette e acquisti: leggibilità di ultimo acquisto e stima affiancati nei due temi, simbolo GG e aggiornamento dopo modifica del peso o registrazione della fine scorta.
 - [ ] Fumetto eventi: posizione su schermi stretti, cambio evento, scorrimento, chiusura e apertura della scheda completa.
 - [ ] Intestazioni illustrate e barra di navigazione delle sei sezioni in tema chiaro e scuro, anche su schermi stretti.
-- [ ] Cure e Home: verificare su dispositivo reale leggibilità delle icone ingrandite nei polpastrelli, ripristino della selezione alla riapertura, fumetti dei contatori, anteprime da 10 e 8 voci e aggiornamento PWA a v119.
+- [ ] Cure e Home: verificare su dispositivo reale leggibilità delle icone e dei contorni delle zampe con il nuovo sfondo, ripristino della selezione alla riapertura, fumetti dei contatori, anteprime da 10 e 8 voci e aggiornamento PWA a v120.
 - [ ] Schede in sovrimpressione: controllare Alimentazione e Crocchette e acquisti nei due temi, compresi colori dei fumetti, scia senza riquadri dei pasti con aggiunte, date, apertura dei pasti e modifica degli acquisti.
 - [ ] Verificare su schermi stretti il riquadro filtri del Diario, le schede di Cure e Profilo, il periodo selezionato in Statistiche e il pulsante di Ricordi.
 - [ ] Home: zampa con polpastrelli interattivi, Snack inclinato e contorni colorati, tessere compatte, posizione flessibile ed evidenziazione di Prossime scadenze, testo centrato nella nuvoletta di Amara, mini progresso, guida ai tocchi e aggiornamento della scia di Ultimi eventi dal diario dopo una registrazione e leggibilità del suo sfondo sui dispositivi reali, nei due temi e con movimento ridotto.
