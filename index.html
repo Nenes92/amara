@@ -976,7 +976,7 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
  display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-areas:"icon copy" ". actions";
  align-items:start;gap:3px 7px;padding-block:9px;overflow-wrap:anywhere;
 }
-.dialog[data-panel-scope="care"] .care-timeline>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3)){
+.dialog[data-panel-scope="care"] .care-timeline:not(.care-sweep)>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3)){
  grid-template-columns:minmax(0,1fr) 24px;grid-template-areas:"copy icon" "actions .";text-align:end;
 }
 .care-timeline .due-art{grid-area:icon;width:24px;height:24px}
@@ -993,10 +993,50 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
 }
 .care-timeline .care-actions{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px}
 .care-timeline .care-actions button{min-height:36px}
-.care-timeline>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3)) .care-due-title{justify-content:flex-end}
-.care-timeline>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3)) .care-clock{margin-inline-start:auto}
-.care-timeline>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3)) .care-actions,
-.dialog[data-panel-scope="care"] .care-timeline>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3))>.btn{justify-self:end}
+.care-timeline:not(.care-sweep)>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3)) .care-due-title{justify-content:flex-end}
+.care-timeline:not(.care-sweep)>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3)) .care-clock{margin-inline-start:auto}
+.care-timeline:not(.care-sweep)>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3)) .care-actions,
+.dialog[data-panel-scope="care"] .care-timeline:not(.care-sweep)>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3))>.btn{justify-self:end}
+
+/* The Diary moves gradually across the page, including between date groups. */
+#historyResults .event-timeline .timeline-day>.event{
+ width:min(58%,320px);inset-inline-start:calc(var(--scent-offset,0) * min(18%,105px));
+ flex-direction:row;
+}
+#historyResults .event-timeline .timeline-event-title{flex-direction:row}
+#historyResults .event-timeline .timeline-day>.event[data-scent-side="right"],
+#historyResults .event-timeline [data-scent-side="right"] .timeline-event-title{flex-direction:row-reverse}
+#historyResults .timeline-event-title b{min-width:0;overflow-wrap:anywhere}
+#historyResults .timeline-event-title .event-icon{
+ flex:none;background:radial-gradient(circle,color-mix(in srgb,currentColor 18%,transparent),transparent 74%);
+}
+
+/* Longer care entries stay close to the middle as the curve turns. */
+.dialog[data-panel-scope="care"] .care-sweep>.care-entry{
+ width:fit-content;max-width:min(82%,345px);padding-block:5px;margin-bottom:4px;
+ inset-inline-start:calc(var(--care-offset,0) * min(8%,36px));
+}
+.care-sweep>.care-entry:is(:nth-of-type(6n+1),:nth-of-type(6n+3)){--care-offset:-.5}
+.care-sweep>.care-entry:nth-of-type(6n+2){--care-offset:-1}
+.care-sweep>.care-entry:is(:nth-of-type(6n+4),:nth-of-type(6n)){--care-offset:.5}
+.care-sweep>.care-entry:nth-of-type(6n+5){--care-offset:1}
+.care-programs .care-entry{--program-hue:#4d7652}
+.care-programs .care-entry:has([data-care-art="omega"]){--program-hue:#468493}
+.care-programs .care-entry:has([data-care-art="bach"]){--program-hue:#a75574}
+.care-programs .care-entry:has([data-care-art="scent"]){--program-hue:#887539}
+.care-programs .care-entry:not(.care-due-row) .care-due-title{
+ color:color-mix(in srgb,var(--program-hue) 72%,var(--ink));
+}
+:root[data-theme="dark"] .care-programs .care-entry:not(.care-due-row) .care-due-title{
+ color:color-mix(in srgb,var(--program-hue) 36%,var(--ink));
+}
+.care-programs .care-due-title .pill{
+ color:var(--ink);background:color-mix(in srgb,var(--program-hue) 19%,var(--paper));
+}
+.care-programs [data-plan]{
+ color:var(--ink);background:color-mix(in srgb,var(--program-hue) 15%,var(--paper));
+}
+.care-programs [data-toggle-plan]{background:transparent;border:1px solid var(--line);color:var(--ink)}
 
 /* Folded prompts and small message bubbles for editing values. */
 .entry-original[hidden],.entry-field:has(>.entry-original>label[hidden]){display:none!important}
@@ -1212,14 +1252,15 @@ function avatar(){return `<div class="avatar">${profile.photo?`<img alt="Foto de
 function empty(text,icon='🐾'){return `<div class="empty"><span class="big">${cartoonIcon(icon)}</span>${esc(text)}</div>`;}
 function eventTitle(e){return e.title||e.data?.product||e.data?.activity||e.data?.symptom||(isProbablePoop(e)?'Cacca incerta':C[e.type]?.label)||'Evento';}
 function summary(e){const d=e.data||{};switch(e.type){case'walk':return [d.distance?`${d.distance} km`:'',d.place,d.poop!==''&&d.poop!==undefined?`${num(d.poop)} cacche`:'',d.pee!==''&&d.pee!==undefined?`${num(d.pee)} pipì`:''].filter(Boolean).join(' · ');case'poop':return `${d.count||1}${isProbablePoop(e)?' · Non sono sicuro':''} · ${d.stool||'Consistenza non registrata'}`;case'pee':return `${d.count||1} pipì${d.quality?' · '+d.quality:''}`;case'meal':return [mealOptions[mealKind(e)]?.label||'Alimento non indicato',...extrasLabels(e),d.grams?d.grams+' g':'',d.meal,d.appetite].filter(Boolean).join(' · ');case'dose':case'snack':return [d.quantity,d.grams?d.grams+' g':'',d.reaction].filter(Boolean).join(' · ');case'purchase':{const kg=purchasedKg(d),price=kg>0&&hasPrice(d)?money(num(d.cost)/kg)+'/kg':'';return [d.kind,d.quantity,kg?formatKg(kg):'',d.cost!==''&&d.cost!==undefined?money(d.cost):'',price].filter(Boolean).join(' · ');}case'groom':return [d.activity,d.product,hasPrice(d)?money(d.cost):''].filter(Boolean).join(' · ');case'weight':return d.kg?d.kg+' kg':'';default:return [d.reason,d.result,d.followup?'Prossimo: '+d.followup:'',d.place,d.severity,d.duration?d.duration+' min':''].filter(Boolean).join(' · ');}}
-function eventRow(e,timeline=false,showDate=true){
+function eventRow(e,timeline=false,showDate=true,scentOffset=null){
  const c=C[e.type]||C.memory,photo=!timeline&&e.media?.find(x=>x.kind==='image');
  const icon=`<span class="event-icon" aria-hidden="true">${eventIllustration(e)}</span>`;
  const thumb=photo?`<img class="thumb" alt="" src="${objectURL(photo.blob)}">`:'';
  const title=`<b>${esc(eventTitle(e))}</b>`;
  const art=e.type==='purchase'?expenseArtType(e):e.type;
  const stamp=timeline&&showDate?`<span class="timeline-date">${esc(new Date(e.at).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}</span>`:'';
- return `<article class="event" tabindex="0" role="button" aria-haspopup="dialog" data-event="${esc(e.id)}" data-event-art="${esc(art)}">
+ const scent=scentOffset===null?'':` style="--scent-offset:${scentOffset}"${scentOffset>0?' data-scent-side="right"':''}`;
+ return `<article class="event" tabindex="0" role="button" aria-haspopup="dialog" data-event="${esc(e.id)}" data-event-art="${esc(art)}"${scent}>
  ${timeline?'':icon}<div class="event-body">${timeline?`<div class="timeline-event-title">${icon}${title}</div>`:`${title}${e.estimated&&!e.acceptedHistory?'<span class="pill estimate-tag">Stima</span>':''}<p>${esc(summary(e)||e.notes||c.label)}${e.media?.length?' · '+e.media.length+' allegat'+(e.media.length===1?'o':'i'):''}</p>`}</div>${timeline?'':thumb}<time datetime="${esc(e.at)}">${stamp}${timeText(e.at)}</time></article>`;
 }
 function money(n){return new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(num(n));}
@@ -1337,10 +1378,10 @@ function favorites(){return normalizeFavorites(profile.homeFavorites,[...Object.
 function favoriteCounters(){const order=['walk','poop','pee','snack','meal'];const selected=normalizeFavorites(profile.homeCounters,counterTypes,order);const standard=selected.length===4&&['walk','poop','pee','meal'].every(k=>selected.includes(k));return order.filter(k=>(standard&&!profile.pyramidPreferenceSaved)||selected.includes(k));}
 function careIcon(value){
  const n=mergeName(value);
- const art=(body)=>`<svg class="care-art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${body}</svg>`;
- if(/olfatt|flacon|zoofarmac/.test(n))return art('<rect x="1" y="1" width="46" height="46" rx="13" fill="#e1e8cf"/><path d="M25 14c-6-4-1-8 3-10m4 10c6-3 6-7 1-10" fill="none" stroke="#79966a" stroke-width="1.7" stroke-linecap="round"/><g stroke="#53634e" stroke-width="1.2"><rect x="6" y="23" width="10" height="16" rx="3" fill="#bba27a"/><rect x="8" y="19" width="6" height="5" rx="1" fill="#66694e"/><rect x="19" y="17" width="10" height="22" rx="3" fill="#7fa18a"/><rect x="21" y="13" width="6" height="5" rx="1" fill="#66694e"/><rect x="32" y="23" width="10" height="16" rx="3" fill="#ba9974"/><rect x="34" y="19" width="6" height="5" rx="1" fill="#66694e"/></g><path d="M9 29h4m9-3h4m9 3h4" stroke="#f8f2de" stroke-width="3" stroke-linecap="round"/>');
- if(/bach|fiore|fiori/.test(n))return art('<rect x="1" y="1" width="46" height="46" rx="13" fill="#f3e5dc"/><rect x="12" y="17" width="16" height="24" rx="5" fill="#a97a4e" stroke="#825b38" stroke-width="1.3"/><rect x="15" y="11" width="10" height="8" rx="2" fill="#62674b"/><rect x="17" y="6" width="6" height="7" rx="3" fill="#45533f"/><rect x="14" y="25" width="12" height="10" rx="2" fill="#f7edcf"/><g fill="#c98199"><circle cx="21" cy="27" r="2.2"/><circle cx="18" cy="30" r="2.2"/><circle cx="24" cy="30" r="2.2"/><circle cx="21" cy="32" r="2.2"/></g><circle cx="21" cy="29.5" r="1.8" fill="#e7c675"/><path d="M33 35V20m0 12c-6 0-7-5-7-5m7 4c6 0 8-6 8-6" fill="none" stroke="#708c58" stroke-width="1.8" stroke-linecap="round"/><g fill="#c98199"><ellipse cx="33" cy="12" rx="3.5" ry="5"/><ellipse cx="39" cy="16" rx="5" ry="3.5"/><ellipse cx="36" cy="22" rx="3.5" ry="5"/><ellipse cx="29" cy="22" rx="3.5" ry="5"/><ellipse cx="27" cy="16" rx="5" ry="3.5"/></g><circle cx="33" cy="17" r="3.5" fill="#e7c675"/>');
- if(/spirulin|omega\s*[- ]?3|omega\s+tre/.test(n)){const algae=/spirulin/.test(n),label=algae?'<g fill="none" stroke="#40815d" stroke-width="1.8" stroke-linecap="round"><path d="M24 33v-10m0 6q-8-4-5-9m5 7q8-5 5-9m-5 13q-6 1-8-4m8 4q6 1 8-4"/><path d="M19 23q-4-4-1-6m11 5q4-4 1-6"/></g>':'<path d="M17 26q7-8 14 0l4-4v8l-4-4q-7 8-14 0Z" fill="#75aeb6" stroke="#4b7d85" stroke-width="1.2"/><circle cx="21" cy="25" r="1" fill="#354f57"/>';return art('<rect x="1" y="1" width="46" height="46" rx="13" fill="'+(algae?'#dcebd5':'#dcebef')+'"/><rect x="12" y="10" width="24" height="32" rx="7" fill="'+(algae?'#8ab08a':'#8aafb9')+'" stroke="#607c65" stroke-width="1.4"/><rect x="15" y="5" width="18" height="8" rx="2" fill="#61734e"/><rect x="14" y="17" width="20" height="18" rx="3" fill="#fff4dc"/>'+label);}
+ const art=(body,tone='generic')=>`<svg class="care-art" data-care-art="${tone}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${body}</svg>`;
+ if(/olfatt|flacon|zoofarmac/.test(n))return art('<rect x="1" y="1" width="46" height="46" rx="13" fill="#e1e8cf"/><path d="M25 14c-6-4-1-8 3-10m4 10c6-3 6-7 1-10" fill="none" stroke="#79966a" stroke-width="1.7" stroke-linecap="round"/><g stroke="#53634e" stroke-width="1.2"><rect x="6" y="23" width="10" height="16" rx="3" fill="#bba27a"/><rect x="8" y="19" width="6" height="5" rx="1" fill="#66694e"/><rect x="19" y="17" width="10" height="22" rx="3" fill="#7fa18a"/><rect x="21" y="13" width="6" height="5" rx="1" fill="#66694e"/><rect x="32" y="23" width="10" height="16" rx="3" fill="#ba9974"/><rect x="34" y="19" width="6" height="5" rx="1" fill="#66694e"/></g><path d="M9 29h4m9-3h4m9 3h4" stroke="#f8f2de" stroke-width="3" stroke-linecap="round"/>','scent');
+ if(/bach|fiore|fiori/.test(n))return art('<rect x="1" y="1" width="46" height="46" rx="13" fill="#f3e5dc"/><rect x="12" y="17" width="16" height="24" rx="5" fill="#a97a4e" stroke="#825b38" stroke-width="1.3"/><rect x="15" y="11" width="10" height="8" rx="2" fill="#62674b"/><rect x="17" y="6" width="6" height="7" rx="3" fill="#45533f"/><rect x="14" y="25" width="12" height="10" rx="2" fill="#f7edcf"/><g fill="#c98199"><circle cx="21" cy="27" r="2.2"/><circle cx="18" cy="30" r="2.2"/><circle cx="24" cy="30" r="2.2"/><circle cx="21" cy="32" r="2.2"/></g><circle cx="21" cy="29.5" r="1.8" fill="#e7c675"/><path d="M33 35V20m0 12c-6 0-7-5-7-5m7 4c6 0 8-6 8-6" fill="none" stroke="#708c58" stroke-width="1.8" stroke-linecap="round"/><g fill="#c98199"><ellipse cx="33" cy="12" rx="3.5" ry="5"/><ellipse cx="39" cy="16" rx="5" ry="3.5"/><ellipse cx="36" cy="22" rx="3.5" ry="5"/><ellipse cx="29" cy="22" rx="3.5" ry="5"/><ellipse cx="27" cy="16" rx="5" ry="3.5"/></g><circle cx="33" cy="17" r="3.5" fill="#e7c675"/>','bach');
+ if(/spirulin|omega\s*[- ]?3|omega\s+tre/.test(n)){const algae=/spirulin/.test(n),label=algae?'<g fill="none" stroke="#40815d" stroke-width="1.8" stroke-linecap="round"><path d="M24 33v-10m0 6q-8-4-5-9m5 7q8-5 5-9m-5 13q-6 1-8-4m8 4q6 1 8-4"/><path d="M19 23q-4-4-1-6m11 5q4-4 1-6"/></g>':'<path d="M17 26q7-8 14 0l4-4v8l-4-4q-7 8-14 0Z" fill="#75aeb6" stroke="#4b7d85" stroke-width="1.2"/><circle cx="21" cy="25" r="1" fill="#354f57"/>';return art('<rect x="1" y="1" width="46" height="46" rx="13" fill="'+(algae?'#dcebd5':'#dcebef')+'"/><rect x="12" y="10" width="24" height="32" rx="7" fill="'+(algae?'#8ab08a':'#8aafb9')+'" stroke="#607c65" stroke-width="1.4"/><rect x="15" y="5" width="18" height="8" rx="2" fill="#61734e"/><rect x="14" y="17" width="20" height="18" rx="3" fill="#fff4dc"/>'+label,algae?'algae':'omega');}
  if(/antiparass|advantix|frontline|bravecto|simparica|nexgard|zecc|pulci|seresto/.test(n))return art('<rect x="1" y="1" width="46" height="46" rx="13" fill="#dbe9df"/><path d="M24 7c7 5 12 5 15 6v11c0 8-7 14-15 18-8-4-15-10-15-18V13c3-1 8-1 15-6Z" fill="#6d9279" stroke="#4d735a" stroke-width="1.5"/><path d="m17 24 5 5 10-12" fill="none" stroke="#fff9e9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>');
  return art('<rect x="1" y="1" width="46" height="46" rx="13" fill="#e9e3ce"/><rect x="13" y="8" width="22" height="32" rx="6" fill="#a2ad80" stroke="#64734f" stroke-width="1.3"/><rect x="16" y="5" width="16" height="7" rx="2" fill="#61734e"/><rect x="15" y="19" width="18" height="14" rx="2" fill="#fff5dc"/><path d="M24 22v8m-4-4h8" stroke="#648057" stroke-width="2.5" stroke-linecap="round"/>');
 }
@@ -2077,14 +2118,15 @@ function chronologyPeriod(at,period){
  }
  return {key:dayKey(date),label:dateText(at)};
 }
-function groupEvents(list,period='day'){
+function groupEvents(list,period='day',wide=false){
  const groups=new Map();
  for(const event of list){
   const {key,label}=chronologyPeriod(event.at,period);
   if(!groups.has(key))groups.set(key,{label,rows:[]});
   groups.get(key).rows.push(event);
  }
- return '<div class="event-timeline">'+[...groups.values()].map(({label,rows})=>`<section class="timeline-day"><h3 class="group-day">${esc(label)}</h3>${rows.map(e=>eventRow(e,true,period!=='day')).join('')}</section>`).join('')+'</div>';
+ let index=0;
+ return '<div class="event-timeline">'+[...groups.values()].map(({label,rows})=>`<section class="timeline-day"><h3 class="group-day">${esc(label)}</h3>${rows.map(e=>eventRow(e,true,period!=='day',wide?Number((-Math.cos(index++*Math.PI/4)).toFixed(3)):null)).join('')}</section>`).join('')+'</div>';
 }
 function activeHistoryTheme(){
  const f=historyFilter;
@@ -2129,7 +2171,7 @@ function historyList(){
   &&(!q||[eventTitle(e),e.notes,C[e.type]?.label,...Object.values(e.data||{})].join(' ').toLowerCase().includes(q)))
   .sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
  return `<div class="history-list-heading"><h2>Cronologia</h2><span>${list.length} ${list.length===1?'evento':'eventi'}</span></div>
- ${list.length?groupEvents(list,diaryChronologyPeriod()):empty('Nessun evento corrisponde ai filtri.','📖')}`;
+ ${list.length?groupEvents(list,diaryChronologyPeriod(),true):empty('Nessun evento corrisponde ai filtri.','📖')}`;
 }
 function illustratedPageHeading(icon,title,description){
  return `<div class="illustrated-page-heading"><span class="page-emblem" aria-hidden="true">${cuteEventArt(icon)}</span><div><h1>${esc(title)}</h1>${description?`<p>${esc(description)}</p>`:''}</div></div>`;
@@ -2166,8 +2208,8 @@ function renderHistory(){
 function renderCare(){
  const due=dueToday(),up=reminders(),alert=alertSummary(due,up),health=events.filter(e=>['dose','vet','vaccine','parasite','health'].includes(e.type)),next=due.filter(s=>s.next<=s.end).sort((a,b)=>a.next-b.next)[0];
  const antiparasites=health.filter(isAntiparasiteEvent);
- const schedule=due.length?`<div class="care-timeline">${due.map(dueHTML).join('')}</div>`:empty('Nessuna somministrazione pianificata.','💊');
- const programs=plans.length?`<div class="care-timeline">${plans.map(p=>`<div class="due care-entry">
+ const schedule=due.length?`<div class="care-timeline care-sweep">${due.map(dueHTML).join('')}</div>`:empty('Nessuna somministrazione pianificata.','💊');
+ const programs=plans.length?`<div class="care-timeline care-sweep care-programs">${plans.map(p=>`<div class="due care-entry">
   <span class="due-art" aria-hidden="true">${careIcon(p.name)}</span>
   <div class="care-due-copy">
    <div class="care-due-title"><b>${esc(p.name)}</b><span class="pill">${p.active?'Attiva':'In pausa'}</span></div>

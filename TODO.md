@@ -2,7 +2,7 @@
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
 - [ ] Fumetti di inserimento su Android e iOS con tastiera, foto e video, date nei Ricordi, accesso con compilazione automatica e movimento ridotto. Verificare anche la riapertura offline dopo aggiornamento a v100.
-- [ ] Cronologia a serpentina, orari vicini alle voci e nuvoletta sopra o sotto l’evento senza spostare la riga.
+- [ ] Diario: curva ampia e continua tra le date, orari vicini alle voci e nuvoletta sopra o sotto l’evento senza spostare la riga.
 - [ ] Cronologie: orari e icone vicini alla descrizione, sottotitolo del Diario e separatori giornalieri, settimanali e annuali.
 - [ ] Cronologie senza riquadri, date ai lati, colori nei due temi e simboli di giochi e guinzagli.
 - [ ] Controllare le applicazioni antiparassitarie del profilo locale in Diario, Cure e Statistiche, oltre al titolo scorrevole e ai nuovi filtri del Diario.
@@ -14,7 +14,7 @@ Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono a
 - [ ] Crocchette e acquisti: leggibilità della stima, simbolo GG e aggiornamento dopo modifica del peso o registrazione della fine scorta.
 - [ ] Fumetto eventi: posizione su schermi stretti, cambio evento, scorrimento, chiusura e apertura della scheda completa.
 - [ ] Intestazioni illustrate e barra di navigazione delle sei sezioni in tema chiaro e scuro, anche su schermi stretti.
-- [ ] Cure: verificare su dispositivo reale la leggibilità delle righe di Scadenze, Programmi, Richiami e Antiparassitario nei due temi, i comandi su schermi stretti e l’aggiornamento della PWA a v102.
+- [ ] Cure: verificare su dispositivo reale la nuova curva di Scadenze e Programmi, la leggibilità di Richiami e Antiparassitario nei due temi, i comandi su schermi stretti e l’aggiornamento della PWA a v103.
 - [ ] Schede in sovrimpressione: Alimentazione e categorie simili, date, apertura eventi e espansione dello storico nei due temi.
 - [ ] Verificare su schermi stretti il riquadro filtri del Diario, le schede di Cure e Profilo, il periodo selezionato in Statistiche e il pulsante di Ricordi.
 - [ ] Home: fumetto, mini progresso con icone, guida ai tocchi in sovrimpressione, evidenziazione della cura in scadenza e dei riferimenti di routine, temi chiaro/scuro, schermi stretti e movimento ridotto.

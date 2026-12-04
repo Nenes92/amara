@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Curve più fluide in Cure e nel Diario
+- In Programmi di cura e Prossime scadenze le righe si spostano gradualmente e restano ravvicinate in orizzontale. Nomi e comandi dei programmi riprendono i toni delle illustrazioni.
+- Nel Diario la cronologia segue una S più ampia che continua tra le date, con un alone leggero attorno alle icone. Gli orari e i fumetti restano accanto agli eventi.
+- File: `index.html`, `sw.js` (cache v103). Verificati in Chromium curve e leggibilità a 320, 390 e 960 px tra tema chiaro e scuro, registrazione, gestione dei programmi, apertura dei fumetti e installazione della cache.
+
 ## 2026-12-04 — Cure nello stile del Diario
 - Ripristinata la grafica precedente di Diario, Home, scorte e dettagli dei grafici, sostituendo l’intervento della v101.
 - Scadenze, programmi e richiami in Cure usano righe compatte senza riquadri e lo sfalsamento originale del Diario. Antiparassitario usa la cronologia per anno, con giorno e ora sulla riga.
