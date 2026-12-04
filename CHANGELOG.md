@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Cure nello stile del Diario
+- Ripristinata la grafica precedente di Diario, Home, scorte e dettagli dei grafici, sostituendo l’intervento della v101.
+- Scadenze, programmi e richiami in Cure usano righe compatte senza riquadri e lo sfalsamento originale del Diario. Antiparassitario usa la cronologia per anno, con giorno e ora sulla riga.
+- File: `index.html`, `sw.js` (cache v102). Verificati in Chromium il layout a 320, 390 e 960 px tra tema chiaro e scuro, la registrazione di una dose, la modifica e la sospensione/riattivazione dei programmi, l’apertura dei richiami e l’installazione della cache.
+
 ## 2026-12-04 — Serpentina nelle Cure e negli elenchi
 - L’alternanza sinistra/destra prosegue oltre i separatori di data. Vale anche per Antiparassitario, Ultimi eventi e le cronologie del Diario.
 - Card sfalsate in Prossime scadenze, Programmi di cura e Richiami e controlli, anche nei riepiloghi della Home. Lo stesso layout si applica alla durata delle scorte e alle registrazioni nei dettagli dei grafici.
