@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] Schede in sovrimpressione: Alimentazione e categorie simili, date, apertura eventi e espansione dello storico nei due temi.
 - [ ] Verificare su schermi stretti il riquadro filtri del Diario, le schede di Cure e Profilo, il periodo selezionato in Statistiche e il pulsante di Ricordi.
 - [ ] Home: fumetto, mini progresso con icone, guida ai tocchi in sovrimpressione, evidenziazione della cura in scadenza e dei riferimenti di routine, temi chiaro/scuro, schermi stretti e movimento ridotto.
 - [ ] Statistiche: tap breve per riepilogo e pressione lunga per dettagli; legenda espandibile.

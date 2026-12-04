@@ -713,6 +713,22 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .gallery-add-copy{flex:1;min-width:0}
 .gallery-add-copy strong,.gallery-add-copy small{display:block}
 .gallery-add-photo small{text-align:left}
+
+/* Illustrated panels opened from the section cards. */
+.dialog[data-panel-scope] .dialog-head{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dialog[data-panel-scope] .dialog-head h2{font-size:clamp(20px,5.6vw,27px);line-height:1.15;overflow-wrap:anywhere}
+.dialog[data-panel-scope] .dialog-head .close{flex:none}
+.dialog[data-panel-scope] #dialogBody>.story-bubble{margin:0 0 14px;padding:12px;align-items:center}
+.dialog[data-panel-scope] #dialogBody>.story-bubble .story-art{border-radius:16px;background:color-mix(in srgb,var(--paper) 48%,transparent)}
+.dialog[data-panel-scope] #dialogBody>.story-bubble .story-copy>p:first-child{margin-top:0}
+.dialog[data-panel-scope] #dialogBody>.story-bubble .story-metric{flex:0 1 auto;padding:4px 8px;border-radius:10px}
+.dialog[data-panel-scope] .story-details .group-day{display:flex;align-items:center;gap:8px;margin:14px 0 6px;font-size:12px}
+.dialog[data-panel-scope] .story-details .group-day::after{content:"";flex:1;height:1px;background:var(--line)}
+.dialog[data-panel-scope] .story-details .event{align-items:center;gap:8px;padding:8px 9px;margin-bottom:6px;border-radius:13px;background:color-mix(in srgb,var(--paper) 72%,var(--bg))}
+.dialog[data-panel-scope] .story-details .event time{align-self:flex-start;border-radius:7px;padding:1px 5px;background:var(--soft);font-size:11px;font-variant-numeric:tabular-nums}
+.dialog[data-panel-scope] .story-more>summary{padding:7px 10px;background:var(--soft);border-radius:13px}
+.story-more-less,.story-more[open] .story-more-count{display:none}
+.story-more[open] .story-more-less{display:inline}
 </style></head><body><div class="shell"><header><div class="brand"><div class="brand-mark">🐾</div><div><b id="brandName">Il suo diario</b><small>Una vita da ricordare</small></div></div><div class="header-actions"><button class="btn outline" type="button" id="themeToggle" aria-label="Cambia tema">☾</button><button class="btn outline" id="settingsTop" data-nav="settings" aria-label="Impostazioni">⚙</button><button class="btn" id="addTop">＋ Registra</button></div></header><nav class="nav" id="nav" aria-label="Navigazione"></nav><main id="main"><div class="empty">Apertura del diario…</div></main></div><div class="modal" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="closeModal" aria-label="Chiudi">×</button></div><div id="dialogBody"></div></div></div><div class="toast" id="toast" hidden role="status"></div>
 <script>
 'use strict';
@@ -867,10 +883,10 @@ function registerCounter(type){if(!counterTypes.includes(type))return;if(type===
 function undoCounter(id){return queueCounter(async()=>{const row=await req('events','get',id);if(!row)return;await req('events','delete',id);await load();render();notify('Registrazione annullata.');});}
 function fail(e){console.error(e);notify('Operazione non riuscita. Controlla lo spazio disponibile e riprova.');}
 let activeFoldModal=null,modalHistoryToken=null,modalBackPending=false,modalReturnFocus=null;
-function modal(title,html,wide=false){
+function modal(title,html,wide=false,panelScope=''){
  const opening=$('#modal').hidden;activeFoldModal=null;mediaViewer=null;hideGraphMini();
  if(opening){modalReturnFocus=document.activeElement;if(!modalBackPending){modalHistoryToken=String(Date.now())+'-'+Math.random();history.pushState({...history.state,amaraModal:modalHistoryToken},'',location.href);}}
- $('#dialogTitle').textContent=title;$('#dialogBody').innerHTML=html;$('#dialog').classList.toggle('wide',wide);$('#modal').hidden=false;document.body.style.overflow='hidden';
+ $('#dialogTitle').textContent=title;$('#dialogBody').innerHTML=html;$('#dialog').classList.toggle('wide',wide);if(panelScope)$('#dialog').dataset.panelScope=panelScope;else delete $('#dialog').dataset.panelScope;$('#modal').hidden=false;document.body.style.overflow='hidden';
  $('#dialog').scrollTop=0;$('#closeModal').focus({preventScroll:true});
 }
 function closeModal(fromBack=false){
@@ -1548,13 +1564,13 @@ function reminders(){const now=dayKey(),limit=dayKey(dayShift(30));return events
 
 const foldOpen={home:'',history:'',care:'',stats:'',settings:''};
 function storyMetric(type,value,label){return '<span class="story-metric">'+cuteEventArt(type)+'<span><b>'+esc(value)+'</b><small>'+esc(label)+'</small></span></span>';}
-function storyBubble(icon,title,message,items='',tone='nature'){return '<div class="story-bubble story-'+tone+'"><span class="story-art" aria-hidden="true">'+icon+'</span><div class="story-copy"><strong>'+esc(title)+'</strong><p>'+esc(message)+'</p>'+(items?'<div class="story-metrics">'+items+'</div>':'')+'</div></div>';}
+function storyBubble(icon,title,message,items='',tone='nature'){return '<div class="story-bubble story-'+tone+'"><span class="story-art" aria-hidden="true">'+icon+'</span><div class="story-copy">'+(title?'<strong>'+esc(title)+'</strong>':'')+'<p>'+esc(message)+'</p>'+(items?'<div class="story-metrics">'+items+'</div>':'')+'</div></div>';}
 function careStory(due=dueToday(),up=reminders()){
  const active=due.filter(s=>s.started),planned=active.reduce((n,s)=>n+s.todayTotal,0),done=active.reduce((n,s)=>n+s.today,0),missing=active.reduce((n,s)=>n+Math.max(0,s.todayTotal-s.today),0),alert=alertSummary(due,up);
  const message=alert.state==='due'?'Hai promemoria da verificare.':alert.state==='soon'?'Ci sono scadenze in arrivo.':missing?'Alcune cure di oggi sono ancora incomplete.':planned?'Tutte le dosi previste oggi risultano registrate.':'Nessuna dose prevista oggi.';
  return storyBubble(cuteEventArt('health'),'Le cure di oggi',message,storyMetric('dose',done+' / '+planned,'Registrate / previste')+storyMetric('calendar',missing,'Dosi mancanti'),alert.state==='due'?'alert':alert.state==='soon'?'warm':'nature');
 }
-function panelStory(id,scope,icon,title,sub,rows){
+function panelStory(id,scope,icon,sub,rows,color){
  const name=profile.name||'il tuo cane',period=scope==='stats'?events.filter(e=>statsInRange(e,statsFilter.from,statsFilter.to)):events;
  let message='',items='',tone='nature';
  if(id==='food'){const t=foodTotals(events);message=t.rows.length?'Ecco quanto hai acquistato per '+name+' nello storico.':'Non ci sono ancora acquisti di crocchette registrati.';items=storyMetric('kibblebag',formatKg(t.kg),'Acquistati')+storyMetric('coin',money(t.cost),'Spesa totale');tone='warm';}
@@ -1566,7 +1582,7 @@ function panelStory(id,scope,icon,title,sub,rows){
  else if(id==='stools'){message='Qui vedrai soltanto le consistenze che hai indicato nel diario.';tone='warm';}
  else if(id==='categories'){message='Scopri quali tipi di eventi hai registrato più spesso nel periodo.';items=storyMetric('book',period.length,'Eventi');}
  else if(id==='table'){message='Tutti i valori del periodo, giorno per giorno. Scorri la tabella per consultare le attività.';}
- else if(scope==='history'&&rows){message=rows.length?'L’ultimo evento registrato è '+eventTitle(rows[0])+', il '+dateText(rows[0].at)+'.':'Nessun evento in questa categoria.';items=storyMetric('book',rows.length,'Eventi trovati');}
+ else if(scope==='history'&&rows){message=rows.length?'L’ultimo evento registrato è '+eventTitle(rows[0])+', il '+dateText(rows[0].at)+'.':'Nessun evento in questa categoria.';items=storyMetric('book',rows.length,rows.length===1?'Evento':'Eventi');tone=color==='food'?'warm':color==='care'?'rose':'nature';}
  else if(id==='recent'){const today=events.filter(e=>statisticsDay(e)===careDayKey());message=today.length?'Hai già salvato alcuni momenti di oggi.':'Non hai ancora registrato eventi di oggi.';items=storyMetric('book',today.length,'Oggi');}
  else if(id==='history'){message='Qui ritrovi somministrazioni, visite, vaccinazioni e osservazioni sanitarie registrate.';tone='rose';}
  else if(id==='profile'){message='La sua scheda, con foto e informazioni personali.';}
@@ -1575,12 +1591,12 @@ function panelStory(id,scope,icon,title,sub,rows){
  else if(id==='account'){message='Gestisci accesso e password del tuo diario locale.';}
  else if(id==='share'){message='Invita qualcuno a creare il diario del proprio cane.';}
  else if(id==='export'){message='Esporta gli eventi in un file da consultare anche fuori dall’app.';}
- return storyBubble(icon,title,message||sub,items,tone);
+ return storyBubble(icon,'',message||sub,items,tone);
 }
-function historyPreview(rows){const visible=rows.slice(0,4),remaining=rows.slice(4);return groupEvents(visible)+(remaining.length?'<details class="story-more"><summary>'+cuteEventArt('book')+' Mostra altri '+remaining.length+' eventi</summary>'+groupEvents(remaining)+'</details>':'');}
+function historyPreview(rows){const visible=rows.slice(0,4),remaining=rows.slice(4);return groupEvents(visible)+(remaining.length?'<details class="story-more"><summary>'+cuteEventArt('book')+'<span class="story-more-count">Mostra '+remaining.length+(remaining.length===1?' altro evento':' altri eventi')+'</span><span class="story-more-less">Mostra meno</span></summary>'+groupEvents(remaining)+'</details>':'');}
 function homePanel(id,icon,title,sub,body,scope='home',color=id,rows=null){
  const bodyId='fold-body-'+scope+'-'+id;icon=id==='food'?cuteEventArt('kibblebag'):id==='meals'?cuteEventArt('meal'):cartoonIcon(icon);
- return `<section class="home-fold fold-${color}"><button type="button" class="fold-toggle" data-care-alert="${sub.startsWith('🔴')?'due':sub.startsWith('🔔')?'soon':''}" data-home-fold="${id}" data-fold-scope="${scope}" aria-haspopup="dialog"><span class="fold-icon" aria-hidden="true">${icon}${scope==='care'||scope==='settings'?'<span class="fold-open-indicator">›</span>':''}</span><span class="fold-text"><strong>${esc(title)}</strong><small>${esc(sub)}</small></span></button><template id="${bodyId}">${panelStory(id,scope,icon,title,sub,rows)}<div class="story-details">${body}</div></template></section>`;
+ return `<section class="home-fold fold-${color}"><button type="button" class="fold-toggle" data-care-alert="${sub.startsWith('🔴')?'due':sub.startsWith('🔔')?'soon':''}" data-home-fold="${id}" data-fold-scope="${scope}" aria-haspopup="dialog"><span class="fold-icon" aria-hidden="true">${icon}${scope==='care'||scope==='settings'?'<span class="fold-open-indicator">›</span>':''}</span><span class="fold-text"><strong>${esc(title)}</strong><small>${esc(sub)}</small></span></button><template id="${bodyId}">${panelStory(id,scope,icon,sub,rows,color)}<div class="story-details">${body}</div></template></section>`;
 }
 function homeAccordion(due,up){
  const t=foodTotals(events),next=due.filter(s=>s.next<=s.end).sort((a,b)=>a.next-b.next)[0];
@@ -1594,7 +1610,7 @@ function toggleHomePanel(id,scope='home'){
  if(!Object.prototype.hasOwnProperty.call(foldOpen,scope)||!/^[-a-z0-9]+$/.test(id))return;
  const source=document.getElementById('fold-body-'+scope+'-'+id),button=document.querySelector('[data-home-fold="'+id+'"][data-fold-scope="'+scope+'"]');
  if(!source||!button)return;
- modal(button.querySelector('.fold-text strong').textContent,source.innerHTML,true);
+ modal(button.querySelector('.fold-text strong').textContent,source.innerHTML,true,scope);
  activeFoldModal={id,scope};
 }
 function refreshFoldModal(){

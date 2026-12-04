@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Schede illustrate in sovrimpressione
+- Titolo unico e riepilogo illustrato più compatto nelle schede aperte dalle sezioni. Riepilogo caldo per Alimentazione e Acquisti.
+- Date separate da una linea, righe dello storico più compatte e orari evidenziati. L’elenco espanso mostra «Mostra meno».
+- File: `index.html`, `sw.js` (cache v84). Verifica visiva aperta in TODO.md.
+
 ## 2026-12-04 — Ritocchi alle sezioni del diario
 - Diario: filtri e modalità di ordinamento raccolti nello stesso riquadro.
 - Cure e Profilo: freccia sulle icone che aprono una scheda.
