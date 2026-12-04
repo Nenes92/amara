@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Filtri del Diario e guida alle cure in Home
+- Accanto a «Cure attive» il punto interrogativo apre la stessa guida ai promemoria della scheda Cure. Il Diario si apre dall’inizio anche quando si arriva da una finestra di dialogo.
+- Nel Diario «Tutti» precede tre coppie di categorie. Un filtro ad albero distingue tutti gli alimenti, i pasti, gli snack e le varianti del pasto. I pasti con aggiunte sono separati per mese.
+- File: `index.html`, `sw.js` (cache v130). Verificati in Chromium i collegamenti al Diario, il raggruppamento mensile e la disposizione dei filtri a 320, 390 e 960 px.
+
 ## 2026-12-05 — Promemoria più chiari e approfondimenti consultabili
 - Rimossi i testi ripetitivi da Home e Statistiche. Cure spiega con orari concreti come si ricalcola il promemoria dopo una registrazione. Il fumetto della giornata spiega il passaggio delle 02:00.
 - Alimentazione permette di cambiare il periodo delle Statistiche direttamente dal pannello. La consistenza delle feci si consulta per data e ora. Le categorie mostrano i conteggi e aprono il Diario filtrato.
