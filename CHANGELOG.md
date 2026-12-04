@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Grafico unico delle spese e scorciatoie
+- Un solo indicatore Spese con un simbolo per registrazione. Il peso compare sulle crocchette; le spese senza prezzo sono a zero sul grafico e permettono di compilare il prezzo.
+- Le icone dei progressi aprono i grafici corrispondenti. Ogni cura attiva ha un collegamento al proprio programma.
+- File: `index.html`, `sw.js` (cache v93).
+
 ## 2026-12-04 — Accesso a tutti gli acquisti
 - Il grafico Spese e la scheda Crocchette e acquisti rimandano allo storico completo, inclusi accessori, giochi e acquisti senza prezzo. Resta disponibile il filtro Solo crocchette.
 - File: `index.html`, `sw.js` (cache v92).
