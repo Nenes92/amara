@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Orari centrali e separatori adattati
+- Orari vicini alla descrizione e icone orientate verso il lato esterno nelle righe alternate. Il titolo mantiene «Diario» e un sottotitolo più piccolo per il filtro attivo.
+- Separatori giornalieri per routine e terapie, settimanali per alimentazione, annuali per acquisti, salute e ricordi.
+- File: `index.html`, `sw.js` (cache v98). Verifica su dispositivo aperta in TODO.md.
+
 ## 2026-12-04 — Cronologie leggere e varianti del pasto
 - Gli eventi negli elenchi per data sono centrati e appena alternati, senza riquadri pieni. Data e ora si spostano sul lato opposto. I titoli usano colori tematici.
 - Sotto Pasto sono raggruppati tutti i pasti, solo crocchette e con aggiunte. Guinzagli verdi e giochi hanno simboli distinti anche per gli acquisti con categoria generica e nome riconoscibile.
