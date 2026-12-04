@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Cure in Home e archivio acquisti
+- In Home le card delle cure continuano a mostrare la prossima dose. «Prossime scadenze» è nella scheda Cure. In Home compare un avviso per il richiamo o controllo più vicino, se è previsto oggi o entro tre giorni. L’avviso apre il dettaglio.
+- In Statistiche «Scorte di crocchette» raccoglie la durata e la stima delle scorte. Da lì e da Spese, «Vedi acquisti nel Diario» apre lo storico degli acquisti.
+- File: `index.html`, `sw.js` (cache v123). Verificati in Chromium Home con e senza cure, avvisi, scadenze e collegamenti agli acquisti.
+
 ## 2026-12-04 — Ciuffi d’erba verdini
 - Lo sfondo a ciuffi d’erba e scie usa un verde tenue differenziato nei temi chiaro e scuro.
 - File: `index.html`, `sw.js` (cache v122). Verificati in Chromium i due temi, le sei schede, i dialoghi e lo sfondo a ossicini delle cronologie.
