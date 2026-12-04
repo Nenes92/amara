@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Contatori della Home a zampa
+- Quando sono visibili tutti e cinque i contatori, i Pasti occupano il palmo. Passeggiate, Cacche e Pipì sono allineati da sinistra a destra, con Snack più in basso ed esterno.
+- Le tessere delle cure attive sono più compatte. La scorciatoia con la stessa icona di Prossime scadenze apre Cure e illumina il tasto corrispondente per un secondo. In assenza di cure attive resta il riepilogo nella posizione precedente.
+- File: `index.html`, `sw.js` (cache v110). Verificati in Chromium ordine e disposizione a 320, 390 e 960 px, scorciatoia e sua evidenziazione, registrazione di una pipì, preferenze personalizzate e assenza di cure attive.
+
 ## 2026-12-04 — Icone delle aggiunte nel Diario
 - Nelle cronologie ogni pasto di crocchette con aggiunte affianca al simbolo delle crocchette quello di ciascuna aggiunta registrata. Le etichette delle aggiunte sono leggibili anche con un lettore di schermo.
 - File: `index.html`, `sw.js` (cache v109). Verificati in Chromium pasti semplici e pasti con una, due e tre aggiunte, filtri, apertura del fumetto e installazione cache a 320, 390 e 960 px.
