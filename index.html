@@ -109,10 +109,6 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 @media(max-width:370px){.home-care-panel{padding:10px 7px}.home-care-grid{gap:5px}.home-care-grid .care-counter{padding:9px 6px}.home-care-grid .care-counter .care-name{font-size:12px}.home-care-grid .care-counter small{font-size:10px}.home-care-grid .care-clock{font-size:11px}}
 .estimate-tag{margin-top:4px;background:var(--gold);color:var(--ink)}
 
-.food-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.food-metrics>div{background:var(--soft);border-radius:11px;padding:10px 8px;min-width:0}
-.food-metrics small{font-size:11px;color:var(--muted);display:block}
-.food-metrics strong{font-size:16px;display:block;margin-top:3px;overflow-wrap:anywhere}
 .food-last{margin-top:12px}.food-last>.event{margin-top:5px}.food-panel>.btn{margin-top:4px}
 #eventForm label[hidden],#purchasePreview[hidden]{display:none!important}
 
@@ -178,8 +174,7 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .fold-body .food-panel{margin:0;padding:0;background:transparent;border:0;box-shadow:none}
 .fold-body .food-panel .section-head{justify-content:flex-end;margin-bottom:10px}
 .fold-body .food-panel .section-head h2{display:none}
-.fold-body .food-metrics>div{background:var(--fold-tint)}
-.fold-body .event{background:var(--paper);margin:7px 0}
+.fold-body .fold-body .event{background:var(--paper);margin:7px 0}
 .fold-actions{display:flex;justify-content:flex-end;margin-bottom:8px}
 .fold-reminders{margin-top:12px}
 .fold-reminders h3{font-size:14px}
@@ -240,8 +235,7 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .curve-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0}.curve-values span{background:var(--stat-tint);border-radius:11px;padding:7px 6px;font-size:11px;color:var(--ink);display:flex;flex-direction:column;gap:3px}.curve-values b{font-size:14px;color:var(--stat-color);overflow-wrap:anywhere}
 .curve-data{color:var(--ink);font-size:12px;margin:9px 0}.curve-data summary,.stats-table summary{cursor:pointer;color:var(--ink);font-weight:650}.curve-data .table-wrap,.stats-table .table-wrap{margin-top:10px}.stats-average{background:var(--soft);border-radius:12px;padding:9px;font-size:12px;color:var(--ink);display:flex;align-items:center;flex-wrap:wrap;gap:5px}.stats-average b{font-size:15px}.stats-average span{color:var(--muted)}
 .stat-distribution{display:flex;align-items:flex-start;gap:12px;min-width:0}.stat-donut{flex:none;width:110px;max-width:36%;height:auto}.donut-number{font-size:18px;font-weight:750;fill:var(--ink)}.donut-label{font-size:10px;fill:var(--muted)}.stat-legend{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.stat-legend>div{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:5px;font-size:11px}.legend-dot{width:9px;height:9px;border-radius:50%}.stat-legend b{font-variant-numeric:tabular-nums}
-.stats-page .food-panel{background:var(--paper)}.stats-page .food-metrics>div{background:var(--stat-tint,#eee2cc)}:root[data-theme="dark"] .stats-page .food-metrics>div{background:#59483a}
-@media(min-width:651px){.stats-tiles{gap:10px}.stat-tile{padding:10px}.stat-art,.stat-art .daily-art{width:36px;height:36px}.stat-tile small{font-size:13px}}
+.stats-page .food-panel{background:var(--paper)}@media(min-width:651px){.stats-tiles{gap:10px}.stat-tile{padding:10px}.stat-art,.stat-art .daily-art{width:36px;height:36px}.stat-tile small{font-size:13px}}
 
 .stat-tile{appearance:none;cursor:pointer;position:relative;touch-action:manipulation;transition:transform .12s,border-color .12s;min-height:80px;font-family:inherit}
 .stat-tile:active{transform:scale(.96)}
@@ -345,8 +339,7 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 :root[data-scenery][data-theme] .stats-page{--stat-leaf:var(--accent);--stat-bark:var(--accent);--stat-water:var(--accent);--stat-honey:var(--accent);--stat-lilac:var(--accent);--stat-rose:var(--accent)}
 :root[data-scenery][data-theme] .stat-leaf,:root[data-scenery][data-theme] .stat-water,:root[data-scenery][data-theme] .stat-lilac{--stat-tint:var(--soft)}
 :root[data-scenery][data-theme] .stat-bark,:root[data-scenery][data-theme] .stat-honey,:root[data-scenery][data-theme] .stat-rose{--stat-tint:var(--tone2)}
-:root[data-scenery][data-theme] .stats-page .food-metrics>div{background:var(--soft)}
-:root[data-scenery][data-theme] .meal-pick-main,:root[data-scenery][data-theme] .meal-pick-wet,:root[data-scenery][data-theme] .meal-pick-rice,:root[data-scenery][data-theme] .meal-pick-pasta,:root[data-scenery][data-theme] .meal-pick-starch,:root[data-scenery][data-theme] .meal-pick-produce{background:var(--soft)}
+:root[data-scenery][data-theme] :root[data-scenery][data-theme] .meal-pick-main,:root[data-scenery][data-theme] .meal-pick-wet,:root[data-scenery][data-theme] .meal-pick-rice,:root[data-scenery][data-theme] .meal-pick-pasta,:root[data-scenery][data-theme] .meal-pick-starch,:root[data-scenery][data-theme] .meal-pick-produce{background:var(--soft)}
 :root[data-scenery][data-theme] .extras-picker .meal-pick:nth-child(even){background:var(--tone2)}
 :root[data-scenery][data-theme] .theme-choice span{background:linear-gradient(135deg,var(--theme-swatch) 0 50%,var(--theme-swatch-second) 50% 100%)}
 :root[data-scenery][data-theme] .daily-art [fill="#81966b"]{fill:var(--tone-icon)}
@@ -940,7 +933,7 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
 .event-timeline .group-day{display:flex;align-items:center;gap:8px;width:94%;margin:12px auto 4px;font-size:11px;line-height:1.35}
 .event-timeline .group-day::before,.event-timeline .group-day::after{content:"";flex:1;height:1px;background:var(--line)}
 .event-timeline .event,.dialog[data-panel-scope] .story-details .event-timeline .event,
-.dialog[data-panel-scope="care"] .care-timeline>.care-entry{
+.dialog[data-panel-scope] .care-timeline>.care-entry{
  position:relative;gap:8px;
  width:min(73%,345px);margin:0 auto 4px;padding:5px 0;min-height:36px;border:0;border-radius:8px;
  background:transparent;box-shadow:none;font-size:13px;
@@ -972,23 +965,23 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
 .event-timeline [data-event-art="memory"],.event-timeline [data-event-art="purchase"],.event-timeline [data-event-art="groom"]{--timeline-ink:#624583;--timeline-dark:#e0c6f5}
 :root[data-theme="dark"] .timeline-event-title{color:var(--timeline-dark,var(--ink))}
 
-.dialog[data-panel-scope="care"] .care-timeline>.care-entry{
+.dialog[data-panel-scope] .care-timeline>.care-entry{
  display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-areas:"icon copy" ". actions";
  align-items:start;gap:3px 7px;padding-block:9px;overflow-wrap:anywhere;
 }
-.dialog[data-panel-scope="care"] .care-timeline:not(.care-sweep)>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3)){
+.dialog[data-panel-scope] .care-timeline:not(.care-sweep)>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3)){
  grid-template-columns:minmax(0,1fr) 24px;grid-template-areas:"copy icon" "actions .";text-align:end;
 }
 .care-timeline .due-art{grid-area:icon;width:24px;height:24px}
-.care-timeline .due-art svg,.dialog[data-panel-scope="care"] .care-timeline .due-art .care-art{
+.care-timeline .due-art svg,.dialog[data-panel-scope] .care-timeline .due-art .care-art{
  display:block;width:24px;height:24px;transform:none;filter:none;
 }
 .care-timeline .care-due-copy{grid-area:copy;min-width:0}
-.dialog[data-panel-scope="care"] .care-timeline .care-due-title{gap:2px 6px;margin-bottom:2px}
+.dialog[data-panel-scope] .care-timeline .care-due-title{gap:2px 6px;margin-bottom:2px}
 .care-timeline .care-entry:not(.care-due-row) .care-due-title{color:var(--ink)}
 .care-timeline .care-entry small{line-height:1.35}
-.dialog[data-panel-scope="care"] .care-timeline .care-clock{margin-block:2px;padding:0;background:transparent}
-.care-timeline .care-actions,.dialog[data-panel-scope="care"] .care-timeline .care-entry>.btn{
+.dialog[data-panel-scope] .care-timeline .care-clock{margin-block:2px;padding:0;background:transparent}
+.care-timeline .care-actions,.dialog[data-panel-scope] .care-timeline .care-entry>.btn{
  grid-area:actions;justify-self:start;
 }
 .care-timeline .care-actions{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px}
@@ -996,11 +989,11 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
 .care-timeline:not(.care-sweep)>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3)) .care-due-title{justify-content:flex-end}
 .care-timeline:not(.care-sweep)>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3)) .care-clock{margin-inline-start:auto}
 .care-timeline:not(.care-sweep)>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3)) .care-actions,
-.dialog[data-panel-scope="care"] .care-timeline:not(.care-sweep)>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3))>.btn{justify-self:end}
+.dialog[data-panel-scope] .care-timeline:not(.care-sweep)>.care-entry:is(:nth-of-type(4n+2),:nth-of-type(4n+3))>.btn{justify-self:end}
 
 /* The Diary moves gradually across the page, including between date groups. */
 #historyResults .event-timeline .timeline-day>.event{
- width:min(58%,320px);inset-inline-start:calc(var(--scent-offset,0) * min(18%,105px));
+ width:min(51%,310px);inset-inline-start:calc(var(--scent-offset,0) * min(23%,128px));
  flex-direction:row;
 }
 #historyResults .event-timeline .timeline-event-title{flex-direction:row}
@@ -1011,15 +1004,24 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
  flex:none;background:radial-gradient(circle,color-mix(in srgb,currentColor 18%,transparent),transparent 74%);
 }
 
-/* Longer care entries stay close to the middle as the curve turns. */
-.dialog[data-panel-scope="care"] .care-sweep>.care-entry{
- width:fit-content;max-width:min(82%,345px);padding-block:5px;margin-bottom:4px;
- inset-inline-start:calc(var(--care-offset,0) * min(8%,36px));
+/* Move across the available space while leaving room for long labels. */
+.dialog[data-panel-scope] .care-sweep>.care-entry,
+.panel-trail>:is(.supply-row,.meal-extra-row){
+ width:fit-content;max-width:84%;inset-inline-start:auto;
+ margin:0 auto 5px min(5%,24px);padding-block:7px;
 }
-.care-sweep>.care-entry:is(:nth-of-type(6n+1),:nth-of-type(6n+3)){--care-offset:-.5}
-.care-sweep>.care-entry:nth-of-type(6n+2){--care-offset:-1}
-.care-sweep>.care-entry:is(:nth-of-type(6n+4),:nth-of-type(6n)){--care-offset:.5}
-.care-sweep>.care-entry:nth-of-type(6n+5){--care-offset:1}
+.dialog[data-panel-scope] .care-sweep>.care-entry:nth-of-type(even),
+.panel-trail>:is(.supply-row,.meal-extra-row):nth-of-type(even){
+ margin-inline:auto min(5%,24px);
+ text-align:end;
+}
+.dialog[data-panel-scope] .care-sweep>.care-entry:nth-of-type(even){
+ grid-template-columns:minmax(0,1fr) 24px;grid-template-areas:"copy icon" "actions .";
+}
+.care-sweep>.care-entry:nth-of-type(even) .care-due-title{justify-content:flex-end}
+.care-sweep>.care-entry:nth-of-type(even) .care-clock{margin-inline-start:auto}
+.care-sweep>.care-entry:nth-of-type(even) .care-actions,
+.dialog[data-panel-scope] .care-sweep>.care-entry:nth-of-type(even)>.btn{justify-self:end}
 .care-programs .care-entry{--program-hue:#4d7652}
 .care-programs .care-entry:has([data-care-art="omega"]){--program-hue:#468493}
 .care-programs .care-entry:has([data-care-art="bach"]){--program-hue:#a75574}
@@ -1037,6 +1039,52 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
  color:var(--ink);background:color-mix(in srgb,var(--program-hue) 15%,var(--paper));
 }
 .care-programs [data-toggle-plan]{background:transparent;border:1px solid var(--line);color:var(--ink)}
+
+/* Warm, compact summaries for meals and croquette supplies. */
+.dialog[data-panel-scope] .story-details>.food-panel{padding:0;background:transparent}
+.food-panel .food-actions{display:flex;justify-content:flex-end;margin-bottom:8px}
+.food-panel .food-last{margin-top:0}
+.food-panel .food-last>.event{margin:4px 0 0;background:color-mix(in srgb,var(--gold) 32%,var(--paper))}
+.food-panel .food-last .event-body{min-width:0;overflow-wrap:anywhere}
+.food-panel .supply-forecast{
+ border-color:color-mix(in srgb,var(--gold) 56%,var(--line));
+ background:linear-gradient(115deg,color-mix(in srgb,var(--gold) 52%,var(--paper)),var(--paper));
+}
+.food-panel .supply-forecast strong{color:var(--ink)}
+.panel-trail{max-width:540px;margin:9px auto 0}
+.panel-trail>.supply-row,.panel-trail>.meal-extra-row{
+ display:flex;flex-direction:row;align-items:flex-start;gap:8px;padding-inline:8px;
+ border:0;border-radius:13px;
+ background:color-mix(in srgb,var(--gold) 28%,var(--paper));
+}
+.panel-trail>:is(.supply-row,.meal-extra-row):nth-of-type(even){flex-direction:row-reverse}
+.panel-trail .supply-icon,.meal-extra-row .meal-row-icon{flex:none}
+.panel-trail .supply-row .supply-copy{min-width:0;overflow-wrap:anywhere}
+.supply-copy .supply-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.supply-row:nth-of-type(even) .supply-meta{justify-content:flex-end}
+.supply-meta strong{color:var(--ink);font-size:12px;white-space:nowrap}
+.supply-meta .btn{min-height:32px}
+.meal-breakdown{grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:7px}
+.meal-breakdown>div{
+ --meal-tone:var(--gold);display:grid;grid-template-columns:32px minmax(0,1fr);
+ gap:1px 7px;padding:8px;border-radius:14px;text-align:start;
+ background:color-mix(in srgb,var(--meal-tone) 22%,var(--paper));
+ border-color:color-mix(in srgb,var(--meal-tone) 40%,var(--line));
+}
+.meal-breakdown [data-meal-kind="starch"]{--meal-tone:#88b9c9}
+.meal-breakdown [data-meal-kind="produce"]{--meal-tone:#8fba78}
+.meal-breakdown [data-meal-kind="wet"]{--meal-tone:#d9a971}
+.meal-breakdown>div>span{
+ grid-row:span 2;display:grid;place-items:center;width:32px;height:32px;
+ border-radius:11px;background:color-mix(in srgb,var(--meal-tone) 32%,var(--paper));
+}
+.meal-breakdown>div>b{font-size:17px;line-height:1.05}
+.meal-breakdown>div>small{font-size:11px;color:var(--muted)}
+.panel-trail>.meal-extra-row{align-items:center;text-align:start;min-height:44px}
+.meal-extra-row .meal-row-copy{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.meal-extra-row time{font-size:10px;color:var(--muted)}
+.meal-extra-row:focus-visible{outline:2px solid var(--accent)}
+.meal-extra-row .meal-row-copy b{font-size:12px}
 
 /* Folded prompts and small message bubbles for editing values. */
 .entry-original[hidden],.entry-field:has(>.entry-original>label[hidden]){display:none!important}
@@ -1171,9 +1219,19 @@ function quickMealTap(){
 }
 function mealFoodPanel(list){
  const meals=list.filter(e=>e.type==='meal'),base=meals.filter(e=>mealKind(e)==='kibble'),legacy=meals.length-base.length;
- const counts=Object.fromEntries(Object.keys(mealExtras).map(k=>[k,base.filter(e=>extrasOf(e).includes(k)).length]));
- const mixed=base.filter(e=>extrasOf(e).length).length;
- return `<div class="meal-breakdown"><div><span>${kibbleIcon()}</span><b>${base.length}</b><small>Crocchette</small></div>${Object.entries(mealExtras).map(([k,o])=>`<div><span>${o.icon}</span><b>${counts[k]}</b><small>${o.label}</small></div>`).join('')}</div><p class="tagline">${base.length-mixed} pasti solo crocchette · ${mixed} con aggiunte${legacy?' · '+legacy+' pasti storici con altro alimento / non indicato':''}. Le aggiunte possono coesistere e non contano come pasti separati.</p><div class="meal-recent"><h3>${kibbleIcon()} Pasti con aggiunte</h3>${base.filter(e=>extrasOf(e).length).slice(0,12).map(e=>`<div class="meal-extra-row"><small>${esc(dateText(e.at))} · ${esc(timeText(e.at))}</small><b>${kibbleIcon()} ${esc(extrasLabels(e).join(' · '))}</b></div>`).join('')||'<p class="muted">Nessuna aggiunta nel periodo.</p>'}</div><div class="fold-actions"><button class="btn outline small" data-action="meal-history">Apri diario dei pasti</button></div>`;
+ const withExtras=base.filter(e=>extrasOf(e).length);
+ const counts=Object.fromEntries(Object.keys(mealExtras).map(k=>[k,withExtras.filter(e=>extrasOf(e).includes(k)).length]));
+ return `<div class="meal-breakdown">
+  <div><span aria-hidden="true">${kibbleIcon()}</span><b>${base.length}</b><small>Crocchette</small></div>
+  ${Object.entries(mealExtras).map(([k,o])=>`<div data-meal-kind="${k}"><span aria-hidden="true">${o.icon}</span><b>${counts[k]}</b><small>${o.label}</small></div>`).join('')}
+ </div>
+ <p class="tagline">${base.length-withExtras.length} pasti solo crocchette · ${withExtras.length} con aggiunte${legacy?' · '+legacy+' pasti storici con altro alimento / non indicato':''}. Un pasto può avere più aggiunte.</p>
+ <div class="meal-recent"><h3>${kibbleIcon()} Pasti con aggiunte</h3>
+  ${withExtras.length?`<div class="panel-trail">${withExtras.slice(0,12).map(e=>`<button type="button" class="meal-extra-row" data-event="${esc(e.id)}">
+   <span class="meal-row-icon" aria-hidden="true">${kibbleIcon()}</span>
+   <span class="meal-row-copy"><b>${esc(extrasLabels(e).join(' · '))}</b><time datetime="${esc(e.at)}">${esc(dateText(e.at))} · ${esc(timeText(e.at))}</time></span>
+  </button>`).join('')}</div>`:'<p class="muted">Nessuna aggiunta nel periodo.</p>'}
+ </div><div class="fold-actions"><button class="btn outline small" data-action="meal-history">Apri diario dei pasti</button></div>`;
 }
 // A single tap opens consistency; a double tap adds certainty, updating the same event.
 const poopStoolOptions=[
@@ -1344,10 +1402,30 @@ function supplyHistory(list){
  const rows=supplyPeriods(list);
  if(!rows.length)return '';
  const known=rows.filter(x=>x.actual),avg=known.length?known.reduce((n,x)=>n+x.days,0)/known.length:null;
- return `<div class="supply-history"><h3>🗓️ Durata delle scorte</h3>${supplyForecastHTML(supplyForecast(rows))}${rows.slice().reverse().map(x=>`<div class="supply-row"><span class="supply-icon">${kibbleIcon()}</span><div><b>${esc(dateText(x.e.at))} · ${esc(formatKg(purchasedKg(x.e.data||{})))}</b><small>${esc(eventTitle(x.e))}</small><small>${x.actual?'Fine scorta registrata':x.ongoing?'Giorni dall’ultimo acquisto':'Fino al successivo acquisto'}${x.actual?' · '+esc(x.stop):''}</small></div><strong>${x.days} GG</strong><button class="btn outline small" data-edit="${esc(x.e.id)}">Modifica</button></div>`).join('')}<p class="tagline">${avg!==null?'Durata media delle scorte concluse: '+statFmt(avg)+' giorni. ':''}I giorni tra acquisti non equivalgono necessariamente alla durata effettiva. Per registrarla, indica la data di fine scorta nell’acquisto.</p></div>`;
+ return `<div class="supply-history"><h3>🗓️ Durata delle scorte</h3>
+  ${supplyForecastHTML(supplyForecast(rows))}
+  <div class="panel-trail">${rows.slice().reverse().map(x=>`<div class="supply-row">
+   <span class="supply-icon" aria-hidden="true">${kibbleIcon()}</span>
+   <div class="supply-copy">
+    <b>${esc(eventTitle(x.e))}</b><small>${esc(dateText(x.e.at))} · ${esc(formatKg(purchasedKg(x.e.data||{})))}</small>
+    <small>${x.actual?'Fine scorta registrata':x.ongoing?'Giorni dall’ultimo acquisto':'Fino al successivo acquisto'}${x.actual?' · '+esc(x.stop):''}</small>
+    <div class="supply-meta"><strong>${x.days} GG</strong><button class="btn outline small" data-edit="${esc(x.e.id)}">Modifica</button></div>
+   </div>
+  </div>`).join('')}</div>
+  <p class="tagline">${avg!==null?'Durata media delle scorte concluse: '+statFmt(avg)+' giorni. ':''}I giorni tra acquisti non equivalgono necessariamente alla durata effettiva. Per registrarla, indica la data di fine scorta nell’acquisto.</p>
+ </div>`;
 }
 
-function foodPanel(list,home=false){const t=foodTotals(list),last=t.rows.slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0];return `<section class="section card food-panel"><div class="section-head"><h2>Crocchette e acquisti</h2><button class="btn small" data-action="buy-kibble">＋ Acquisto</button></div><div class="food-metrics"><div><small>Spesa registrata</small><strong>${money(t.cost)}</strong></div><div><small>Acquistati</small><strong>${formatKg(t.kg)}</strong></div><div><small>Prezzo medio</small><strong>${t.avg===null?'—':money(t.avg)+'/kg'}</strong></div></div><div class="tagline">${t.rows.length} acquist${t.rows.length===1?'o':'i'} di crocchette ${home?'nello storico':'nel periodo'} · peso e prezzo medio calcolati sui dati disponibili.</div>${last?`<div class="food-last"><small class="muted">Ultimo acquisto</small>${eventRow(last)}</div>`:''}${supplyHistory(list)}${home?`<div class="fold-actions purchase-history-links"><button class="btn outline small" data-action="kibble-history">Solo crocchette</button><button class="btn secondary small" data-action="purchase-history">🛍️ Tutti gli acquisti</button></div>`:''}</section>`;}
+function foodPanel(list){
+ const t=foodTotals(list),last=t.rows.slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0];
+ return `<section class="food-panel" aria-label="Dettagli degli acquisti">
+  <div class="food-actions"><button class="btn small" data-action="buy-kibble">＋ Acquisto</button></div>
+  ${last?`<div class="food-last"><small class="muted">Ultimo acquisto</small>${eventRow(last)}</div>`:''}
+  <div class="tagline">${t.rows.length} acquist${t.rows.length===1?'o':'i'} di crocchette nello storico · peso e prezzo medio calcolati sui dati disponibili.</div>
+  ${supplyHistory(list)}
+  <div class="fold-actions purchase-history-links"><button class="btn outline small" data-action="kibble-history">Solo crocchette</button><button class="btn secondary small" data-action="purchase-history">🛍️ Tutti gli acquisti</button></div>
+ </section>`;
+}
 function startKibblePurchase(){editEvent('purchase');const form=$('#eventForm');if(form){form.elements.kind.value='Crocchette';form.elements.kind.dispatchEvent(new Event('change'));form.elements.product.focus();}}
 function updatePurchaseFields(){
   const f=$('#eventForm');if(!f||!f.elements.bags||!f.elements.bagKg)return;
@@ -1987,8 +2065,8 @@ function careStory(due=dueToday(),up=reminders()){
 function panelStory(id,scope,icon,sub,rows,color){
  const name=profile.name||'il tuo cane',period=scope==='stats'?events.filter(e=>statsInRange(e,statsFilter.from,statsFilter.to)):events;
  let message='',items='',tone='nature';
- if(id==='food'){const t=foodTotals(events);message=t.rows.length?'Ecco quanto hai acquistato per '+name+' nello storico.':'Non ci sono ancora acquisti di crocchette registrati.';items=storyMetric('kibblebag',formatKg(t.kg),'Acquistati')+storyMetric('coin',money(t.cost),'Spesa totale');tone='warm';}
- else if(id==='meals'){const meals=period.filter(e=>e.type==='meal'),mixed=meals.filter(e=>extrasOf(e).length).length;message=meals.length?'Ecco come sono stati registrati i pasti nel periodo selezionato.':'Nessun pasto registrato nel periodo.';items=storyMetric('meal',meals.length,'Pasti')+storyMetric('wet',mixed,'Con aggiunte');tone='warm';}
+ if(id==='food'){const t=foodTotals(events);message=t.rows.length?'Tutto lo storico delle crocchette di '+name+'.':'Non ci sono ancora acquisti di crocchette registrati.';items=storyMetric('kibblebag',formatKg(t.kg),'Acquistati')+storyMetric('coin',money(t.cost),'Spesa totale')+storyMetric('chart',t.avg===null?'—':money(t.avg)+'/kg','Prezzo medio');tone='warm';}
+ else if(id==='meals'){const meals=period.filter(e=>e.type==='meal'),mixed=meals.filter(e=>extrasOf(e).length).length;message=meals.length?'I pasti di '+name+' nel periodo selezionato.':'Nessun pasto registrato nel periodo.';items=storyMetric('meal',meals.length,'Pasti')+storyMetric('wet',mixed,'Con aggiunte');tone='warm';}
  else if(id==='weight'){const {weights}=weightHistory(events,profile),last=weights[weights.length-1],first=weights[0];message=last?'Ultima pesata: '+dateText(last.at)+'. Il grafico mostra tutto lo storico.':'Non hai ancora registrato una pesata.';items=last?storyMetric('weight',statFmt(num(last.data.kg))+' kg','Ultimo peso')+storyMetric('calendar',weights.length,'Pesate'):'';}
  else if(id==='due'||id==='care')return careStory();
  else if(id==='plans'){message=plans.length?'Qui trovi le cure programmate e puoi modificarle o metterle in pausa.':'Non hai ancora programmato cure.';items=storyMetric('flower',plans.filter(p=>p.active).length,'Attive')+storyMetric('dose',plans.filter(p=>!p.active).length,'In pausa');tone='rose';}
@@ -2018,7 +2096,7 @@ function homeAccordion(due,up){
  const recent=events.slice(0,5),today=events.filter(e=>statisticsDay(e)===careDayKey()).length;
  const foodSub=t.rows.length?formatKg(t.kg)+' · '+money(t.cost):'Quantità e spese';
  const recentSub=today?today+' eventi oggi':recent.length?'Ultimo: '+eventTitle(recent[0]):'Diario ancora vuoto';
- return `<div class="section"><h2 class="home-color-heading palette-history"><span aria-hidden="true">📖</span> Esplora il suo diario</h2><div class="home-accordion fold-grid fold-three" aria-label="Riepiloghi della home">${homePanel('food',kibbleIcon(),'Crocchette e acquisti',foodSub,foodPanel(events,true))}${homePanel('recent','📖','Ultimi eventi',recentSub,`<div class="fold-actions"><button class="btn outline small" data-nav="history">Apri diario</button></div>${recent.length?groupEvents(recent):empty('Il diario è ancora vuoto.','📖')}`)}${homePanel('care','🩺','Cure e prossime scadenze',careSub,`<div class="fold-actions"><button class="btn outline small" data-nav="care">Gestisci cure</button></div>${due.length?due.map(dueHTML).join(''):empty('Nessuna dose programmata.','💊')}${up.length?`<div class="fold-reminders"><h3>Prossimi richiami / controlli</h3>${up.slice(0,4).map(e=>`<div class="due"><div><b>${esc(eventTitle(e))}</b><small class="followup-date" data-care-alert="${followupAlert(e)}">${esc(followupLabel(e))}</small></div><button class="btn outline small" data-event="${esc(e.id)}">Apri</button></div>`).join('')}</div>`:''}`)}</div></div>`;
+ return `<div class="section"><h2 class="home-color-heading palette-history"><span aria-hidden="true">📖</span> Esplora il suo diario</h2><div class="home-accordion fold-grid fold-three" aria-label="Riepiloghi della home">${homePanel('food',kibbleIcon(),'Crocchette e acquisti',foodSub,foodPanel(events))}${homePanel('recent','📖','Ultimi eventi',recentSub,`<div class="fold-actions"><button class="btn outline small" data-nav="history">Apri diario</button></div>${recent.length?groupEvents(recent):empty('Il diario è ancora vuoto.','📖')}`)}${homePanel('care','🩺','Cure e prossime scadenze',careSub,`<div class="fold-actions"><button class="btn outline small" data-nav="care">Gestisci cure</button></div>${careSchedule(due)}${up.length?`<div class="fold-reminders"><h3>Prossimi richiami / controlli</h3>${up.slice(0,4).map(e=>`<div class="due"><div><b>${esc(eventTitle(e))}</b><small class="followup-date" data-care-alert="${followupAlert(e)}">${esc(followupLabel(e))}</small></div><button class="btn outline small" data-event="${esc(e.id)}">Apri</button></div>`).join('')}</div>`:''}`)}</div></div>`;
 }
 function toggleHomePanel(id,scope='home'){
  if(!Object.prototype.hasOwnProperty.call(foldOpen,scope)||!/^[-a-z0-9]+$/.test(id))return;
@@ -2126,7 +2204,7 @@ function groupEvents(list,period='day',wide=false){
   groups.get(key).rows.push(event);
  }
  let index=0;
- return '<div class="event-timeline">'+[...groups.values()].map(({label,rows})=>`<section class="timeline-day"><h3 class="group-day">${esc(label)}</h3>${rows.map(e=>eventRow(e,true,period!=='day',wide?Number((-Math.cos(index++*Math.PI/4)).toFixed(3)):null)).join('')}</section>`).join('')+'</div>';
+ return '<div class="event-timeline">'+[...groups.values()].map(({label,rows})=>`<section class="timeline-day"><h3 class="group-day">${esc(label)}</h3>${rows.map(e=>eventRow(e,true,period!=='day',wide?Number((-Math.cos(index++*Math.PI/3)).toFixed(3)):null)).join('')}</section>`).join('')+'</div>';
 }
 function activeHistoryTheme(){
  const f=historyFilter;
@@ -2205,10 +2283,13 @@ function renderHistory(){
  <section id="historyResults" class="history-results">${historyList()}</section>`;
 }
 
+function careSchedule(due){
+ return due.length?`<div class="care-timeline care-sweep">${due.map(dueHTML).join('')}</div>`:empty('Nessuna somministrazione pianificata.','💊');
+}
+
 function renderCare(){
  const due=dueToday(),up=reminders(),alert=alertSummary(due,up),health=events.filter(e=>['dose','vet','vaccine','parasite','health'].includes(e.type)),next=due.filter(s=>s.next<=s.end).sort((a,b)=>a.next-b.next)[0];
  const antiparasites=health.filter(isAntiparasiteEvent);
- const schedule=due.length?`<div class="care-timeline care-sweep">${due.map(dueHTML).join('')}</div>`:empty('Nessuna somministrazione pianificata.','💊');
  const programs=plans.length?`<div class="care-timeline care-sweep care-programs">${plans.map(p=>`<div class="due care-entry">
   <span class="due-art" aria-hidden="true">${careIcon(p.name)}</span>
   <div class="care-due-copy">
@@ -2224,7 +2305,7 @@ function renderCare(){
   <div class="care-due-copy"><div class="care-due-title"><b>${esc(eventTitle(e))}</b></div><small class="followup-date" data-care-alert="${followupAlert(e)}">${esc(followupLabel(e))}</small></div>
   <button class="btn outline small" data-event="${esc(e.id)}">Apri</button>
  </div>`).join('')}</div>`:empty('Nessun richiamo nei prossimi 30 giorni.','📅');
- return `<div class="page-title illustrated-page-title palette-care">${illustratedPageHeading('health','Cure e salute','Programmi, somministrazioni, richiami.')}<button class="btn" data-action="new-plan">＋ Cura</button></div>${careStory(due,up)}<div class="fold-grid care-fold-grid">${homePanel('due','🩺','Prossime scadenze',alert.label?(alert.state==='due'?'🔴 ':'🔔 ')+alert.label:next?next.p.name+' · '+careDate(next.next):'Nessuna scadenza',schedule,'care','care')}${homePanel('plans','🌸','Programmi di cura',plans.length+' programmi',programs,'care','nature')}${homePanel('reminders','📅','Richiami e controlli',(up.some(e=>followupAlert(e)==='due')?'🔴 ':up.some(e=>followupAlert(e)==='soon')?'🔔 ':'')+up.length+' nei prossimi 30 giorni',followups,'care','food')}${homePanel('history','📖','Storico salute',health.length+' eventi',health.length?historyPreview(health,'year'):empty('Non ci sono ancora eventi sanitari.','🩺'),'care','recent')}${homePanel('parasite','🛡️','Antiparassitario',antiparasites.length+' registrazioni',antiparasites.length?historyPreview(antiparasites,'year'):empty('Nessuna applicazione registrata.','🛡️'),'care','nature')}</div><div class="notice">Le scadenze a intervallo si ricalcolano dall’ultima dose registrata; quelle ai pasti seguono gli orari scelti. Sono promemoria interni, non notifiche ad app chiusa. Rispetta le indicazioni ricevute: il diario non suggerisce di anticipare, posticipare o recuperare dosi.</div>`;
+ return `<div class="page-title illustrated-page-title palette-care">${illustratedPageHeading('health','Cure e salute','Programmi, somministrazioni, richiami.')}<button class="btn" data-action="new-plan">＋ Cura</button></div>${careStory(due,up)}<div class="fold-grid care-fold-grid">${homePanel('due','🩺','Prossime scadenze',alert.label?(alert.state==='due'?'🔴 ':'🔔 ')+alert.label:next?next.p.name+' · '+careDate(next.next):'Nessuna scadenza',careSchedule(due),'care','care')}${homePanel('plans','🌸','Programmi di cura',plans.length+' programmi',programs,'care','nature')}${homePanel('reminders','📅','Richiami e controlli',(up.some(e=>followupAlert(e)==='due')?'🔴 ':up.some(e=>followupAlert(e)==='soon')?'🔔 ':'')+up.length+' nei prossimi 30 giorni',followups,'care','food')}${homePanel('history','📖','Storico salute',health.length+' eventi',health.length?historyPreview(health,'year'):empty('Non ci sono ancora eventi sanitari.','🩺'),'care','recent')}${homePanel('parasite','🛡️','Antiparassitario',antiparasites.length+' registrazioni',antiparasites.length?historyPreview(antiparasites,'year'):empty('Nessuna applicazione registrata.','🛡️'),'care','nature')}</div><div class="notice">Le scadenze a intervallo si ricalcolano dall’ultima dose registrata; quelle ai pasti seguono gli orari scelti. Sono promemoria interni, non notifiche ad app chiusa. Rispetta le indicazioni ricevute: il diario non suggerisce di anticipare, posticipare o recuperare dosi.</div>`;
 }
 
 const metricNames={overview:'Riepilogo giornaliero',walks:'Passeggiate',poops:'Cacche',pees:'Pipì',distance:'Distanza (km)',meals:'Pasti',snacks:'Snack',doses:'Somministrazioni',cost:'Spese',events:'Eventi totali'};
@@ -2766,7 +2847,7 @@ function renderStats(){
  if(f.metric==='doses')for(const e of events)if(e.planId&&['dose','parasite'].includes(e.type)){if(!programRows.has(e.planId))programRows.set(e.planId,[]);programRows.get(e.planId).push(e);}
  const series=b.map((x,i)=>{const mealRows=list.filter(e=>e.type==='meal'&&statsInRange(e,x.from,x.to));return {doseGroups:f.metric==='doses'?doseGraphGroups(dosesInFilter.filter(e=>doseInRange(e,x.from,x.to)),doseCatalog,doseGraphExpectations(x,plans,programRows),plans):[],from:x.from,to:x.to,yesterdayPoops:x.from===x.to?yesterdayPoopCount(events,new Date(x.from+'T12:00')):null,label:x.label,short:new Date(x.from+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'short'}),value:f.metric==='distance'&&![...distanceDays].some(day=>day>=x.from&&day<=x.to)?null:bucketMetrics[i][f.metric],time:f.metric==='distance'?Date.parse(x.from+'T12:00:00'):undefined,probablePoops:bucketMetrics[i].probablePoops,mealItems:mealRows.map(e=>({extras:extrasOf(e),legacy:mealKind(e)!=='kibble'})),mealBase:mealRows.some(e=>mealKind(e)==='kibble'),mealLegacy:mealRows.length>0&&mealRows.every(e=>mealKind(e)!=='kibble'),extras:Object.keys(mealExtras).filter(k=>mealRows.some(e=>extrasOf(e).includes(k))),extraCounts:Object.fromEntries(Object.keys(mealExtras).map(k=>[k,mealRows.filter(e=>extrasOf(e).includes(k)).length]))};});
  const estimates=list.filter(e=>e.estimated&&!e.acceptedHistory).length;
- return `<div class="stats-page"><div class="page-title illustrated-page-title palette-stats">${illustratedPageHeading('chart','Le statistiche di '+(profile.name||'il tuo cane'),'Giornata 02:00–02:00 per attività e cure.')}</div>${estimates?`<div class="notice">${estimates} eventi indicativi nel periodo, inclusi nei totali.</div>`:''}<div class="stats-filter card"><div class="stats-dates"><label>📅 Dal<input type="date" id="sFrom" value="${esc(f.from)}"></label><label>Al<input type="date" id="sTo" value="${esc(f.to)}"></label></div><div class="stats-ranges" role="group" aria-label="Periodo delle statistiche">${[['7','7 giorni'],['30','30 giorni'],['90','90 giorni'],['all','Tutto']].map(([k,l])=>`<button class="btn small ${f.range===k?'secondary':'outline'}" data-range="${k}" aria-pressed="${f.range===k}">${l}</button>`).join('')}</div></div>${!b.length?'<div class="notice">Seleziona un intervallo valido.</div>':`<section class="section card stats-card"><div class="chart-heading"><h2>📈 Andamento nel tempo</h2></div>${statMetricMenu(f.metric,extras)}<p class="stats-chart-note">${spendingMetric?'Tutto lo storico':f.metric==='distance'?distanceDays.size+' GG con distanza registrata':b.length+' periodi'}</p>${spendingMetric?spendingChart(expenses):f.metric==='overview'?overviewChart(b,bucketMetrics,series):(f.metric==='doses'?doseTimelineChart(series):routinePlaceholderTargets[f.metric]?overviewChart(b,bucketMetrics,series,f.metric)+routineStatValues(series,f.metric):statCurve(series,{key:f.metric,unit,id:'trend',futureDay:f.metric==='distance'?null:tomorrowAxisDay(b),daily:b.every(x=>x.from===x.to)}))+`<div class="stats-average">🌱 Media giornaliera <b>${esc(statFmt(m[f.metric]/(distanceDays.size||days)))}${esc(unit)}</b> <span>· ${distanceDays.size||days} ${f.metric==='distance'?'GG con distanza':'giorni'}</span></div>`}${f.metric!=='overview'?`<div class="overview-return purchase-history-links">${f.metric==='cost'?'<button class="btn secondary small" data-action="purchase-history">🛍️ Tutti gli acquisti</button>':''}<button class="btn outline small" data-stat-metric="overview">📊 Riepilogo giornaliero</button></div>`:''}</section><div class="stats-tiles">${statTile('walks',statFmt(m.walks),'Passeggiate',counterArt('walk'))}${statTile('poops',statFmt(m.poops),m.probablePoops?'Cacche · '+m.probablePoops+' inc.':'Cacche',counterArt('poop'))}${statTile('pees',statFmt(m.pees),'Pipì',counterArt('pee'))}${statTile('meals',statFmt(m.meals),'Pasti',counterArt('meal'))}${extras.includes('snacks')?statTile('snacks',statFmt(m.snacks),'Snack',counterArt('snack')):''}${statTile('doses',statFmt(m.doses),'Somministrazioni')}${extras.includes('cost')?statTile('cost',money(allExpenses),'Spese registrate · Tutto'):''}${statTile('overview',days+' gg','Riepilogo giornaliero','📊')}</div><div class="section stats-more"><h2>🔎 Altri approfondimenti</h2>${storyBubble(cuteEventArt('chart'),'Scopri le sue abitudini','Tocca un’icona per scoprire i dettagli. Gli acquisti e il peso mostrano tutto lo storico.')}<div class="fold-grid stats-fold-grid">${homePanel('food',kibbleIcon(),'Crocchette e acquisti',formatKg(food.kg)+' · '+money(food.cost)+' · Tutto',foodPanel(events,true),'stats','food')}${homePanel('meals',kibbleIcon(),'Alimentazione',m.meals+' pasti nel periodo',mealFoodPanel(list),'stats','food')}${homePanel('weight','⚖️','Peso nel tempo',weights.length?statFmt(num(weights[weights.length-1].data.kg))+' kg · '+weights.length+' pesate · Tutto':'Nessuna pesata',weights.length?statCurve(weightSeries,{key:'weight',unit:' kg',weight:true,id:'weight',timeline:weightTimeline}):empty('Registra il peso per vedere la sua curva.','⚖️'),'stats','nature')}${homePanel('stools','💩','Consistenza delle feci',Object.values(stools).reduce((a,v)=>a+v,0)+' registrazioni',`${Object.keys(stools).length?statDistribution(Object.entries(stools).map(([label,value])=>({label,value,icon:'💩'}))):empty('Nessuna consistenza registrata.','💩')}<div class="tagline">Registrazioni con consistenza indicata, non singole evacuazioni.</div>`,'stats','care')}${homePanel('categories','🌈','Eventi per categoria',m.events+' eventi',statDistribution(types),'stats','violet')}${homePanel('table','📅','Riepilogo dettagliato',b.length+' periodi · tutti i valori',`<div class="table-wrap"><table><thead><tr><th>Periodo</th><th class="num">🐾 Uscite</th><th class="num">💩 Cacche</th><th class="num">💧 Pipì</th><th class="num">${kibbleIcon()} Pasti</th><th class="num">🦴 Snack</th><th class="num">🌸 Cure</th></tr></thead><tbody>${b.map((x,i)=>{const a=bucketMetrics[i];return `<tr><td>${esc(x.label)}</td><td class="num">${a.walks}</td><td class="num">${a.knownPoop?a.poops+(a.probablePoops?' ('+a.probablePoops+' inc.)':''):'—'}</td><td class="num">${a.knownPee?a.pees:'—'}</td><td class="num">${a.meals}</td><td class="num">${a.snacks}</td><td class="num">${a.doses}</td></tr>`;}).join('')}</tbody></table></div><div class="tagline">— = nessun dato registrato. Lo zero non dimostra che un evento non sia avvenuto.</div>`,'stats','recent')}</div></div>`}</div>`;
+ return `<div class="stats-page"><div class="page-title illustrated-page-title palette-stats">${illustratedPageHeading('chart','Le statistiche di '+(profile.name||'il tuo cane'),'Giornata 02:00–02:00 per attività e cure.')}</div>${estimates?`<div class="notice">${estimates} eventi indicativi nel periodo, inclusi nei totali.</div>`:''}<div class="stats-filter card"><div class="stats-dates"><label>📅 Dal<input type="date" id="sFrom" value="${esc(f.from)}"></label><label>Al<input type="date" id="sTo" value="${esc(f.to)}"></label></div><div class="stats-ranges" role="group" aria-label="Periodo delle statistiche">${[['7','7 giorni'],['30','30 giorni'],['90','90 giorni'],['all','Tutto']].map(([k,l])=>`<button class="btn small ${f.range===k?'secondary':'outline'}" data-range="${k}" aria-pressed="${f.range===k}">${l}</button>`).join('')}</div></div>${!b.length?'<div class="notice">Seleziona un intervallo valido.</div>':`<section class="section card stats-card"><div class="chart-heading"><h2>📈 Andamento nel tempo</h2></div>${statMetricMenu(f.metric,extras)}<p class="stats-chart-note">${spendingMetric?'Tutto lo storico':f.metric==='distance'?distanceDays.size+' GG con distanza registrata':b.length+' periodi'}</p>${spendingMetric?spendingChart(expenses):f.metric==='overview'?overviewChart(b,bucketMetrics,series):(f.metric==='doses'?doseTimelineChart(series):routinePlaceholderTargets[f.metric]?overviewChart(b,bucketMetrics,series,f.metric)+routineStatValues(series,f.metric):statCurve(series,{key:f.metric,unit,id:'trend',futureDay:f.metric==='distance'?null:tomorrowAxisDay(b),daily:b.every(x=>x.from===x.to)}))+`<div class="stats-average">🌱 Media giornaliera <b>${esc(statFmt(m[f.metric]/(distanceDays.size||days)))}${esc(unit)}</b> <span>· ${distanceDays.size||days} ${f.metric==='distance'?'GG con distanza':'giorni'}</span></div>`}${f.metric!=='overview'?`<div class="overview-return purchase-history-links">${f.metric==='cost'?'<button class="btn secondary small" data-action="purchase-history">🛍️ Tutti gli acquisti</button>':''}<button class="btn outline small" data-stat-metric="overview">📊 Riepilogo giornaliero</button></div>`:''}</section><div class="stats-tiles">${statTile('walks',statFmt(m.walks),'Passeggiate',counterArt('walk'))}${statTile('poops',statFmt(m.poops),m.probablePoops?'Cacche · '+m.probablePoops+' inc.':'Cacche',counterArt('poop'))}${statTile('pees',statFmt(m.pees),'Pipì',counterArt('pee'))}${statTile('meals',statFmt(m.meals),'Pasti',counterArt('meal'))}${extras.includes('snacks')?statTile('snacks',statFmt(m.snacks),'Snack',counterArt('snack')):''}${statTile('doses',statFmt(m.doses),'Somministrazioni')}${extras.includes('cost')?statTile('cost',money(allExpenses),'Spese registrate · Tutto'):''}${statTile('overview',days+' gg','Riepilogo giornaliero','📊')}</div><div class="section stats-more"><h2>🔎 Altri approfondimenti</h2>${storyBubble(cuteEventArt('chart'),'Scopri le sue abitudini','Tocca un’icona per scoprire i dettagli. Gli acquisti e il peso mostrano tutto lo storico.')}<div class="fold-grid stats-fold-grid">${homePanel('food',kibbleIcon(),'Crocchette e acquisti',formatKg(food.kg)+' · '+money(food.cost)+' · Tutto',foodPanel(events),'stats','food')}${homePanel('meals',kibbleIcon(),'Alimentazione',m.meals+' pasti nel periodo',mealFoodPanel(list),'stats','food')}${homePanel('weight','⚖️','Peso nel tempo',weights.length?statFmt(num(weights[weights.length-1].data.kg))+' kg · '+weights.length+' pesate · Tutto':'Nessuna pesata',weights.length?statCurve(weightSeries,{key:'weight',unit:' kg',weight:true,id:'weight',timeline:weightTimeline}):empty('Registra il peso per vedere la sua curva.','⚖️'),'stats','nature')}${homePanel('stools','💩','Consistenza delle feci',Object.values(stools).reduce((a,v)=>a+v,0)+' registrazioni',`${Object.keys(stools).length?statDistribution(Object.entries(stools).map(([label,value])=>({label,value,icon:'💩'}))):empty('Nessuna consistenza registrata.','💩')}<div class="tagline">Registrazioni con consistenza indicata, non singole evacuazioni.</div>`,'stats','care')}${homePanel('categories','🌈','Eventi per categoria',m.events+' eventi',statDistribution(types),'stats','violet')}${homePanel('table','📅','Riepilogo dettagliato',b.length+' periodi · tutti i valori',`<div class="table-wrap"><table><thead><tr><th>Periodo</th><th class="num">🐾 Uscite</th><th class="num">💩 Cacche</th><th class="num">💧 Pipì</th><th class="num">${kibbleIcon()} Pasti</th><th class="num">🦴 Snack</th><th class="num">🌸 Cure</th></tr></thead><tbody>${b.map((x,i)=>{const a=bucketMetrics[i];return `<tr><td>${esc(x.label)}</td><td class="num">${a.walks}</td><td class="num">${a.knownPoop?a.poops+(a.probablePoops?' ('+a.probablePoops+' inc.)':''):'—'}</td><td class="num">${a.knownPee?a.pees:'—'}</td><td class="num">${a.meals}</td><td class="num">${a.snacks}</td><td class="num">${a.doses}</td></tr>`;}).join('')}</tbody></table></div><div class="tagline">— = nessun dato registrato. Lo zero non dimostra che un evento non sia avvenuto.</div>`,'stats','recent')}</div></div>`}</div>`;
 }
 
 // A saved media date overrides the legacy event date; an explicit empty date means unknown.

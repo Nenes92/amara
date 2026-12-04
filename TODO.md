@@ -14,8 +14,8 @@ Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono a
 - [ ] Crocchette e acquisti: leggibilità della stima, simbolo GG e aggiornamento dopo modifica del peso o registrazione della fine scorta.
 - [ ] Fumetto eventi: posizione su schermi stretti, cambio evento, scorrimento, chiusura e apertura della scheda completa.
 - [ ] Intestazioni illustrate e barra di navigazione delle sei sezioni in tema chiaro e scuro, anche su schermi stretti.
-- [ ] Cure: verificare su dispositivo reale la nuova curva di Scadenze e Programmi, la leggibilità di Richiami e Antiparassitario nei due temi, i comandi su schermi stretti e l’aggiornamento della PWA a v103.
-- [ ] Schede in sovrimpressione: Alimentazione e categorie simili, date, apertura eventi e espansione dello storico nei due temi.
+- [ ] Cure e Home: verificare su dispositivo reale lo sfalsamento di Scadenze e Programmi, la leggibilità di Richiami e Antiparassitario nei due temi e l’aggiornamento della PWA a v104.
+- [ ] Schede in sovrimpressione: controllare Alimentazione e Crocchette e acquisti nei due temi, compresi riepiloghi, date, apertura dei pasti e modifica degli acquisti.
 - [ ] Verificare su schermi stretti il riquadro filtri del Diario, le schede di Cure e Profilo, il periodo selezionato in Statistiche e il pulsante di Ricordi.
 - [ ] Home: fumetto, mini progresso con icone, guida ai tocchi in sovrimpressione, evidenziazione della cura in scadenza e dei riferimenti di routine, temi chiaro/scuro, schermi stretti e movimento ridotto.
 - [ ] Statistiche: tap breve per riepilogo e pressione lunga per dettagli; legenda espandibile.

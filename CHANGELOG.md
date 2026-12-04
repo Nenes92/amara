@@ -1,4 +1,10 @@
 # Registro modifiche
+## 2026-12-04 — Riepiloghi della Home e serpentine più marcate
+- Cure e prossime scadenze nella Home condivide l’elenco di Scadenze. Le voci di Scadenze e Programmi si alternano sui due lati, con icone e comandi accanto ai dettagli.
+- Crocchette e acquisti riunisce peso, spesa e prezzo medio nel riepilogo. La stima della scorta è in evidenza e gli acquisti si alternano nello storico.
+- Alimentazione usa tessere illustrate per le categorie di cibo e righe sfalsate e apribili per i pasti con aggiunte. Nel Diario la S è più larga e cambia direzione con meno eventi.
+- File: `index.html`, `sw.js` (cache v104). Verificati in Chromium i popup su schermi stretti, la registrazione delle dosi dalla Home e da Cure, la modifica di un acquisto, il fumetto di un pasto e la cache.
+
 ## 2026-12-04 — Curve più fluide in Cure e nel Diario
 - In Programmi di cura e Prossime scadenze le righe si spostano gradualmente e restano ravvicinate in orizzontale. Nomi e comandi dei programmi riprendono i toni delle illustrazioni.
 - Nel Diario la cronologia segue una S più ampia che continua tra le date, con un alone leggero attorno alle icone. Gli orari e i fumetti restano accanto agli eventi.
