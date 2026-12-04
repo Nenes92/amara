@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-04 — Icone più grandi nelle zampe
+- In Home, Cure e Programmi di cura le icone occupano più spazio nei polpastrelli. Etichette e contatori restano dentro le sagome.
+- File: `index.html`, `sw.js` (cache v116). Verificati in Chromium il contenimento a 320, 390 e 960 px e i tocchi sui polpastrelli.
+
 ## 2026-12-04 — Polpastrelli di Cure e cronologia in Home
 - In Cure e nel selettore a cinque programmi le sagome sono pulsanti, con icone e testi dentro i contorni. La scorciatoia dalla Home illumina il palmo di Prossime scadenze.
 - «Registra dai preferiti» rende esplicito il ruolo delle scorciatoie. «Ultimi eventi» mostra direttamente in Home le dieci voci più recenti, lungo la scia del Diario, con «Mostra più» e i dettagli al tocco.

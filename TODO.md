@@ -14,7 +14,7 @@ Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono a
 - [ ] Crocchette e acquisti: leggibilità di ultimo acquisto e stima affiancati nei due temi, simbolo GG e aggiornamento dopo modifica del peso o registrazione della fine scorta.
 - [ ] Fumetto eventi: posizione su schermi stretti, cambio evento, scorrimento, chiusura e apertura della scheda completa.
 - [ ] Intestazioni illustrate e barra di navigazione delle sei sezioni in tema chiaro e scuro, anche su schermi stretti.
-- [ ] Cure e Home: verificare su dispositivo reale polpastrelli interattivi in Cure e Programmi di cura, ripristino della selezione alla riapertura, fumetti dei contatori, anteprime da 10 e 8 voci e aggiornamento PWA a v115.
+- [ ] Cure e Home: verificare su dispositivo reale leggibilità delle icone ingrandite nei polpastrelli, ripristino della selezione alla riapertura, fumetti dei contatori, anteprime da 10 e 8 voci e aggiornamento PWA a v116.
 - [ ] Schede in sovrimpressione: controllare Alimentazione e Crocchette e acquisti nei due temi, compresi colori dei fumetti, scia senza riquadri dei pasti con aggiunte, date, apertura dei pasti e modifica degli acquisti.
 - [ ] Verificare su schermi stretti il riquadro filtri del Diario, le schede di Cure e Profilo, il periodo selezionato in Statistiche e il pulsante di Ricordi.
 - [ ] Home: zampa con polpastrelli interattivi, Snack inclinato e contorni colorati, tessere compatte, posizione flessibile ed evidenziazione di Prossime scadenze, testo centrato nella nuvoletta di Amara, mini progresso, guida ai tocchi e aggiornamento della scia di Ultimi eventi dopo una registrazione sui dispositivi reali, nei due temi e con movimento ridotto.
