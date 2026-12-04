@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] Fumetto eventi: posizione su schermi stretti, cambio evento, scorrimento, chiusura e apertura della scheda completa.
 - [ ] Intestazioni illustrate e barra di navigazione delle sei sezioni in tema chiaro e scuro, anche su schermi stretti.
 - [ ] Prossime scadenze: colori e leggibilità nei due temi, pulsante Registra su schermi stretti.
 - [ ] Schede in sovrimpressione: Alimentazione e categorie simili, date, apertura eventi e espansione dello storico nei due temi.

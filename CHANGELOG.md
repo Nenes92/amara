@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-04 — Dettagli degli eventi a fumetto
+- Le righe di Ultimi eventi e le altre liste di eventi aprono un fumetto accanto alla voce, con icona e dati principali. La scheda completa resta raggiungibile per allegati e modifiche.
+- File: `index.html`, `sw.js` (cache v88). Verifica su dispositivo aperta in TODO.md.
+
 ## 2026-12-04 — Più colore nelle sezioni
 - Intestazioni illustrate e colori coordinati per Home, Diario, Cure, Statistiche, Ricordi e Profilo. Gli stessi colori tornano sulle icone della navigazione.
 - Sfumature sulle schede illustrate e accenti più visibili su scadenze, contatori e pulsanti di registrazione.
