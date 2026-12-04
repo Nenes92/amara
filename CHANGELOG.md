@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Contorni della zampa e scorciatoia nella griglia Cure
+- Il colore di stato resta sul contorno dei polpastrelli nella Home, lasciando in primo piano le icone.
+- Prossime scadenze usa un’icona arrotondata nello slot in basso a destra quando l’ultima riga delle cure attive è incompleta. Con righe piene compare accanto al titolo. Il tocco porta a Cure ed evidenzia la destinazione.
+- File: `index.html`, `sw.js` (cache v112). Verificati in Chromium i contorni e la disposizione con zero e da una a sei cure attive a 320, 390 e 960 px.
+
 ## 2026-12-04 — Polpastrelli colorati nella Home
 - La Home riusa la sagoma della zampa di Cure, con le stesse dimensioni per i tre polpastrelli principali e il palmo dei Pasti. Snack è più in basso e più esterno.
 - Giallo, verde e rosso riempiono i polpastrelli in base allo stato del contatore. Le scorciatoie e l’icona Prossime scadenze conservano il comportamento precedente.

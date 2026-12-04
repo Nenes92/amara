@@ -867,6 +867,20 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
 .home-care-panel .section-head{flex-wrap:wrap;gap:6px;align-items:center}
 .home-care-panel .care-schedule-shortcut{display:inline-flex;align-items:center;gap:4px;min-height:36px}
 .care-schedule-shortcut svg{width:23px;height:23px;flex:none}
+.home-care-grid .care-schedule-tile{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;
+ grid-column:-2 / -1;align-self:stretch;min-width:0;width:100%;padding:5px 2px;
+ border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:11px;font-weight:700;
+ text-align:center;line-height:1.2;overflow-wrap:anywhere;
+}
+.care-schedule-tile .schedule-orb{
+ display:grid;place-items:center;flex:none;width:clamp(44px,15vw,66px);height:clamp(44px,15vw,66px);
+ border:1px solid color-mix(in srgb,var(--section-color) 45%,var(--line));border-radius:43% 51% 46% 49%;
+ background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--section-color) 24%,var(--paper)),
+  color-mix(in srgb,var(--section-color) 15%,var(--paper)));
+}
+.care-schedule-tile .schedule-orb svg{width:72%;height:72%;display:block}
+.care-schedule-tile:focus-visible{outline:2px solid var(--accent)}
 .home-care-panel .home-care-grid .care-counter{min-height:0;padding:7px 6px;gap:3px}
 .home-care-grid .care-counter-head{display:flex;align-items:center;gap:4px;width:100%;min-width:0}
 .home-care-grid .care-counter-head .care-mi{display:grid;place-items:center;flex:none;width:24px;height:24px}
@@ -1123,7 +1137,6 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 }
 .paw-pad{fill:none;stroke:var(--accent);stroke-opacity:.25;stroke-width:2;stroke-linejoin:round}
 .daily-counters.paw-menu .paw-pad[data-routine-state]{
- fill:color-mix(in srgb,var(--routine-glow) 27%,transparent);
  stroke:var(--routine-glow);stroke-opacity:.62;
 }
 .daily-counters.paw-menu .paw-pad[data-paw-counter="snack"]{transform:translate(6px,11px) scale(.98)}
@@ -2394,7 +2407,22 @@ function pawPrint(states=[]){
  const types=['walk','poop','pee','snack','meal'];
  return `<svg class="paw-print" viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true" focusable="false">${pawOutlines.map((d,i)=>`<path class="paw-pad" data-paw-counter="${types[i]}" ${states[i]?`data-routine-state="${states[i]}"`:''} d="${d}"/>`).join('')}</svg>`;
 }
-function renderHome(){const t=events.filter(e=>statisticsDay(e)===careDayKey()),m=metrics(t),yesterdayPoops=yesterdayPoopCount(events),due=dueToday(),up=reminders(),active=due.filter(s=>s.started),selected=favoriteCounters();return `<section class="hero" data-sky="${homeSky()}"><div><div class="eyebrow">${esc(profile.greeting??"La mia compagna di avventure")}</div><h1>${esc(profile.name||'Il mio cane')}</h1><p>${esc(dateText(careDayStart()))}</p></div><button style="padding:0;border-radius:50%" data-nav="settings" aria-label="Profilo">${avatar()}</button>${homeCompanion(m,due,up)}</section>${homeProgress(m,due)}<section class="section home-routine"><div class="section-head"><h2 class="home-color-heading palette-home"><span aria-hidden="true">🐾</span> Oggi, in breve</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Personalizza contatori">Personalizza</button><button class="btn outline small" data-nav="stats">Statistiche</button></div></div><div class="daily-counters ${selected.length===5?'paw-menu':''}" style="--daily-count:${Math.max(1,selected.length)}">${selected.map(k=>quickMetric(k,C[k].icon,m[counterKeys[k]],counterLabels[k],yesterdayPoops,m.probablePoops)).join('')}${selected.length===5?pawPrint(selected.map(k=>dailyRoutineState(k,m[counterKeys[k]],yesterdayPoops))):''}</div>${routineTapGuide(selected)}</section>${active.length?`<section class="section home-care-panel"><div class="section-head"><h2 class="home-color-heading palette-care"><span aria-hidden="true">💗</span> Cure attive</h2><button type="button" class="btn outline small care-schedule-shortcut" data-action="care-schedule" aria-label="Vai a Cure e prossime scadenze">${cartoonIcon(careScheduleIcon)}<span>${careScheduleTitle}</span></button></div><div class="home-care-grid">${active.map(s=>`<div class="care-card-stack">${careCard(s)}<button type="button" class="care-card-link" data-plan="${esc(s.p.id)}" aria-label="Programma ${esc(s.p.name)}">Programma ›</button></div>`).join('')}</div><p class="counter-hint">Dosi giornaliere: dalle 02:00 alle 02:00. Riquadro = prossima dose. Tocca una cura per registrarla.</p></section>`:''}<section class="section"><div class="section-head"><h2 class="home-color-heading palette-stats"><span aria-hidden="true">⭐</span> Preferiti</h2><div class="section-actions"><button class="btn outline small" data-action="favorites">Modifica</button><button class="btn outline small" data-action="choose">Tutti gli eventi</button></div></div><div class="quick home-favorites">${favoriteIconGroups()}</div>${favorites().length?'':'<p class="muted">Seleziona gli eventi preferiti con Modifica.</p>'}</section>${homeAccordion(due,up,!active.length)}<div class="footer-note">Gli aloni indicano i tuoi riferimenti di routine, non una valutazione della salute. I contatori mostrano soltanto ciò che hai registrato, non necessariamente tutte le attività svolte.</div>`;}
+function homeCarePanel(active){
+ if(!active.length)return '';
+ // The grid has three columns. Use the last slot only when the last row is incomplete.
+ const openSlot=active.length%3!==0;
+ const icon=cartoonIcon(careScheduleIcon);
+ const shortcut=openSlot
+  ?`<button type="button" class="care-schedule-shortcut care-schedule-tile palette-care" data-action="care-schedule">
+   <span class="schedule-orb" aria-hidden="true">${icon}</span><span>${careScheduleTitle}</span></button>`
+  :`<button type="button" class="btn outline small care-schedule-shortcut" data-action="care-schedule">${icon}<span>${careScheduleTitle}</span></button>`;
+ return `<section class="section home-care-panel">
+  <div class="section-head"><h2 class="home-color-heading palette-care"><span aria-hidden="true">💗</span> Cure attive</h2>${openSlot?'':shortcut}</div>
+  <div class="home-care-grid">${active.map(s=>`<div class="care-card-stack">${careCard(s)}<button type="button" class="care-card-link" data-plan="${esc(s.p.id)}" aria-label="Programma ${esc(s.p.name)}">Programma ›</button></div>`).join('')}${openSlot?shortcut:''}</div>
+  <p class="counter-hint">Dosi giornaliere: dalle 02:00 alle 02:00. Riquadro = prossima dose. Tocca una cura per registrarla.</p>
+ </section>`;
+}
+function renderHome(){const t=events.filter(e=>statisticsDay(e)===careDayKey()),m=metrics(t),yesterdayPoops=yesterdayPoopCount(events),due=dueToday(),up=reminders(),active=due.filter(s=>s.started),selected=favoriteCounters();return `<section class="hero" data-sky="${homeSky()}"><div><div class="eyebrow">${esc(profile.greeting??"La mia compagna di avventure")}</div><h1>${esc(profile.name||'Il mio cane')}</h1><p>${esc(dateText(careDayStart()))}</p></div><button style="padding:0;border-radius:50%" data-nav="settings" aria-label="Profilo">${avatar()}</button>${homeCompanion(m,due,up)}</section>${homeProgress(m,due)}<section class="section home-routine"><div class="section-head"><h2 class="home-color-heading palette-home"><span aria-hidden="true">🐾</span> Oggi, in breve</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Personalizza contatori">Personalizza</button><button class="btn outline small" data-nav="stats">Statistiche</button></div></div><div class="daily-counters ${selected.length===5?'paw-menu':''}" style="--daily-count:${Math.max(1,selected.length)}">${selected.map(k=>quickMetric(k,C[k].icon,m[counterKeys[k]],counterLabels[k],yesterdayPoops,m.probablePoops)).join('')}${selected.length===5?pawPrint(selected.map(k=>dailyRoutineState(k,m[counterKeys[k]],yesterdayPoops))):''}</div>${routineTapGuide(selected)}</section>${homeCarePanel(active)}<section class="section"><div class="section-head"><h2 class="home-color-heading palette-stats"><span aria-hidden="true">⭐</span> Preferiti</h2><div class="section-actions"><button class="btn outline small" data-action="favorites">Modifica</button><button class="btn outline small" data-action="choose">Tutti gli eventi</button></div></div><div class="quick home-favorites">${favoriteIconGroups()}</div>${favorites().length?'':'<p class="muted">Seleziona gli eventi preferiti con Modifica.</p>'}</section>${homeAccordion(due,up,!active.length)}<div class="footer-note">Gli aloni indicano i tuoi riferimenti di routine, non una valutazione della salute. I contatori mostrano soltanto ciò che hai registrato, non necessariamente tutte le attività svolte.</div>`;}
 function inRange(e,f,t){const k=dayKey(new Date(e.at));return (!f||k>=f)&&(!t||k<=t);}
 function statisticsDay(e){const at=Date.parse(e.at);if(!Number.isFinite(at))return '';return (['walk','poop','pee','snack','meal'].includes(e.type)||isDoseEvent(e))?careDayKey(at):dayKey(new Date(at));}
 function statsInRange(e,f,t){const k=statisticsDay(e);return !!k&&(!f||k>=f)&&(!t||k<=t);}
