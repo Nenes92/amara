@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Filtri illustrati e guida alla giornata
+- Il Diario usa una griglia di categorie illustrate, con il periodo in un riquadro a scomparsa. L’album usa le stesse scelte visive per foto, video e ricordi.
+- Dalla Home il pulsante Giornata apre una spiegazione del cambio alle 02:00 con un esempio.
+- File: `index.html`, `sw.js` (cache v94). Verifica su dispositivo aperta in TODO.md.
+
 ## 2026-12-04 — Grafico unico delle spese e scorciatoie
 - Un solo indicatore Spese con un simbolo per registrazione. Il peso compare sulle crocchette; le spese senza prezzo sono a zero sul grafico e permettono di compilare il prezzo.
 - Le icone dei progressi aprono i grafici corrispondenti. Ogni cura attiva ha un collegamento al proprio programma.
