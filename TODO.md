@@ -9,12 +9,12 @@ Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono a
 - [ ] Diario: aloni e icone delle macrocategorie, ricerca, periodo e cronologia sfalsata con fumetti negli storici.
 - [ ] Filtri illustrati del Diario e dell’album e fumetto sulla giornata 02:00–02:00.
 - [ ] Grafico unico Spese: simboli e peso leggibili, inserimento del prezzo mancante, scorciatoie dalla Home a statistiche e programmi di cura.
-- [ ] Selettore delle statistiche con e senza distanze registrate e controlli Mostra più / Mostra meno dello Storico salute dopo le prime otto voci.
+- [ ] Selettore delle statistiche con e senza distanze registrate e controlli Mostra altri / Mostra meno dello Storico salute dopo le prime otto voci.
 - [ ] Registrazione guidata nei due temi: gioco, pasto, acquisto, modifica di un evento già salvato e condivisione di allegati.
 - [ ] Crocchette e acquisti: leggibilità di ultimo acquisto e stima affiancati nei due temi, simbolo GG e aggiornamento dopo modifica del peso o registrazione della fine scorta.
 - [ ] Fumetto eventi: posizione su schermi stretti, cambio evento, scorrimento, chiusura e apertura della scheda completa.
 - [ ] Intestazioni illustrate e barra di navigazione delle sei sezioni in tema chiaro e scuro, anche su schermi stretti.
-- [ ] Cure e Home: verificare su dispositivo reale leggibilità delle icone ingrandite nei polpastrelli, ripristino della selezione alla riapertura, fumetti dei contatori, anteprime da 10 e 8 voci e aggiornamento PWA a v118.
+- [ ] Cure e Home: verificare su dispositivo reale leggibilità delle icone ingrandite nei polpastrelli, ripristino della selezione alla riapertura, fumetti dei contatori, anteprime da 10 e 8 voci e aggiornamento PWA a v119.
 - [ ] Schede in sovrimpressione: controllare Alimentazione e Crocchette e acquisti nei due temi, compresi colori dei fumetti, scia senza riquadri dei pasti con aggiunte, date, apertura dei pasti e modifica degli acquisti.
 - [ ] Verificare su schermi stretti il riquadro filtri del Diario, le schede di Cure e Profilo, il periodo selezionato in Statistiche e il pulsante di Ricordi.
 - [ ] Home: zampa con polpastrelli interattivi, Snack inclinato e contorni colorati, tessere compatte, posizione flessibile ed evidenziazione di Prossime scadenze, testo centrato nella nuvoletta di Amara, mini progresso, guida ai tocchi e aggiornamento della scia di Ultimi eventi dal diario dopo una registrazione e leggibilità del suo sfondo sui dispositivi reali, nei due temi e con movimento ridotto.

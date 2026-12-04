@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-04 — Croccantini a osso e cronologie più leggere
+- Lo sfondo di Ultimi eventi dal diario usa piccoli croccantini a forma di osso. Le anteprime delle cronologie condividono il comando centrato «+ Mostra altri», con due filetti ai lati, e «Mostra meno» quando sono aperte.
+- File: `index.html`, `sw.js` (cache v119). Verificati in Chromium il motivo, i due temi, il comando con tocco e tastiera e lo Storico salute.
+
 ## 2026-12-04 — Sfondo leggero per Ultimi eventi dal diario
 - In Home la sezione è più distante dai Preferiti. Titolo e cronologia condividono un fondo tenue con croccantini sparsi, in tema chiaro e scuro.
 - File: `index.html`, `sw.js` (cache v118). Verificati in Chromium il layout a 320, 390 e 960 px, il motivo di sfondo, la serpentina e il fumetto degli eventi.
