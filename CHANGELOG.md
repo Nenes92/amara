@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-04 — Inserimenti a fumetto
+- Salute e sintomi apre il fumetto «Che cosa hai notato?» dal cuore. I campi si aprono al tocco, mostrano il valore confermato e le tendine diventano pulsanti affiancati.
+- Gli inserimenti compatti si applicano anche a programmi di cura, profilo, accesso, ricerca e filtri. I dialoghi di registrazione sono più stretti.
+- File: `index.html`, `sw.js` (cache v100). Verificati in Chromium registrazione, configurazione iniziale, salvataggio e modifica salute, annullamento, acquisti, date delle statistiche e programmi di cura. Verifica sui dispositivi in TODO.md.
+
 ## 2026-12-04 — Cronologia a serpentina e nuvolette
 - Le righe si alternano con più slancio, mostrano icona, titolo e orario ravvicinato. La descrizione resta nel dettaglio.
 - Il fumetto si ancora sopra l’evento e passa sotto vicino al bordo superiore. La voce selezionata resta ferma.

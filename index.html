@@ -963,6 +963,44 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
 .event-timeline [data-event-art="dose"],.event-timeline [data-event-art="parasite"],.event-timeline [data-event-art="health"]{--timeline-ink:#813b57;--timeline-dark:#f1b9cc}
 .event-timeline [data-event-art="memory"],.event-timeline [data-event-art="purchase"],.event-timeline [data-event-art="groom"]{--timeline-ink:#624583;--timeline-dark:#e0c6f5}
 :root[data-theme="dark"] .timeline-event-title{color:var(--timeline-dark,var(--ink))}
+
+/* Folded prompts and small message bubbles for editing values. */
+.entry-original[hidden],.entry-field:has(>.entry-original>label[hidden]){display:none!important}
+.entry-field{min-width:0;align-self:start;position:relative}
+.entry-field-trigger{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:5px 8px;text-align:left;border:1px solid transparent;border-radius:17px;background:color-mix(in srgb,var(--soft) 42%,transparent);color:var(--ink);cursor:pointer}
+.entry-field-trigger:hover,.entry-field-trigger[aria-expanded=true]{border-color:var(--line);background:var(--soft)}
+.entry-field-icon{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:12px;background:var(--paper);color:var(--accent)}
+.entry-field-icon svg{width:26px;height:26px}
+.entry-field-copy{min-width:0;flex:1}
+.entry-field-copy strong,.entry-field-value{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.entry-field-copy strong{font-size:.87rem;font-weight:650}
+.entry-field-value{color:var(--muted);font-size:.77rem}
+.entry-field-value:empty{display:none}
+.entry-field-plus{flex:none;color:var(--accent);font-size:1.13rem}
+.entry-field-trigger[aria-expanded=true] .entry-field-plus{transform:rotate(45deg)}
+.entry-health .entry-field-trigger{background:color-mix(in srgb,var(--pink) 72%,var(--paper));padding:7px 10px}
+.entry-edit-bubble{position:relative;width:min(100%,310px);margin:9px 0 5px;padding:10px;border:1px solid var(--line);border-radius:8px 19px 19px 19px;background:var(--paper);box-shadow:0 6px 16px #0002;transform-origin:20px 0;animation:entry-bubble-in .19s ease-out both}
+.entry-edit-bubble:before{content:"";position:absolute;top:-5px;left:17px;width:8px;height:8px;transform:rotate(45deg);background:var(--paper);border:solid var(--line);border-width:1px 0 0 1px}
+.entry-edit-bubble input,.entry-edit-bubble textarea{display:block;width:100%;min-width:0;max-width:100%;font-size:16px}
+.entry-edit-bubble textarea{min-height:75px;resize:vertical}
+.entry-edit-bubble.entry-bubble-closing{position:absolute;z-index:2;pointer-events:none;animation:entry-bubble-out .14s ease-in both}
+.entry-bubble-actions{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-top:8px}
+.entry-choice-caption{display:block;margin:2px 0 5px;color:var(--muted);font-size:.8rem}
+.entry-answer-row{display:flex;flex-wrap:wrap;gap:5px}
+.entry-answer-row .entry-choice{font-size:.79rem;min-height:34px;padding:4px 9px;border-radius:999px}
+.entry-answer-row .entry-choice[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--ink);font-weight:700}
+.dialog:has(.event-entry,#planForm,#profileForm,#accountPasswordForm){width:min(410px,calc(100vw - 32px))}
+.event-entry .entry-options{border-color:transparent;margin-top:5px}
+.event-entry .entry-options summary{display:inline-block;background:var(--soft);border-radius:999px;padding:5px 10px}
+.event-entry .entry-options summary::marker{content:""}
+.event-entry .entry-options summary::-webkit-details-marker{display:none}
+.event-entry .entry-options[open]>summary{margin-bottom:6px}
+.event-entry .entry-date>.entry-field{margin:0 9px 9px}
+.history-search>.entry-field{margin-top:5px}
+#authForm .entry-field,#onboardForm .entry-field,#accountPasswordForm .entry-field{margin-bottom:7px}
+@keyframes entry-bubble-in{from{opacity:0;transform:translateY(-5px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes entry-bubble-out{to{opacity:0;transform:translateY(-5px) scale(.95)}}
+@media(prefers-reduced-motion:reduce){.entry-edit-bubble,.entry-edit-bubble.entry-bubble-closing{animation:none}}
 </style></head><body><div class="shell"><header><div class="brand"><div class="brand-mark">🐾</div><div><b id="brandName">Il suo diario</b><small>Una vita da ricordare</small></div></div><div class="header-actions"><button class="btn outline" type="button" id="themeToggle" aria-label="Cambia tema">☾</button><button class="btn outline" id="settingsTop" data-nav="settings" aria-label="Impostazioni">⚙</button><button class="btn" id="addTop">＋ Registra</button></div></header><nav class="nav" id="nav" aria-label="Navigazione"></nav><main id="main"><div class="empty">Apertura del diario…</div></main></div><div class="modal" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="closeModal" aria-label="Chiudi">×</button></div><div id="dialogBody"></div></div></div><div class="toast" id="toast" hidden role="status"></div>
 <script>
 'use strict';
@@ -2814,6 +2852,167 @@ function renderSettings(){
  return `<div class="page-title illustrated-page-title palette-settings">${illustratedPageHeading('profile','Impostazioni','Il tuo profilo, il diario e i tuoi dati.')}</div><div class="fold-grid settings-fold-grid" aria-label="Impostazioni del diario">${homePanel('profile',settingsArt('profile'),'Profilo del cane',profile.name||'Personalizza il diario',profileBody,'settings','nature')}${homePanel('account',settingsArt('account'),'Account','Accesso e password',accountBody,'settings','violet')}${homePanel('backup',settingsArt('backup'),'Backup e cambio telefono',autoBackupConfig?'Backup automatico configurato':'Salva e ripristina il diario',backupStorageCard(),'settings','food')}${homePanel('storage',settingsArt('storage'),'Conservazione dei dati',storageProtection==='granted'?'Archivio protetto':'Protezione locale',storageSafetyCard(),'settings','nature')}${homePanel('share',settingsArt('share'),'Condividi app','Invita i tuoi amici',shareBody,'settings','recent')}${homePanel('export',settingsArt('export'),'Esporta storico','File CSV per Excel',csvBody,'settings','care')}</div>`;
 }
 function render(){closeEventBubble();hideGraphMini();cancelGraphHold();if(!currentAccount||!db||accountSetup)return;applyScenery();$('#brandName').textContent=profile.name||'Il suo diario';clearUrls(urls);renderNav();$('#main').innerHTML=({home:renderHome,history:renderHistory,care:renderCare,stats:renderStats,gallery:renderGallery,settings:renderSettings}[page]||renderHome)();careRenderDay=careDayKey();careRenderKey=careKey();updateDiaryTitle();refreshFoldModal();updateCareClocks();}
+
+/* Keep the original controls for validation and saving. Edit one value at a time. */
+const entryControlSelector='input:not([type=hidden],[type=file],[type=checkbox],[type=radio],[readonly]),textarea:not([readonly]),select';
+const entryControls=new WeakMap();
+let activeEntry=null,entryBubbleIndex=0;
+const entryIcons={symptom:'💗',severity:'💗',notes:'✍️',note:'✍️',name:'🐾',title:'✏️',cost:'🪙',kg:'⚖️',place:'📍',activity:'🎾',hQ:'🔎'};
+function entryButton(label,className){
+ const button=document.createElement('button');
+ button.type='button';button.className=className;button.textContent=label;
+ return button;
+}
+function entryValue(control){
+ if(!control.value)return '';
+ if(control.type==='password')return '••••••';
+ if(control.type==='date'||control.type==='datetime-local'){
+  const date=new Date(control.type==='date'?control.value+'T12:00':control.value);
+  if(Number.isFinite(date.getTime()))return dateText(date)+(control.type==='datetime-local'?' · '+timeText(date):'');
+ }
+ return control.value;
+}
+function refreshEntry({control,trigger,answers,value}){
+ if(answers){
+  answers.querySelectorAll('button').forEach(button=>{
+   button.setAttribute('aria-pressed',String(button.dataset.value===control.value));
+   button.disabled=control.disabled;
+  });
+  return;
+ }
+ value.textContent=entryValue(control);
+ trigger.disabled=control.disabled;
+}
+function commitEntryChoice(state,value){
+ const {control}=state;
+ if(control.value===value)return;
+ control.value=value;
+ control.dispatchEvent(new Event('input',{bubbles:true}));
+ control.dispatchEvent(new Event('change',{bubbles:true}));
+}
+function closeEntryEditor(save,restoreFocus=true){
+ if(!activeEntry)return true;
+ const state=activeEntry,{control,trigger,panel,draft}=state;
+ if(save&&control.isConnected&&!draft.reportValidity())return false;
+ activeEntry=null;trigger.setAttribute('aria-expanded','false');
+ draft.disabled=true;panel.inert=true;panel.removeAttribute('id');panel.classList.add('entry-bubble-closing');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)panel.remove();
+ else setTimeout(()=>panel.remove(),145);
+ if(save&&control.isConnected){commitEntryChoice(state,draft.value);refreshEntry(state);}
+ if(restoreFocus&&trigger.isConnected)trigger.focus({preventScroll:true});
+ return true;
+}
+function openEntryEditor(state){
+ if(activeEntry?.control===state.control)return;
+ if(!closeEntryEditor(true,false)||!state.control.isConnected)return;
+ const {control,trigger,card,label}=state;
+ const panel=document.createElement('div'),draft=control.cloneNode(false);
+ panel.id=trigger.getAttribute('aria-controls');panel.className='entry-edit-bubble';
+ panel.setAttribute('role','group');panel.setAttribute('aria-label',label);
+ draft.removeAttribute('name');draft.removeAttribute('id');draft.removeAttribute('autofocus');
+ draft.setAttribute('aria-label',label);draft.value=control.value;
+ const done=entryButton('Fatto','btn small'),cancel=entryButton('Annulla','btn outline small');
+ const actions=document.createElement('div');actions.className='entry-bubble-actions';
+ actions.append(cancel,done);panel.append(draft,actions);card.append(panel);
+ trigger.setAttribute('aria-expanded','true');activeEntry={...state,panel,draft};
+ done.onclick=()=>closeEntryEditor(true);cancel.onclick=()=>closeEntryEditor(false);
+ draft.addEventListener('keydown',event=>{
+  if(event.key!=='Enter'||draft.tagName==='TEXTAREA'||event.isComposing)return;
+  event.preventDefault();closeEntryEditor(true);
+ });
+ draft.focus();
+}
+function compactEntryControls(root){
+ for(const control of root.querySelectorAll(entryControlSelector)){
+  if(control.closest('.entry-edit-bubble,[hidden].hidden-input')||entryControls.has(control))continue;
+  const oldLabel=control.closest('label');
+  const label=control.getAttribute('aria-label')||[...(oldLabel?.childNodes||[])]
+   .filter(node=>node!==control).map(node=>node.textContent).join('').trim()||'Aggiungi';
+  const original=oldLabel||control;
+  const card=document.createElement('div'),source=document.createElement('div');
+  card.className='entry-field';source.className='entry-original';source.hidden=true;
+  if(oldLabel?.classList.contains('full'))card.classList.add('full');
+  original.before(card);card.append(source);source.append(original);
+  const state={control,card,label};
+  entryControls.set(control,state);
+  if(control.tagName==='SELECT'){
+   const caption=document.createElement('span'),answers=document.createElement('div');
+   caption.className='entry-choice-caption';caption.textContent=label;
+   answers.className='entry-answer-row';answers.setAttribute('role','group');answers.setAttribute('aria-label',label);
+   state.answers=answers;
+   for(const option of control.options){
+    const button=entryButton(option.label,'entry-choice');button.dataset.value=option.value;
+    button.onclick=()=>{if(closeEntryEditor(true,false)&&control.isConnected){commitEntryChoice(state,option.value);refreshEntry(state);}};
+    answers.append(button);
+   }
+   card.append(caption,answers);
+  }else{
+   const question=control.name==='symptom'&&control.form?.id==='eventForm';
+   state.label=question?'Che cosa hai notato?':label;
+   const trigger=entryButton('','entry-field-trigger'),icon=document.createElement('span');
+   const copy=document.createElement('span'),title=document.createElement('strong'),value=document.createElement('small');
+   icon.className='entry-field-icon';icon.setAttribute('aria-hidden','true');
+   icon.textContent=entryIcons[control.id||control.name]||
+    (control.type.includes('date')?'📅':control.type==='time'?'🕒':control.type==='password'?'🔒':control.type==='email'?'✉️':'✎');
+   title.textContent=state.label;value.className='entry-field-value';
+   const plus=document.createElement('span');plus.className='entry-field-plus';plus.textContent='+';plus.setAttribute('aria-hidden','true');
+   copy.className='entry-field-copy';copy.append(title,value);trigger.append(icon,copy,plus);
+   trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','entryBubble'+(++entryBubbleIndex));
+   Object.assign(state,{trigger,value});trigger.onclick=()=>activeEntry?.control===control?closeEntryEditor(true):openEntryEditor(state);
+   if(question){
+    card.classList.add('entry-health','full');
+    const guide=control.form.querySelector('.entry-guide');
+    if(guide){icon.innerHTML=guide.firstElementChild.innerHTML;guide.remove();}
+   }
+   card.append(trigger);
+  }
+  refreshEntry(state);
+ }
+}
+function refreshEntryControls(root){
+ for(const control of root.querySelectorAll(entryControlSelector)){
+  const state=entryControls.get(control);
+  if(state)refreshEntry(state);
+ }
+}
+const entryRoots=[$('#main'),$('#dialogBody')];
+const entryObserver=new MutationObserver(records=>{
+ if(activeEntry&&!activeEntry.control.isConnected)closeEntryEditor(false,false);
+ for(const root of entryRoots){
+  if(records.some(record=>root.contains(record.target)&&[...record.addedNodes].some(node=>
+   node.nodeType===1&&!node.closest('.entry-field')&&(node.matches(entryControlSelector)||node.querySelector(entryControlSelector)))))
+   compactEntryControls(root);
+ }
+});
+for(const root of entryRoots){
+ entryObserver.observe(root,{childList:true,subtree:true});
+ for(const type of ['input','change'])root.addEventListener(type,event=>{
+  if(entryControls.has(event.target))refreshEntryControls(root);
+ });
+}
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&activeEntry?.control.isConnected){
+  event.preventDefault();event.stopImmediatePropagation();closeEntryEditor(false);
+ }
+},true);
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(activeEntry?.control.form&&button?.type==='submit'&&button.form===activeEntry.control.form&&!closeEntryEditor(true,false)){
+  event.preventDefault();event.stopImmediatePropagation();
+ }
+},true);
+let invalidEntryPending=false;
+document.addEventListener('invalid',event=>{
+ const state=entryControls.get(event.target);
+ if(!state?.trigger)return;
+ event.preventDefault();
+ if(invalidEntryPending)return;
+ invalidEntryPending=true;
+ for(let node=state.card.parentElement;node;node=node.parentElement){if(node.tagName==='DETAILS')node.open=true;}
+ openEntryEditor(state);activeEntry?.draft.reportValidity();
+ queueMicrotask(()=>{invalidEntryPending=false;});
+},true);
+
 function field([k,label,type],value){const val=value??(type==='count1'?1:type==='certainty'?'Certa':'');let input;if(choices[type])input=`<select name="${k}"><option value="">Non indicato</option>${choices[type].map(v=>`<option value="${esc(v)}" ${val===v?'selected':''}>${esc(type==='certainty'?poopCertaintyText(v):v)}</option>`).join('')}</select>`;else if(['number','decimal','count','count1'].includes(type))input=`<input name="${k}" type="number" min="${type==='count1'?1:0}" step="${type==='decimal'?'0.01':'1'}" value="${esc(val)}" placeholder="${type==='count'?'Non registrato':''}">`;else input=`<input name="${k}" type="${type==='date'?'date':'text'}" value="${esc(val)}">`;return `<label>${esc(label)}${input}</label>`;}
 function choose(){modal('Tutti gli eventi',`<div class="all-events-top"><p class="muted">Scegli cosa registrare, per tematica.</p><button class="btn outline small" data-action="favorites">Preferiti</button></div>${themedShortcuts()}`);}
 
@@ -2892,7 +3091,7 @@ function bindGameSuggestions(form){
  if(!buttons.length)return;
  const sync=()=>buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.gameChoice===activity.value)));
  activity.addEventListener('input',sync);
- buttons.forEach(button=>button.addEventListener('click',()=>{activity.value=button.dataset.gameChoice;sync();}));
+ buttons.forEach(button=>button.addEventListener('click',()=>{activity.value=button.dataset.gameChoice;activity.dispatchEvent(new Event('input',{bubbles:true}));}));
 }
 function editEvent(type,e=null,link=null,shared=null){const c=C[type];if(!c)return;mediaDraft=[...(e?.media||[]),...(shared?.media||[])];formPlanLink=link||(e?.planId?{id:e.planId,at:e.scheduledAt}:null);const data=type==='meal'?{foodType:'Crocchette',product:'Crocchette',...(e?.data||{})}:e?.data||{};modal((e?'Modifica · ':'Nuovo · ')+c.label,eventEntryBody(type,e,data,shared));const entryForm=$('#eventForm');
  if(type==='training')bindGameSuggestions(entryForm);
@@ -2989,8 +3188,8 @@ function viewMedia(id,i,scope='event'){
  <div class="form-actions"><button class="btn outline" data-event="${esc(id)}">Apri evento</button><button class="btn" data-download="${esc(id)}" data-index="${i}">Scarica allegato</button></div>`,true);
  const state={scope,items,pos,id,index:i,mediaId:m.id};mediaViewer=state;
  const viewer=$('#dialogBody .viewer'),media=viewer.querySelector('img,video');media.src=objectURL(m.blob,true);
- const form=$('#mediaDateForm'),edit=$('#editMediaDate');edit.onclick=()=>{form.hidden=false;edit.hidden=true;form.elements.date.focus();};
- $('#cancelMediaDate').onclick=()=>{form.hidden=true;edit.hidden=false;form.elements.date.value=date;edit.focus();};
+ const form=$('#mediaDateForm'),edit=$('#editMediaDate');edit.onclick=()=>{form.hidden=false;edit.hidden=true;openEntryEditor(entryControls.get(form.elements.date));};
+ $('#cancelMediaDate').onclick=()=>{if(activeEntry?.control===form.elements.date)closeEntryEditor(false,false);form.hidden=true;edit.hidden=false;form.elements.date.value=date;refreshEntryControls(form);edit.focus();};
  form.onsubmit=async event=>{
   event.preventDefault();if(state.saving)return;const value=form.elements.date.value;
   if(value&&!validMediaDate(value)){notify('Seleziona una data valida.');return;}

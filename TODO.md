@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] Fumetti di inserimento su Android e iOS con tastiera, foto e video, date nei Ricordi, accesso con compilazione automatica e movimento ridotto. Verificare anche la riapertura offline dopo aggiornamento a v100.
 - [ ] Cronologia a serpentina, orari vicini alle voci e nuvoletta sopra o sotto l’evento senza spostare la riga.
 - [ ] Cronologie: orari e icone vicini alla descrizione, sottotitolo del Diario e separatori giornalieri, settimanali e annuali.
 - [ ] Cronologie senza riquadri, date ai lati, colori nei due temi e simboli di giochi e guinzagli.
