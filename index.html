@@ -958,6 +958,8 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
 .timeline-event-title{display:flex;align-items:center;justify-content:center;gap:5px;line-height:1.25;color:var(--timeline-ink,var(--ink))}
 .timeline-event-title .event-icon{width:24px;height:24px;background:transparent}
 .timeline-event-title .event-icon svg{max-width:23px;max-height:23px}
+.timeline-event-title .event-icon.meal-with-extras{display:inline-flex;flex:none;width:auto;gap:2px}
+.meal-with-extras .meal-extra-icon{font-size:13px;line-height:1}
 .event-timeline [data-event-art="walk"],.event-timeline [data-event-art="leash"]{--timeline-ink:#365f40;--timeline-dark:#bce4b5}
 .event-timeline [data-event-art="meal"],.event-timeline [data-event-art="kibble"],.event-timeline [data-event-art="snack"],.event-timeline [data-event-art="poop"]{--timeline-ink:#79501e;--timeline-dark:#efc899}
 .event-timeline [data-event-art="pee"],.event-timeline [data-event-art="training"]{--timeline-ink:#2c6268;--timeline-dark:#a8e1de}
@@ -1434,7 +1436,9 @@ function eventTitle(e){return e.title||e.data?.product||e.data?.activity||e.data
 function summary(e){const d=e.data||{};switch(e.type){case'walk':return [d.distance?`${d.distance} km`:'',d.place,d.poop!==''&&d.poop!==undefined?`${num(d.poop)} cacche`:'',d.pee!==''&&d.pee!==undefined?`${num(d.pee)} pipì`:''].filter(Boolean).join(' · ');case'poop':return `${d.count||1}${isProbablePoop(e)?' · Non sono sicuro':''} · ${d.stool||'Consistenza non registrata'}`;case'pee':return `${d.count||1} pipì${d.quality?' · '+d.quality:''}`;case'meal':return [mealOptions[mealKind(e)]?.label||'Alimento non indicato',...extrasLabels(e),d.grams?d.grams+' g':'',d.meal,d.appetite].filter(Boolean).join(' · ');case'dose':case'snack':return [d.quantity,d.grams?d.grams+' g':'',d.reaction].filter(Boolean).join(' · ');case'purchase':{const kg=purchasedKg(d),price=kg>0&&hasPrice(d)?money(num(d.cost)/kg)+'/kg':'';return [d.kind,d.quantity,kg?formatKg(kg):'',d.cost!==''&&d.cost!==undefined?money(d.cost):'',price].filter(Boolean).join(' · ');}case'groom':return [d.activity,d.product,hasPrice(d)?money(d.cost):''].filter(Boolean).join(' · ');case'weight':return d.kg?d.kg+' kg':'';default:return [d.reason,d.result,d.followup?'Prossimo: '+d.followup:'',d.place,d.severity,d.duration?d.duration+' min':''].filter(Boolean).join(' · ');}}
 function eventRow(e,timeline=false,showDate=true,scentOffset=null){
  const c=C[e.type]||C.memory,photo=!timeline&&e.media?.find(x=>x.kind==='image');
- const icon=`<span class="event-icon" aria-hidden="true">${eventIllustration(e)}</span>`;
+ const additions=timeline&&e.type==='meal'&&mealKind(e)==='kibble'?extrasOf(e):[];
+ const iconLabel=additions.length?`role="img" aria-label="${esc('Con '+additions.map(key=>mealExtras[key].label).join(', '))}"`:'aria-hidden="true"';
+ const icon=`<span class="event-icon${additions.length?' meal-with-extras':''}" ${iconLabel}>${eventIllustration(e)}${additions.map(key=>`<span class="meal-extra-icon" aria-hidden="true">${mealExtras[key].icon}</span>`).join('')}</span>`;
  const thumb=photo?`<img class="thumb" alt="" src="${objectURL(photo.blob)}">`:'';
  const title=`<b>${esc(eventTitle(e))}</b>`;
  const art=e.type==='purchase'?expenseArtType(e):e.type;

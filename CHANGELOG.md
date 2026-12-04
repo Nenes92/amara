@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-04 — Icone delle aggiunte nel Diario
+- Nelle cronologie ogni pasto di crocchette con aggiunte affianca al simbolo delle crocchette quello di ciascuna aggiunta registrata. Le etichette delle aggiunte sono leggibili anche con un lettore di schermo.
+- File: `index.html`, `sw.js` (cache v109). Verificati in Chromium pasti semplici e pasti con una, due e tre aggiunte, filtri, apertura del fumetto e installazione cache a 320, 390 e 960 px.
+
 ## 2026-12-04 — Scia del Diario, pasti leggeri e colori nei fumetti
 - I primi tornanti del Diario riprendono il tracciato dello schizzo. Le curve possono rientrare e tornare verso lo stesso lato, oppure attraversare la schermata. Le voci brevi si spingono più ai bordi.
 - Ultimi pasti con aggiunte mantiene la scia e il tocco per il dettaglio, con righe senza riquadro di sfondo. I fumetti dei contatori usano colori distinti in entrambi i temi e mettono in risalto le quantità.
