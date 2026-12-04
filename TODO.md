@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] Controllare le applicazioni antiparassitarie del profilo locale in Diario, Cure e Statistiche, oltre al titolo scorrevole e ai nuovi filtri del Diario.
 - [ ] Diario: aloni e icone delle macrocategorie, ricerca, periodo e cronologia sfalsata con fumetti negli storici.
 - [ ] Filtri illustrati del Diario e dell’album e fumetto sulla giornata 02:00–02:00.
 - [ ] Grafico unico Spese: simboli e peso leggibili, inserimento del prezzo mancante, scorciatoie dalla Home a statistiche e programmi di cura.

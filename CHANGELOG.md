@@ -1,4 +1,10 @@
 # Registro modifiche
+## 2026-12-04 — Ritocchi alle cronologie e alle categorie
+- Gli elenchi per data sono centrati e sfalsati, con date alternate. Il titolo del Diario segue il filtro attivo. L’icona Passeggiate e bisogni combina zampa, cacca e goccia.
+- Acquisti separa crocchette e altri articoli. Alimentazione separa pasti di sole crocchette e pasti con aggiunte. Terapie e prevenzione è distinta da Salute e benessere.
+- Il filtro Antiparassitario riconosce le applicazioni salvate come eventi dedicati o somministrazioni di un programma antiparassitario. Le registrazioni dedicate entrano anche nelle statistiche di somministrazione.
+- File: `index.html`, `sw.js` (cache v96). Verifica su dispositivo aperta in TODO.md.
+
 ## 2026-12-04 — Diario per macrocategorie e cronologia
 - Icone tematiche sempre visibili con aloni distinti e doppia icona per passeggiate e bisogni. Ricerca e periodo sono comandi compatti.
 - Tutti gli eventi sono mostrati in ordine di data all’apertura. La selezione aggiorna la cronologia sotto le icone, con separatori e righe sfalsate, riutilizzate negli altri storici per data.

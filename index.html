@@ -925,15 +925,27 @@ article.event.event-bubble-source{
 .history-list-heading h2{font-size:17px}
 .history-list-heading span{color:var(--muted);font-size:11px;white-space:nowrap}
 .event-timeline{max-width:560px;margin:0 auto}
-.event-timeline .group-day{display:flex;align-items:center;gap:7px;margin:12px 0 5px;font-size:11px}
+.event-timeline .group-day{display:flex;align-items:center;gap:7px;width:90%;margin:12px auto 5px;font-size:11px;line-height:1.35}
+.timeline-day:nth-child(even) .group-day{flex-direction:row-reverse}
 .event-timeline .group-day::after{content:"";flex:1;height:1px;background:var(--line)}
-.event-timeline .event,.dialog[data-panel-scope] .story-details .event-timeline .event{width:91%;margin:0 auto 5px;padding:6px 8px;align-items:center;border-radius:12px;background:color-mix(in srgb,var(--paper) 73%,var(--soft));font-size:13px}
-.event-timeline .event:nth-of-type(3n+1),.dialog[data-panel-scope] .story-details .event-timeline .event:nth-of-type(3n+1){margin-left:1%}
-.event-timeline .event:nth-of-type(3n+2),.dialog[data-panel-scope] .story-details .event-timeline .event:nth-of-type(3n+2){margin-right:1%}
+.event-timeline .event,.dialog[data-panel-scope] .story-details .event-timeline .event{position:relative;width:min(86%,440px);margin:0 auto 5px;padding:6px 8px;align-items:center;border-radius:12px;background:color-mix(in srgb,var(--paper) 73%,var(--soft));font-size:13px}
+.event-timeline .event:nth-of-type(3n+1),.dialog[data-panel-scope] .story-details .event-timeline .event:nth-of-type(3n+1){inset-inline-start:-6px}
+.event-timeline .event:nth-of-type(3n+2),.dialog[data-panel-scope] .story-details .event-timeline .event:nth-of-type(3n+2){inset-inline-start:6px}
 .event-timeline .event .event-icon{width:30px;height:30px;border-radius:9px}
 .event-timeline .event .event-icon svg{max-width:25px;max-height:25px}
 .event-timeline .event-body p,.event-timeline .event time{font-size:11px}
 .event-timeline .event:not(.event-bubble-source) .event-body p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+
+.history-needs{position:relative;display:grid;place-items:center;width:25px;height:29px;margin-top:8px}
+.history-theme-routine .history-needs svg{width:24px;height:24px}
+.history-theme-routine .history-needs svg+svg{position:absolute;right:-5px;bottom:-1px;width:11px;height:13px;margin:0}
+.diary-page-heading{flex:1 1 0}
+#diaryTitle{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+#diaryTitle>span{display:inline-block}
+#diaryTitle.diary-title-scroll>span{animation:diary-title-slide 9s ease-in-out infinite alternate}
+@keyframes diary-title-slide{0%,20%{transform:translateX(0)}80%,100%{transform:translateX(var(--diary-title-overflow,0px))}}
+@media(prefers-reduced-motion:reduce){#diaryTitle{white-space:normal}#diaryTitle.diary-title-scroll>span{animation:none}}
+.event-timeline .event.event-bubble-source,.dialog[data-panel-scope] .story-details .event-timeline .event.event-bubble-source{margin-inline:0 auto;inset-inline-start:0}
 </style></head><body><div class="shell"><header><div class="brand"><div class="brand-mark">🐾</div><div><b id="brandName">Il suo diario</b><small>Una vita da ricordare</small></div></div><div class="header-actions"><button class="btn outline" type="button" id="themeToggle" aria-label="Cambia tema">☾</button><button class="btn outline" id="settingsTop" data-nav="settings" aria-label="Impostazioni">⚙</button><button class="btn" id="addTop">＋ Registra</button></div></header><nav class="nav" id="nav" aria-label="Navigazione"></nav><main id="main"><div class="empty">Apertura del diario…</div></main></div><div class="modal" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="closeModal" aria-label="Chiudi">×</button></div><div id="dialogBody"></div></div></div><div class="toast" id="toast" hidden role="status"></div>
 <script>
 'use strict';
@@ -1206,13 +1218,13 @@ function updatePurchaseFields(){
   if(kibble){const d={bags:f.elements.bags.value,bagKg:f.elements.bagKg.value,cost:f.elements.cost.value},kg=purchasedKg(d);preview.textContent=kg?formatKg(kg)+' totali'+(hasPrice(d)?' · '+money(num(d.cost)/kg)+'/kg':''):'Inserisci numero di sacchi, peso per sacco e prezzo totale.';}
 }
 
-function metrics(list){const m={walks:0,poops:0,probablePoops:0,pees:0,distance:0,meals:0,mealKibble:0,mealWet:0,mealRice:0,mealPasta:0,extraWet:0,extraStarch:0,extraProduce:0,grams:0,snacks:0,doses:0,cost:0,kibbleKg:0,kibbleCost:0,events:list.length,knownPoop:0,knownPee:0};for(const e of list){const d=e.data||{};if(e.type==='walk'){m.walks++;m.distance+=num(d.distance);m.poops+=num(d.poop);m.pees+=num(d.pee);if(d.poop!==''&&d.poop!==undefined)m.knownPoop++;if(d.pee!==''&&d.pee!==undefined)m.knownPee++;}if(e.type==='poop'){m.poops+=num(d.count||1);if(isProbablePoop(e))m.probablePoops+=num(d.count||1);m.knownPoop++;}if(e.type==='pee'){m.pees+=num(d.count||1);m.knownPee++;}if(e.type==='meal'){m.meals++;m.grams+=num(d.grams);const k={kibble:'mealKibble',wet:'mealWet',rice:'mealRice',pasta:'mealPasta'}[mealKind(e)];if(k)m[k]++;for(const extra of extrasOf(e)){const x={wet:'extraWet',starch:'extraStarch',produce:'extraProduce'}[extra];if(x)m[x]++;}}if(e.type==='snack')m.snacks++;if(e.type==='dose')m.doses++;if(['purchase','vet','vaccine','groom'].includes(e.type))m.cost+=num(d.cost);if(isKibble(e)){m.kibbleKg+=purchasedKg(d);if(hasPrice(d))m.kibbleCost+=num(d.cost);}}return m;}
+function metrics(list){const m={walks:0,poops:0,probablePoops:0,pees:0,distance:0,meals:0,mealKibble:0,mealWet:0,mealRice:0,mealPasta:0,extraWet:0,extraStarch:0,extraProduce:0,grams:0,snacks:0,doses:0,cost:0,kibbleKg:0,kibbleCost:0,events:list.length,knownPoop:0,knownPee:0};for(const e of list){const d=e.data||{};if(e.type==='walk'){m.walks++;m.distance+=num(d.distance);m.poops+=num(d.poop);m.pees+=num(d.pee);if(d.poop!==''&&d.poop!==undefined)m.knownPoop++;if(d.pee!==''&&d.pee!==undefined)m.knownPee++;}if(e.type==='poop'){m.poops+=num(d.count||1);if(isProbablePoop(e))m.probablePoops+=num(d.count||1);m.knownPoop++;}if(e.type==='pee'){m.pees+=num(d.count||1);m.knownPee++;}if(e.type==='meal'){m.meals++;m.grams+=num(d.grams);const k={kibble:'mealKibble',wet:'mealWet',rice:'mealRice',pasta:'mealPasta'}[mealKind(e)];if(k)m[k]++;for(const extra of extrasOf(e)){const x={wet:'extraWet',starch:'extraStarch',produce:'extraProduce'}[extra];if(x)m[x]++;}}if(e.type==='snack')m.snacks++;if(isDoseEvent(e))m.doses++;if(['purchase','vet','vaccine','groom'].includes(e.type))m.cost+=num(d.cost);if(isKibble(e)){m.kibbleKg+=purchasedKg(d);if(hasPrice(d))m.kibbleCost+=num(d.cost);}}return m;}
 function metric(i,n,l){return `<div class="card metric"><span class="mi">${i}</span><strong>${esc(n)}</strong><small>${esc(l)}</small></div>`;}
 
 const eventThemes=[
  {name:'Passeggiate e bisogni',icon:'🐾',keys:['walk','pee','poop']},
- {name:'Alimentazione',icon:kibbleIcon(),keys:['meal','snack','kibble']},
- {name:'Cure e prevenzione',icon:'🌸',keys:['dose','parasite','vaccine']},
+ {name:'Alimentazione',icon:kibbleIcon(),keys:['meal','snack']},
+ {name:'Terapie e prevenzione',icon:'🌸',keys:['dose','parasite','vaccine']},
  {name:'Salute e benessere',icon:'🩺',keys:['vet','health','weight','groom']},
  {name:'Acquisti e accessori',icon:'🛍️',keys:['purchase']},
  {name:'Svago e ricordi',icon:'📷',keys:['training','memory']}
@@ -1950,37 +1962,63 @@ function routineTapGuide(selected){
 function updateHomeSky(){const el=document.querySelector('.hero[data-sky]');if(el)el.dataset.sky=homeSky();}
 function renderHome(){const t=events.filter(e=>statisticsDay(e)===careDayKey()),m=metrics(t),yesterdayPoops=yesterdayPoopCount(events),due=dueToday(),up=reminders();return `<section class="hero" data-sky="${homeSky()}"><div><div class="eyebrow">${esc(profile.greeting??"La mia compagna di avventure")}</div><h1>${esc(profile.name||'Il mio cane')}</h1><p>${esc(dateText(careDayStart()))}</p></div><button style="padding:0;border-radius:50%" data-nav="settings" aria-label="Profilo">${avatar()}</button>${homeCompanion(m,due,up)}</section>${homeProgress(m,due)}<section class="section home-routine"><div class="section-head"><h2 class="home-color-heading palette-home"><span aria-hidden="true">🐾</span> Oggi, in breve</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Personalizza contatori">Personalizza</button><button class="btn outline small" data-nav="stats">Statistiche</button></div></div><div class="daily-counters ${favoriteCounters().length===5?'daily-pyramid':''}" style="--daily-count:${Math.max(1,favoriteCounters().length)}">${favoriteCounters().map(k=>quickMetric(k,C[k].icon,m[counterKeys[k]],counterLabels[k],yesterdayPoops,m.probablePoops)).join('')}</div>${routineTapGuide(favoriteCounters())}</section>${due.some(s=>s.started)?`<section class="section home-care-panel"><div class="section-head"><h2 class="home-color-heading palette-care"><span aria-hidden="true">💗</span> Cure attive</h2><button class="btn outline small" data-nav="care">Gestisci</button></div><div class="home-care-grid">${due.filter(s=>s.started).map(s=>`<div class="care-card-stack">${careCard(s)}<button type="button" class="care-card-link" data-plan="${esc(s.p.id)}" aria-label="Programma ${esc(s.p.name)}">Programma ›</button></div>`).join('')}</div><p class="counter-hint">Dosi giornaliere: dalle 02:00 alle 02:00. Riquadro = prossima dose. Tocca una cura per registrarla.</p></section>`:''}<section class="section"><div class="section-head"><h2 class="home-color-heading palette-stats"><span aria-hidden="true">⭐</span> Preferiti</h2><div class="section-actions"><button class="btn outline small" data-action="favorites">Modifica</button><button class="btn outline small" data-action="choose">Tutti gli eventi</button></div></div><div class="quick home-favorites">${favoriteIconGroups()}</div>${favorites().length?'':'<p class="muted">Seleziona gli eventi preferiti con Modifica.</p>'}</section>${homeAccordion(due,up)}<div class="footer-note">Gli aloni indicano i tuoi riferimenti di routine, non una valutazione della salute. I contatori mostrano soltanto ciò che hai registrato, non necessariamente tutte le attività svolte.</div>`;}
 function inRange(e,f,t){const k=dayKey(new Date(e.at));return (!f||k>=f)&&(!t||k<=t);}
-function statisticsDay(e){const at=Date.parse(e.at);if(!Number.isFinite(at))return '';return ['walk','poop','pee','snack','meal','dose'].includes(e.type)?careDayKey(at):dayKey(new Date(at));}
+function statisticsDay(e){const at=Date.parse(e.at);if(!Number.isFinite(at))return '';return (['walk','poop','pee','snack','meal'].includes(e.type)||isDoseEvent(e))?careDayKey(at):dayKey(new Date(at));}
 function statsInRange(e,f,t){const k=statisticsDay(e);return !!k&&(!f||k>=f)&&(!t||k<=t);}
 function refreshStatsRange(){const f=statsFilter;if(!f.range)return;f.to=careDayKey();if(f.range==='all'){const keys=events.map(statisticsDay).filter(Boolean).sort();f.from=keys[0]||f.to;if(f.from>f.to)f.to=f.from;}else f.from=dayKey(dayShift(1-Number(f.range),careDayStart()));}
 function groupEvents(list){
- let last='';
- const rows=list.map(e=>{
-  const k=dayKey(new Date(e.at)),heading=k!==last?`<div class="group-day">${esc(dateText(e.at))}</div>`:'';
-  last=k;return heading+eventRow(e);
- }).join('');
- return '<div class="event-timeline">'+rows+'</div>';
+ const days=new Map();
+ for(const event of list){
+  const key=dayKey(new Date(event.at));
+  if(!days.has(key))days.set(key,[]);
+  days.get(key).push(event);
+ }
+ return '<div class="event-timeline">'+[...days.values()].map(rows=>`<section class="timeline-day"><h3 class="group-day">${esc(dateText(rows[0].at))}</h3>${rows.map(eventRow).join('')}</section>`).join('')+'</div>';
 }
 function activeHistoryTheme(){
  const f=historyFilter;
  return f.theme??(f.type?eventThemes.findIndex(g=>g.keys.includes(f.type)).toString():'');
 }
+
+function historyMatchesCategory(e,f,theme){
+ if(f.kibble)return isKibble(e);
+ if(f.subtype==='supplies')return e.type==='purchase'&&!isKibble(e);
+ if(f.subtype==='plain-meals')return e.type==='meal'&&mealKind(e)==='kibble'&&!extrasOf(e).length;
+ if(f.subtype==='mixed-meals')return e.type==='meal'&&extrasOf(e).length>0;
+ if(f.type==='parasite')return isAntiparasiteEvent(e);
+ if(f.type==='dose')return e.type==='dose'&&!isAntiparasiteEvent(e);
+ return (!f.type||e.type===f.type)&&(!theme||theme.keys.includes(e.type));
+}
+function diaryHeadingText(){
+ const f=historyFilter;
+ if(f.kibble)return 'Acquisti di crocchette';
+ if(f.subtype==='supplies')return 'Accessori e altri acquisti';
+ if(f.subtype==='plain-meals')return 'Pasti di sole crocchette';
+ if(f.subtype==='mixed-meals')return 'Pasti con aggiunte';
+ return f.type==='dose'?'Terapie':C[f.type]?.label||eventThemes[activeHistoryTheme()||'all']?.name||'Il suo diario';
+}
+function updateDiaryTitle(){
+ const title=$('#diaryTitle');if(!title)return;
+ const label=title.firstElementChild,value=diaryHeadingText();
+ if(label.textContent!==value)label.textContent=value;
+ const overflow=Math.max(0,label.scrollWidth-title.clientWidth);
+ title.style.setProperty('--diary-title-overflow',(-overflow)+'px');
+ title.classList.toggle('diary-title-scroll',overflow>1);
+}
+window.addEventListener('resize',updateDiaryTitle);
 function historyList(){
  const f=historyFilter,q=f.q.toLowerCase(),theme=eventThemes[activeHistoryTheme()||'all'];
- const list=events.filter(e=>(!f.kibble||isKibble(e))&&(!f.type||e.type===f.type)
-  &&(!theme||theme.keys.includes(e.type)||theme.keys.includes('kibble')&&isKibble(e))
+ const list=events.filter(e=>historyMatchesCategory(e,f,theme)
   &&(f.routineDay?statsInRange(e,f.from,f.to):inRange(e,f.from,f.to))
   &&(!q||[eventTitle(e),e.notes,C[e.type]?.label,...Object.values(e.data||{})].join(' ').toLowerCase().includes(q)))
   .sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
- const title=f.kibble?'Crocchette':C[f.type]?.label||theme?.name||'Tutti gli eventi';
- return `<div class="history-list-heading"><h2>${esc(title)}</h2><span>${list.length} ${list.length===1?'evento':'eventi'}</span></div>
+ return `<div class="history-list-heading"><h2>Cronologia</h2><span>${list.length} ${list.length===1?'evento':'eventi'}</span></div>
  ${list.length?groupEvents(list):empty('Nessun evento corrisponde ai filtri.','📖')}`;
 }
 function illustratedPageHeading(icon,title,description){
  return `<div class="illustrated-page-heading"><span class="page-emblem" aria-hidden="true">${cuteEventArt(icon)}</span><div><h1>${esc(title)}</h1>${description?`<p>${esc(description)}</p>`:''}</div></div>`;
 }
 
-const historyIconLabels={walk:'Passeggiata',poop:'Cacca',pee:'Pipì',meal:'Pasto',snack:'Snack',dose:'Cura',vet:'Veterinario',vaccine:'Vaccino',parasite:'Antiparassitario',purchase:'Acquisto',health:'Salute',weight:'Peso',training:'Gioco',groom:'Igiene',memory:'Ricordo'};
+const historyIconLabels={walk:'Passeggiata',poop:'Cacca',pee:'Pipì',meal:'Pasto',snack:'Snack',dose:'Terapie',vet:'Veterinario',vaccine:'Vaccino',parasite:'Antiparassitario',purchase:'Acquisto',health:'Salute',weight:'Peso',training:'Gioco',groom:'Igiene',memory:'Ricordo'};
 const galleryIconFilters=[['all','Tutti','book'],['image','Foto','memory'],['video','Video','🎬'],['memories','Ricordi','profile']];
 function illustratedFilterChoices(options,selected,kind,label){
  return `<div class="illustrated-filters filter-${kind}" role="group" aria-label="${esc(label)}">${options.map(([value,name,icon,full])=>`<button type="button" class="illustrated-filter" data-filter-kind="${kind}" data-filter-value="${esc(value)}" aria-label="${esc(full||name)}" aria-pressed="${value===selected}"><span class="illustrated-filter-art" aria-hidden="true">${icon==='🎬'?icon:cuteEventArt(icon)}</span><span>${esc(name)}</span></button>`).join('')}</div>`;
@@ -1988,15 +2026,16 @@ function illustratedFilterChoices(options,selected,kind,label){
 function historyCategoryFilters(){
  const theme=activeHistoryTheme(),group=eventThemes[theme||'all'];
  const themes=[['','Tutti gli eventi','book','all'],...eventThemes.map((g,i)=>[String(i),g.name,['walk','meal','dose','health','purchase','training'][i],['routine','food','care','wellness','shopping','play'][i]])];
- const picks=themes.map(([id,label,icon,color])=>`<button type="button" class="history-theme history-theme-${color}" data-history-theme="${id}" title="${esc(label)}" aria-label="${esc(label)}" aria-pressed="${id===theme}"><span class="history-theme-icons" aria-hidden="true">${cuteEventArt(icon)}${id==='0'?cuteEventArt('pee'):''}</span></button>`).join('');
- const types=group?group.keys.map(key=>key==='kibble'?['kibble','Crocchette','kibble']:[key,historyIconLabels[key]||C[key].label,key,C[key].label]):[];
- if(theme==='4')types.push(['kibble','Crocchette','kibble']);
+ const picks=themes.map(([id,label,icon,color])=>`<button type="button" class="history-theme history-theme-${color}" data-history-theme="${id}" title="${esc(label)}" aria-label="${esc(label)}" aria-pressed="${id===theme}"><span class="history-theme-icons" aria-hidden="true">${cuteEventArt(icon)}${id==='0'?'<span class="history-needs">'+cuteEventArt('poop')+cuteEventArt('pee')+'</span>':''}</span></button>`).join('');
+ let types=group?group.keys.map(key=>[key,historyIconLabels[key]||C[key].label,key,key==='dose'?'Terapie':C[key].label]):[];
+ if(theme==='4')types=[['kibble','Crocchette','kibble'],['supplies','Altro materiale','leash']];
+ if(theme==='1')types.splice(1,0,['plain-meals','Solo crocchette','kibble'],['mixed-meals','Con aggiunte','wet']);
  return `<div id="historyCategoryFilters"><div class="history-themes" role="group" aria-label="Macrocategorie del diario">${picks}</div>
- ${group?illustratedFilterChoices([['','Tutti','book'],...types],historyFilter.kibble?'kibble':historyFilter.type,'history','Categorie di '+group.name):''}</div>`;
+ ${group?illustratedFilterChoices([['','Tutti','book'],...types],historyFilter.kibble?'kibble':historyFilter.subtype||(historyFilter.type==='purchase'&&theme==='4'?'':historyFilter.type),'history','Categorie di '+group.name):''}</div>`;
 }
 function renderHistory(){
  const f=historyFilter;
- return `<div class="page-title illustrated-page-title palette-history">${illustratedPageHeading('book','Il suo diario','')}`
+ return `<div class="page-title illustrated-page-title palette-history"><div class="illustrated-page-heading diary-page-heading"><span class="page-emblem" aria-hidden="true">${cuteEventArt('book')}</span><h1 id="diaryTitle"><span>${esc(diaryHeadingText())}</span></h1></div>`
   +`<button class="btn" data-action="choose">＋ Evento</button></div>
  <div class="history-search-bar"><details class="history-search" ${f.q?'open':''}><summary>🔎 Cerca</summary><input id="hQ" aria-label="Cerca nel diario" placeholder="Crocchette, guinzaglio, sintomi…" value="${esc(f.q)}"></details></div>
  ${historyCategoryFilters()}
@@ -2006,8 +2045,9 @@ function renderHistory(){
 
 function renderCare(){
  const due=dueToday(),up=reminders(),alert=alertSummary(due,up),health=events.filter(e=>['dose','vet','vaccine','parasite','health'].includes(e.type)),next=due.filter(s=>s.next<=s.end).sort((a,b)=>a.next-b.next)[0];
+ const antiparasites=health.filter(isAntiparasiteEvent);
  const programs=plans.length?plans.map(p=>`<div class="card plan"><div class="event-icon">${careIcon(p.name)}</div><div><b>${esc(p.name)}</b> <span class="pill">${p.active?'Attiva':'In pausa'}</span><p>${esc(p.dose||'Dose non indicata')} · ${esc(intervalLabel(p))}</p><p>Dal ${esc(p.start.replace('T',' '))}${p.end?' al '+esc(p.end):''}</p>${p.notes?`<p>${esc(p.notes)}</p>`:''}</div><div class="plan-actions"><button data-plan="${esc(p.id)}">Modifica</button><button data-toggle-plan="${esc(p.id)}">${p.active?'Sospendi':'Riattiva'}</button></div></div>`).join(''):empty('Crea un programma di cura.','🌸');
- return `<div class="page-title illustrated-page-title palette-care">${illustratedPageHeading('health','Cure e salute','Programmi, somministrazioni, richiami.')}<button class="btn" data-action="new-plan">＋ Cura</button></div>${careStory(due,up)}<div class="fold-grid care-fold-grid">${homePanel('due','🩺','Prossime scadenze',alert.label?(alert.state==='due'?'🔴 ':'🔔 ')+alert.label:next?next.p.name+' · '+careDate(next.next):'Nessuna scadenza',due.length?due.map(dueHTML).join(''):empty('Nessuna somministrazione pianificata.','💊'),'care','care')}${homePanel('plans','🌸','Programmi di cura',plans.length+' programmi',programs,'care','nature')}${homePanel('reminders','📅','Richiami e controlli',(up.some(e=>followupAlert(e)==='due')?'🔴 ':up.some(e=>followupAlert(e)==='soon')?'🔔 ':'')+up.length+' nei prossimi 30 giorni',up.length?up.map(e=>`<div class="due"><div><b>${esc(eventTitle(e))}</b><small class="followup-date" data-care-alert="${followupAlert(e)}">${esc(followupLabel(e))}</small></div><button class="btn outline small" data-event="${esc(e.id)}">Apri</button></div>`).join(''):empty('Nessun richiamo nei prossimi 30 giorni.','📅'),'care','food')}${homePanel('history','📖','Storico salute',health.length+' eventi',health.length?historyPreview(health):empty('Non ci sono ancora eventi sanitari.','🩺'),'care','recent')}</div><div class="notice">Le scadenze a intervallo si ricalcolano dall’ultima dose registrata; quelle ai pasti seguono gli orari scelti. Sono promemoria interni, non notifiche ad app chiusa. Rispetta le indicazioni ricevute: il diario non suggerisce di anticipare, posticipare o recuperare dosi.</div>`;
+ return `<div class="page-title illustrated-page-title palette-care">${illustratedPageHeading('health','Cure e salute','Programmi, somministrazioni, richiami.')}<button class="btn" data-action="new-plan">＋ Cura</button></div>${careStory(due,up)}<div class="fold-grid care-fold-grid">${homePanel('due','🩺','Prossime scadenze',alert.label?(alert.state==='due'?'🔴 ':'🔔 ')+alert.label:next?next.p.name+' · '+careDate(next.next):'Nessuna scadenza',due.length?due.map(dueHTML).join(''):empty('Nessuna somministrazione pianificata.','💊'),'care','care')}${homePanel('plans','🌸','Programmi di cura',plans.length+' programmi',programs,'care','nature')}${homePanel('reminders','📅','Richiami e controlli',(up.some(e=>followupAlert(e)==='due')?'🔴 ':up.some(e=>followupAlert(e)==='soon')?'🔔 ':'')+up.length+' nei prossimi 30 giorni',up.length?up.map(e=>`<div class="due"><div><b>${esc(eventTitle(e))}</b><small class="followup-date" data-care-alert="${followupAlert(e)}">${esc(followupLabel(e))}</small></div><button class="btn outline small" data-event="${esc(e.id)}">Apri</button></div>`).join(''):empty('Nessun richiamo nei prossimi 30 giorni.','📅'),'care','food')}${homePanel('history','📖','Storico salute',health.length+' eventi',health.length?historyPreview(health):empty('Non ci sono ancora eventi sanitari.','🩺'),'care','recent')}${homePanel('parasite','🛡️','Antiparassitario',antiparasites.length+' registrazioni',antiparasites.length?historyPreview(antiparasites):empty('Nessuna applicazione registrata.','🛡️'),'care','nature')}</div><div class="notice">Le scadenze a intervallo si ricalcolano dall’ultima dose registrata; quelle ai pasti seguono gli orari scelti. Sono promemoria interni, non notifiche ad app chiusa. Rispetta le indicazioni ricevute: il diario non suggerisce di anticipare, posticipare o recuperare dosi.</div>`;
 }
 
 const metricNames={overview:'Riepilogo giornaliero',walks:'Passeggiate',poops:'Cacche',pees:'Pipì',distance:'Distanza (km)',meals:'Pasti',snacks:'Snack',doses:'Somministrazioni',cost:'Spese',events:'Eventi totali'};
@@ -2052,7 +2092,7 @@ function mealGraphMarker(d,base){
 }
 
 // Each dose bucket retains the total on the curve and shows one counted icon per product.
-function doseGraphName(e){return String(e.data?.product||e.title||'Somministrazione').trim()||'Somministrazione';}
+function doseGraphName(e){return String(e.data?.product||e.title||(e.type==='parasite'?'Antiparassitario':'Somministrazione')).trim()||'Somministrazione';}
 function doseGraphKind(name){
  const n=mergeName(name);
  if(/spirulin/.test(n))return 'spirulina';
@@ -2066,12 +2106,16 @@ function doseGraphNameFor(e,programs=plans){
  const plan=e.planId&&programs.find(p=>p.id===e.planId);
  return plan?.name?.trim()||doseGraphName(e);
 }
+function isDoseEvent(e){return e.type==='dose'||e.type==='parasite';}
+function isAntiparasiteEvent(e){
+ return e.type==='parasite'||e.type==='dose'&&[doseGraphNameFor(e),e.title,e.data?.product].some(name=>doseGraphKind(name)==='parasite');
+}
 function doseInRange(e,from,to){
- const at=Date.parse(e.at);if(e.type!=='dose'||!Number.isFinite(at))return false;
+ const at=Date.parse(e.at);if(!isDoseEvent(e)||!Number.isFinite(at))return false;
  const day=careDayKey(at);return (!from||day>=from)&&(!to||day<=to);
 }
 function doseGraphCatalog(rows,programs=[]){
- const names=[...new Set([...rows.filter(e=>e.type==='dose').map(e=>doseGraphNameFor(e,programs)),...programs.filter(p=>p.active&&careInterval(p)).map(p=>String(p.name||'').trim()).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'it'));
+ const names=[...new Set([...rows.filter(isDoseEvent).map(e=>doseGraphNameFor(e,programs)),...programs.filter(p=>p.active&&careInterval(p)).map(p=>String(p.name||'').trim()).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'it'));
  const kinds=names.map(doseGraphKind),catalog=new Map();let other=0;
  const colors=['#8ba56c','#d6a268','#95c5d9','#d291ad','#b6a2dc','#78b7a2','#d8bc6c','#b99582'];
  names.forEach((name,i)=>{
@@ -2097,7 +2141,7 @@ function doseGraphExpectations(bucket,programs,programRows,now=Date.now()){
 }
 function doseGraphGroups(rows,catalog,expected=new Map(),programs=plans){
  const counts=new Map();
- for(const e of rows)if(e.type==='dose'){const name=doseGraphNameFor(e,programs);counts.set(name,(counts.get(name)||0)+1);}
+ for(const e of rows)if(isDoseEvent(e)){const name=doseGraphNameFor(e,programs);counts.set(name,(counts.get(name)||0)+1);}
  return [...catalog.values()].map(g=>({...g,count:counts.get(g.name)||0,target:expected.get(g.name)||0})).filter(g=>g.count>0||g.target>0);
 }
 function doseGraphIcon(group,x,y,size){
@@ -2168,7 +2212,7 @@ function statPointRows(key,rows){
  case 'distance':return e.type==='walk'&&num(d.distance)>0;
  case 'meals':return e.type==='meal';
  case 'snacks':return e.type==='snack';
- case 'doses':return e.type==='dose';
+ case 'doses':return isDoseEvent(e);
  case 'cost':return ['purchase','vet','vaccine','groom'].includes(e.type)&&hasPrice(d);
  case 'kibbleKg':return isKibble(e)&&purchasedKg(d)>0;
  case 'kibbleCost':return isKibble(e)&&hasPrice(d);
@@ -2721,7 +2765,7 @@ function renderSettings(){
  const csvBody=`<p class="muted">Scarica gli eventi in CSV, apribile con Excel. Non include i file multimediali.</p><button class="btn secondary" data-action="csv">Scarica CSV</button>`;
  return `<div class="page-title illustrated-page-title palette-settings">${illustratedPageHeading('profile','Impostazioni','Il tuo profilo, il diario e i tuoi dati.')}</div><div class="fold-grid settings-fold-grid" aria-label="Impostazioni del diario">${homePanel('profile',settingsArt('profile'),'Profilo del cane',profile.name||'Personalizza il diario',profileBody,'settings','nature')}${homePanel('account',settingsArt('account'),'Account','Accesso e password',accountBody,'settings','violet')}${homePanel('backup',settingsArt('backup'),'Backup e cambio telefono',autoBackupConfig?'Backup automatico configurato':'Salva e ripristina il diario',backupStorageCard(),'settings','food')}${homePanel('storage',settingsArt('storage'),'Conservazione dei dati',storageProtection==='granted'?'Archivio protetto':'Protezione locale',storageSafetyCard(),'settings','nature')}${homePanel('share',settingsArt('share'),'Condividi app','Invita i tuoi amici',shareBody,'settings','recent')}${homePanel('export',settingsArt('export'),'Esporta storico','File CSV per Excel',csvBody,'settings','care')}</div>`;
 }
-function render(){closeEventBubble();hideGraphMini();cancelGraphHold();if(!currentAccount||!db||accountSetup)return;applyScenery();$('#brandName').textContent=profile.name||'Il suo diario';clearUrls(urls);renderNav();$('#main').innerHTML=({home:renderHome,history:renderHistory,care:renderCare,stats:renderStats,gallery:renderGallery,settings:renderSettings}[page]||renderHome)();careRenderDay=careDayKey();careRenderKey=careKey();refreshFoldModal();updateCareClocks();}
+function render(){closeEventBubble();hideGraphMini();cancelGraphHold();if(!currentAccount||!db||accountSetup)return;applyScenery();$('#brandName').textContent=profile.name||'Il suo diario';clearUrls(urls);renderNav();$('#main').innerHTML=({home:renderHome,history:renderHistory,care:renderCare,stats:renderStats,gallery:renderGallery,settings:renderSettings}[page]||renderHome)();careRenderDay=careDayKey();careRenderKey=careKey();updateDiaryTitle();refreshFoldModal();updateCareClocks();}
 function field([k,label,type],value){const val=value??(type==='count1'?1:type==='certainty'?'Certa':'');let input;if(choices[type])input=`<select name="${k}"><option value="">Non indicato</option>${choices[type].map(v=>`<option value="${esc(v)}" ${val===v?'selected':''}>${esc(type==='certainty'?poopCertaintyText(v):v)}</option>`).join('')}</select>`;else if(['number','decimal','count','count1'].includes(type))input=`<input name="${k}" type="number" min="${type==='count1'?1:0}" step="${type==='decimal'?'0.01':'1'}" value="${esc(val)}" placeholder="${type==='count'?'Non registrato':''}">`;else input=`<input name="${k}" type="${type==='date'?'date':'text'}" value="${esc(val)}">`;return `<label>${esc(label)}${input}</label>`;}
 function choose(){modal('Tutti gli eventi',`<div class="all-events-top"><p class="muted">Scegli cosa registrare, per tematica.</p><button class="btn outline small" data-action="favorites">Preferiti</button></div>${themedShortcuts()}`);}
 
@@ -2992,9 +3036,13 @@ async function backup(){try{
 async function restore(file){if(!file)return;try{const data=JSON.parse(await file.text());if(data.format!=='amara-diary'||data.version!==1||!Array.isArray(data.events)||!Array.isArray(data.plans)||!data.profile)throw Error('Formato');if(!confirm('Sostituire tutto il diario attuale con questo backup? Esporta prima i dati che vuoi conservare.'))return;if(autoBackupBusy)await autoBackupBusy;const es=[];for(const e of data.events){if(!C[e.type]||!e.id||isNaN(new Date(e.at))||!e.data||!Array.isArray(e.media))throw Error('Evento non valido');const media=[];for(const m of e.media){if(!['image','video'].includes(m.kind))throw Error('Media non valido');media.push({...m,blob:await fromDataURL(m.blob)});}es.push({...e,media});}for(const p of data.plans)if(!p.id||typeof p.name!=='string'||!p.start||isNaN(new Date(p.start))||!careInterval(p))throw Error('Cura non valida');const p={...data.profile,id:'profile',photo:data.profile.photo?await fromDataURL(data.profile.photo):null};const migrationRows=Array.isArray(data.migrations)?data.migrations.filter(x=>x&&typeof x.id==='string'&&/^(routine-accepted:|routine-import:|care-import:|initial-expenses-|initial-weights-|historical-meal-)/.test(x.id)).map(x=>({id:x.id,at:x.at})):[];await new Promise((res,rej)=>{const tx=db.transaction(['events','plans','settings'],'readwrite');for(const [store,rows] of [['events',es],['plans',data.plans],['settings',[p,...migrationRows,...(autoBackupConfig?[autoBackupConfig]:[])]]]){const s=tx.objectStore(store);s.clear();rows.forEach(r=>s.put(r));}tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error||Error('Annullato'));});await load();await loadAutoBackup();render();notify('Backup ripristinato.');}catch(err){console.error(err);notify('Importazione non riuscita. Controlla che sia un backup del diario valido.');}}
 function csv(){const quote=x=>'"'+String(x??'').replace(/^[=+@\-]/,"'$&").replace(/"/g,'""')+'"';const keys=[...new Set([...Object.values(C).flatMap(c=>c.fields.map(f=>f[0])),'extras'])];const rows=[['Data e ora','Categoria','Titolo','Note',...keys,'Allegati'],...events.map(e=>[localDT(new Date(e.at)),C[e.type]?.label,eventTitle(e),e.notes,...keys.map(k=>e.data?.[k]),e.media?.length||0])];download(new Blob(['\ufeff'+rows.map(r=>r.map(quote).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),safeDogName()+'-diario-'+dayKey()+'.csv');}
 async function action(e){const help=document.querySelector('.routine-footer details[open]');if(help&&!help.contains(e.target))help.open=false;if(eventBubble&&!eventBubble.panel.contains(e.target)&&!eventBubble.source.contains(e.target))closeEventBubble();const b=e.target.closest('button,[data-event],[data-stat-point]');if(!b)return;const d=b.dataset;try{if(d.historyTheme!==undefined||d.filterKind==='history'){
- if(d.historyTheme!==undefined){historyFilter.theme=d.historyTheme;historyFilter.type='';historyFilter.kibble=false;}
- else{historyFilter.theme=activeHistoryTheme();historyFilter.kibble=d.filterValue==='kibble';historyFilter.type=historyFilter.kibble?'purchase':d.filterValue;}
- $('#historyCategoryFilters').outerHTML=historyCategoryFilters();$('#historyResults').innerHTML=historyList();
+ if(d.historyTheme!==undefined){historyFilter.theme=d.historyTheme;historyFilter.type='';historyFilter.kibble=false;historyFilter.subtype='';}
+ else{
+  historyFilter.theme=activeHistoryTheme();historyFilter.kibble=d.filterValue==='kibble';
+  historyFilter.subtype=['supplies','plain-meals','mixed-meals'].includes(d.filterValue)?d.filterValue:'';
+  historyFilter.type=historyFilter.kibble?'purchase':historyFilter.subtype?'':d.filterValue;
+ }
+ $('#historyCategoryFilters').outerHTML=historyCategoryFilters();$('#historyResults').innerHTML=historyList();updateDiaryTitle();
  const selected=d.historyTheme!==undefined?'[data-history-theme]':'[data-filter-kind="history"]';
  document.querySelector('#historyCategoryFilters '+selected+'[aria-pressed="true"]')?.focus({preventScroll:true});
  }else if(d.filterKind==='gallery'){
