@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-04 — Accesso a tutti gli acquisti
+- Il grafico Spese e la scheda Crocchette e acquisti rimandano allo storico completo, inclusi accessori, giochi e acquisti senza prezzo. Resta disponibile il filtro Solo crocchette.
+- File: `index.html`, `sw.js` (cache v92).
+
 ## 2026-12-04 — Indicatori essenziali e storico compatto
 - Il selettore illustrato distingue gli indicatori di routine dagli altri dati. La distanza compare quando è stata registrata nel periodo e la sua media usa solo i giorni con misurazioni.
 - Lo Storico salute apre con quattro eventi e permette di estendere o richiudere l’elenco, anche dal fondo.
