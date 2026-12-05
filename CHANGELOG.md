@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Da Prossime scadenze alla cura in Home
+- Toccando una cura nel pannello del palmo si apre la Home, con la scheda corrispondente al centro e un breve alone. Una cura futura compare durante quella visita alla Home. «Registra» mantiene l’azione separata.
+- File: `index.html`, `sw.js` (cache v137). Verificati in Chromium a 320, 390 e 960 px il salto alle cure attive e future, l’evidenziazione nei due temi e la registrazione dal pulsante dedicato.
+
 ## 2026-12-05 — Punti interrogativi delle Impostazioni
 - I sei aiuti sono distribuiti ad altezze diverse, vicino alla sommità o sui lati delle icone.
 - File: `index.html`, `sw.js` (cache v136). Verificate in Chromium disposizione e apertura dei fumetti nei due temi, con le varianti corta e alta del sentiero.
