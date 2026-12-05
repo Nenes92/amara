@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Più spazio per «Aggiungi evento» nel Diario
+- Il pulsante della Cronologia ha un fondo caldo, un segno più nel cerchio e uno spazio dedicato sopra l’elenco o il riquadro vuoto.
+- File interessati: `index.html` e `sw.js` (cache v155). Verificati in Chromium a 320, 390 e 960 px nei due temi lo spazio attorno al pulsante, l’apertura della scheda corretta e la riapertura offline.
+
 ## 2026-12-05 — Registra dalla cronologia e riparti dalla vista iniziale
 - «Aggiungi evento» nella cronologia del Diario apre la registrazione del ramo selezionato. Nelle categorie che comprendono più tipi propone le relative scelte. Il comando è disponibile anche quando l’elenco è vuoto.
 - Al cambio di scheda la vista torna alle impostazioni iniziali. I collegamenti diretti aprono la sezione o il filtro indicato. Un salvataggio nella stessa scheda conserva la vista corrente.

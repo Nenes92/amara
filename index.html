@@ -1001,10 +1001,20 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
 .history-period-bar .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 0}
 .history-period-bar .filters>label,.history-period-bar .filters input{width:100%;min-width:0}
 .history-period-bar>.btn{font-size:11px;padding:4px 8px;white-space:nowrap}
-.history-list-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.history-list-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-block-end:14px}
 .history-list-heading h2{font-size:17px;line-height:1.2}
-.history-list-heading span{display:block;color:var(--muted);font-size:11px;line-height:1.2}
-.history-list-heading .btn{min-height:40px;padding:4px 8px;font-size:12px}
+.history-list-heading > div > span{display:block;margin-block-start:3px;color:var(--muted);font-size:11px;line-height:1.2}
+.history-add-button{
+ display:inline-flex;align-items:center;gap:7px;min-height:44px;max-width:100%;margin-inline-start:auto;padding:5px 11px 5px 6px;
+ border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:999px;
+ background:color-mix(in srgb,var(--accent) 18%,var(--paper));color:var(--ink);box-shadow:0 2px 6px #23190f22;
+ font-size:12px;font-weight:700;line-height:1.2;text-align:start;
+}
+.history-add-button:hover{background:color-mix(in srgb,var(--accent) 26%,var(--paper))}
+.history-add-button > span{
+ display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;
+ background:var(--accent);color:var(--on-accent,#fff);font-size:16px;line-height:1;
+}
 
 .history-needs{position:relative;display:grid;place-items:center;width:25px;height:29px;margin-top:8px}
 .history-theme-routine .history-needs svg{width:24px;height:24px}
@@ -3093,7 +3103,7 @@ function historyList(){
   &&(f.routineDay?statsInRange(e,f.from,f.to):inRange(e,f.from,f.to))
   &&(!q||[eventTitle(e),e.title,e.notes,C[e.type]?.label,e.type==='memory'?'Ricordo':e.type==='health'?'Salute':'',...Object.values(e.data||{})].join(' ').toLowerCase().includes(q)))
   .sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
- return `<div class="history-list-heading"><div><h2>Cronologia</h2><span>${list.length} ${list.length===1?'evento':'eventi'}</span></div><button type="button" class="btn outline small" data-action="history-add">＋ Aggiungi evento</button></div>
+ return `<div class="history-list-heading"><div><h2>Cronologia</h2><span>${list.length} ${list.length===1?'evento':'eventi'}</span></div><button type="button" class="history-add-button" data-action="history-add"><span aria-hidden="true">+</span>Aggiungi evento</button></div>
  ${list.length?groupEvents(list,diaryChronologyPeriod(),eventTrail(diaryBends)):empty('Nessun evento corrisponde ai filtri.','📖')}`;
 }
 function illustratedPageHeading(icon,title,description){
