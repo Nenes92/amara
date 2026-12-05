@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — «Aggiungi evento» come azione secondaria
+- Nella Cronologia il comando appare come testo con un piccolo «+», senza sfondo. L’area di tocco e lo spazio sopra l’elenco restano comodi.
+- File interessati: `index.html` e `sw.js` (cache v157). Verificati in Chromium a 320, 390 e 960 px nei due temi, con cronologia vuota e popolata, apertura delle schede e riavvio offline.
+
 ## 2026-12-05 — Registra un pasto in un passaggio
 - «Pasto» parte dalle crocchette e propone subito le aggiunte facoltative. La scelta del momento della giornata è rimossa dalla registrazione. Le classificazioni storiche vengono conservate anche in modifica.
 - File interessati: `index.html` e `sw.js` (cache v156). Verificati in Chromium il salvataggio con aggiunta, la modifica di un pasto storico e il flusso separato dello snack.

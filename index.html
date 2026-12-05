@@ -1005,15 +1005,14 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
 .history-list-heading h2{font-size:17px;line-height:1.2}
 .history-list-heading > div > span{display:block;margin-block-start:3px;color:var(--muted);font-size:11px;line-height:1.2}
 .history-add-button{
- display:inline-flex;align-items:center;gap:7px;min-height:44px;max-width:100%;margin-inline-start:auto;padding:5px 11px 5px 6px;
- border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:999px;
- background:color-mix(in srgb,var(--accent) 18%,var(--paper));color:var(--ink);box-shadow:0 2px 6px #23190f22;
- font-size:12px;font-weight:700;line-height:1.2;text-align:start;
+ display:inline-flex;align-items:center;gap:5px;min-height:44px;max-width:100%;margin-inline-start:auto;padding:4px 6px;
+ border:0;border-radius:8px;background:transparent;color:var(--muted);
+ font-size:12px;font-weight:550;line-height:1.2;text-align:start;
 }
-.history-add-button:hover{background:color-mix(in srgb,var(--accent) 26%,var(--paper))}
-.history-add-button > span{
- display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;
- background:var(--accent);color:var(--on-accent,#fff);font-size:16px;line-height:1;
+.history-add-button > span{flex:none;font-size:15px;line-height:1}
+.history-add-button:focus-visible,.history-add-button:active{color:var(--ink)}
+@media(hover:hover){
+ .history-add-button:hover{color:var(--ink)}
 }
 
 .history-needs{position:relative;display:grid;place-items:center;width:25px;height:29px;margin-top:8px}
