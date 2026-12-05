@@ -547,6 +547,12 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 :root[data-scenery][data-theme] .fold-grid .home-fold{display:block;min-width:0;background:none;border:0;box-shadow:none;border-radius:0}
 :root[data-scenery][data-theme] .fold-grid .home-fold .fold-toggle[data-home-fold]{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;width:100%;min-height:0;padding:5px 2px;background:transparent;border:0;box-shadow:none;border-radius:20px;text-align:center;grid-column:auto;transition:transform .18s ease}
 :root[data-scenery][data-theme] .fold-grid .home-fold .fold-toggle .fold-icon{position:relative;isolation:isolate;display:grid;place-items:center;width:73px;height:73px;border-radius:43% 51% 46% 49%;background:var(--fold-tint);border:1px solid color-mix(in srgb,var(--fold-accent) 28%,transparent);box-shadow:inset 0 2px 8px #ffffff10;flex:none}
+.stats-page .fold-destination{
+ position:absolute;top:-2px;left:-2px;z-index:1;display:grid;place-items:center;
+ width:20px;height:20px;border-radius:50%;background:var(--paper);
+ border:1px solid color-mix(in srgb,var(--fold-accent) 45%,var(--line));
+ pointer-events:none;
+}
 .fold-grid .fold-icon::after{content:"";width:7px;height:7px;position:absolute;right:7px;top:7px;border-radius:50%;background:var(--fold-accent);opacity:.48;pointer-events:none}
 :root[data-scenery][data-theme] .fold-grid .fold-icon svg{width:55px;height:55px;max-width:100%;display:block;filter:drop-shadow(0 2px 1px #00000018)}
 :root[data-scenery][data-theme] .fold-grid .home-fold .fold-toggle .fold-text{display:flex;flex:none;width:100%;padding:0;gap:3px;text-align:center;align-items:center}
@@ -789,6 +795,7 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 :root[data-scenery][data-theme] .illustrated-page-heading h1,:root[data-scenery][data-theme] h2.home-color-heading{color:var(--section-light-text)}
 :root[data-scenery][data-theme="dark"] .illustrated-page-heading h1,:root[data-scenery][data-theme="dark"] h2.home-color-heading{color:var(--section-dark-text)}
 .home-color-heading>span{display:inline-block;font-size:.81em}
+.home-color-heading>.home-care-heading-icon{width:1em;height:1em;vertical-align:-.05em}
 .nav button .ni{width:32px;height:30px;border-radius:10px;background:color-mix(in srgb,var(--section-color) 25%,var(--paper))}
 .nav button.active .ni{background:color-mix(in srgb,var(--section-color) 48%,var(--paper))}
 :root[data-scenery][data-theme] .fold-grid .fold-toggle[data-home-fold] .fold-icon{
@@ -2714,8 +2721,9 @@ function historyPreview(rows,period='day',limit=4,nextOffset=null){
 }
 function homePanel(id,icon,title,sub,body,scope='home',color=id,rows=null){
  const pad=scope==='care'?carePawKeys.indexOf(id):-1;
+ const destination=scope==='stats'?{meals:'book',history:'dose'}[id]:'';
  const bodyId='fold-body-'+scope+'-'+id;icon=id==='food'?cuteEventArt('kibblebag'):id==='meals'?cuteEventArt('meal'):cartoonIcon(icon);
- return `<section class="home-fold fold-${color}"><button type="button" class="fold-toggle${pad>=0?' paw-button':''}"${pad>=0?pawPlacement('care',id,carePawBounds[pad]):''} data-care-alert="${sub.startsWith('🔴')?'due':sub.startsWith('🔔')?'soon':''}" data-home-fold="${id}" data-fold-scope="${scope}" aria-haspopup="dialog"><span class="fold-icon" aria-hidden="true">${icon}</span><span class="fold-text"><strong>${esc(title)}</strong><small>${esc(sub)}</small></span></button>${scope==='settings'?amaraGuideButton('setting-'+id):''}${body===null?'':`<template id="${bodyId}">${panelStory(id,scope,icon,sub,rows,color)}<div class="story-details">${body}</div></template>`}</section>`;
+ return `<section class="home-fold fold-${color}"><button type="button" class="fold-toggle${pad>=0?' paw-button':''}"${pad>=0?pawPlacement('care',id,carePawBounds[pad]):''} data-care-alert="${sub.startsWith('🔴')?'due':sub.startsWith('🔔')?'soon':''}" data-home-fold="${id}" data-fold-scope="${scope}" aria-haspopup="dialog"><span class="fold-icon" aria-hidden="true">${icon}${destination?`<span class="fold-destination">${cuteEventArt(destination)}</span>`:''}</span><span class="fold-text"><strong>${esc(title)}</strong><small>${esc(sub)}</small></span></button>${scope==='settings'?amaraGuideButton('setting-'+id):''}${body===null?'':`<template id="${bodyId}">${panelStory(id,scope,icon,sub,rows,color)}<div class="story-details">${body}</div></template>`}</section>`;
 }
 function foodFold(){
  const t=foodTotals(events);
@@ -3045,7 +3053,7 @@ function showAmaraGuide(source){
 function homeCarePanel(active){
  if(!active.length)return '';
  return `<section class="section home-care-panel">
-  <div class="section-head"><h2 class="home-color-heading palette-care"><span aria-hidden="true">${cuteEventArt('dose')}</span> ${active.some(s=>!s.started)?'Cure attive e in programma':'Cure attive'}</h2>${amaraGuideButton('reminders')}</div>
+  <div class="section-head"><h2 class="home-color-heading palette-care"><span class="home-care-heading-icon" aria-hidden="true">${cuteEventArt('dose')}</span> ${active.some(s=>!s.started)?'Cure attive e in programma':'Cure attive'}</h2>${amaraGuideButton('reminders')}</div>
   <div class="home-care-grid">${active.map(s=>`<div class="care-card-stack" ${s.started?'':'tabindex="-1"'}>${careCard(s)}<button type="button" class="care-card-link" data-plan="${esc(s.p.id)}" aria-label="Programma ${esc(s.p.name)}">Programma ›</button></div>`).join('')}</div>
  </section>`;
 }

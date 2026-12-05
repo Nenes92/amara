@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Dimensione della pasticca e rimandi in Statistiche
+- Ridimensionata la pasticca di «Cure attive». In Statistiche, aggiunto il simbolo del Diario su Alimentazione e quello di Cure su Storico salute.
+- File interessati: `index.html` e `sw.js` (cache v163). Verificati sintassi JavaScript e simboli nel markup generato.
+
 ## 2026-12-05 — Ritorno alla vista precedente
 - Chiudendo Storico salute dopo averlo aperto da Statistiche, si illuminano l’icona di Cure e quella di Storico salute.
 - Il tasto Indietro chiude il popup aperto o ripristina la schermata precedente con i filtri di Diario, Statistiche e Ricordi e la posizione di scorrimento. Le schede aperte dalla barra mantengono il comportamento di apertura predefinito.
