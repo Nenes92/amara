@@ -2634,27 +2634,36 @@ function homeDailyProgress(m,due){
 }
 function homeCompanion(m,due,up,now=new Date()){
  const p=homeDailyProgress(m,due),h=now.getHours(),greeting=h>=5&&h<12?'Buongiorno!':h>=12&&h<18?'Ciao!':h>=18&&h<23?'Buonasera!':'Ciao, nottambulo!';
- const care=due.find(s=>s.started&&careAlert(s,now.getTime())==='due');
+ const at=now.getTime(),todayEnd=careDayEnd(at).getTime();
+ const care=due.filter(s=>s.started&&(careAlert(s,at)==='due'||s.next<todayEnd&&careAlert(s,at)==='soon')).slice(0,2);
  const followup=up.some(e=>followupAlert(e)==='due');
+ const routine=['walk','meal','poop','pee'].find(type=>p.goals.some(g=>g.type===type&&g.n<g.target));
+ const routineMessage={
+  walk:'Se abbiamo fatto un giretto, segnalo qui!',
+  meal:'Hai già segnato il mio pasto?',
+  poop:'Ti va di aggiornare il contatore delle cacche?',
+  pee:'Ti va di aggiornare il contatore delle pipì?'
+ };
  let message,target='progress';
- if(care||followup){
-  message=care?'Mi dai una zampa a segnare '+care.p.name+'?':'Controlliamo insieme il mio richiamo?';
-  target=care?'care':'followup';
- }
- else if(p.completed===p.goals.length)message='Abbiamo fatto tutto per oggi. Che bello stare con te!';
- else if(m.walks===2){message='Mi va un altro giretto con te!';target='walk';}
- else if(m.walks===1){message='Che bella la nostra passeggiata! Facciamo un altro giretto?';target='walk';}
- else if(m.walks>=3)message='Quante passeggiate insieme oggi! Vediamo come va il resto della giornata?';
- else if(m.meals>0){message=m.meals===1?'Ho già mangiato una volta! Ti ricordi di segnare anche il prossimo pasto?':'Abbiamo già segnato '+m.meals+' dei miei pasti. Grazie!';target='meal';}
- else message='Pronti per un’altra giornata insieme? Ti faccio vedere come va!';
- return `<button type="button" class="hero-speech" data-home-hint="${target}" data-hint-care="${esc(care?.p.id||'')}">
+ if(care.length){
+  const names=care.map(s=>s.p.name).join(' e ');
+  message='Controlliamo '+(care.length===1?'il promemoria':'i promemoria')+' per '+names+'?';
+  target='care';
+ }else if(followup){
+  message='Controlliamo insieme il mio richiamo?';target='followup';
+ }else if(routine){
+  message=routineMessage[routine];target=routine;
+ }else message=p.completed===p.goals.length?'Abbiamo fatto tutto per oggi. Che bello stare con te!':'Vediamo insieme come va la giornata?';
+ return `<button type="button" class="hero-speech" data-home-hint="${target}" data-hint-care="${esc(JSON.stringify(care.map(s=>s.p.id)))}">
   <svg class="hero-speech-cloud" viewBox="0 0 250 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
    <path d="M10 60C1 53 3 39 12 34C9 24 23 16 48 18C66 10 93 9 116 14C136 9 164 10 185 15C198 10 208 7 224 3C220 12 219 16 219 20C237 21 245 30 242 39C252 48 248 62 239 66C237 77 215 83 192 79C178 87 148 88 134 83C115 89 89 88 72 82C50 88 26 83 20 75C10 73 7 66 10 60Z"/>
   </svg><b>${esc(greeting)}</b><span class="hero-message">${esc(message)}</span><span class="hero-hint-arrow" aria-hidden="true">↓</span></button>`;
 }
 const homeHintAnimations=new WeakMap();
 function pulseHomeHint(element,duration){
- const glow=element.matches('.paw-button')
+ const glow=element.matches('.hero-speech')
+  ?{filter:'drop-shadow(0 0 8px #dfb360bb)'}
+  :element.matches('.paw-button')
   ?{background:'#dfb36057'}
   :{outline:'2px solid #dfb360',outlineOffset:'2px',boxShadow:'0 0 16px 3px #dfb36099'};
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2662,20 +2671,35 @@ function pulseHomeHint(element,duration){
  homeHintAnimations.get(element)?.cancel();
  homeHintAnimations.set(element,element.animate(frames,{duration}));
 }
+function homeHintTargets(button){
+ const hint=button.dataset.homeHint;
+ const careCard=id=>document.querySelector('.home-care-panel [data-care-id="'+CSS.escape(id)+'"]');
+ const targets=hint==='care'?JSON.parse(button.dataset.hintCare).map(careCard)
+  :[hint==='followup'?document.querySelector('.home-followup')
+   :document.querySelector('.daily-counter[data-count-event="'+CSS.escape(hint)+'"]')];
+ const visible=targets.filter(Boolean);
+ return visible.length?visible:[$('.home-progress-wrap')].filter(Boolean);
+}
 function highlightHomeHint(button){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const hint=button.dataset.homeHint;
- const target=hint==='care'
-  ? document.querySelector('.home-care-panel [data-care-id="'+CSS.escape(button.dataset.hintCare)+'"]')
-  : hint==='followup'
-   ? document.querySelector('.home-followup')
-   : document.querySelector('.daily-counter[data-count-event="'+CSS.escape(hint)+'"]');
- const destination=target||document.querySelector('.home-progress-wrap');
+ const targets=homeHintTargets(button);
+ targets[0]?.scrollIntoView({block:'nearest',behavior:reduced?'instant':'smooth'});
  pulseHomeHint(button,1600);
- if(destination){
-  destination.scrollIntoView({block:'nearest',behavior:reduced?'instant':'smooth'});
-  pulseHomeHint(destination,1600);
- }
+ targets.forEach(target=>pulseHomeHint(target,1600));
+}
+function remindHome(){
+ if(page!=='home'||document.hidden||!$('#modal').hidden||eventBubble||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const onScreen=element=>{
+  const {top,bottom}=element.getBoundingClientRect();
+  return bottom>0&&top<window.innerHeight;
+ };
+ document.querySelectorAll('.progress-mini[data-done="false"] svg').forEach((icon,i)=>{
+  if(onScreen(icon))icon.animate([{transform:'none'},{transform:'translateY(-2px) scale(1.16)',opacity:1},{transform:'none'}],{duration:760,delay:i*120,easing:'ease-in-out'});
+ });
+ const speech=$('.hero-speech');
+ if(!speech||speech.dataset.homeHint==='progress'||!onScreen(speech))return;
+ pulseHomeHint(speech,1600);
+ homeHintTargets(speech).forEach(target=>pulseHomeHint(target,1600));
 }
 function homeProgress(m,due){
  const p=homeDailyProgress(m,due);
@@ -4453,7 +4477,7 @@ async function bootAccounts(){
 
 document.addEventListener('click',action);document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-stat-point]')){e.preventDefault();if(e.shiftKey)showStatPoint(e.target.dataset);else showGraphMini(e.target,true);}else if((e.key==='Enter'||e.key===' ')&&e.target.matches('article[data-event]')){e.preventDefault();showEventBubble(e.target.dataset.event,e.target);}});$('#addTop').onclick=choose;
 document.addEventListener('input',e=>{if(e.target.id==='hQ'){closeEventBubble();historyFilter.q=e.target.value;$('#historyResults').innerHTML=historyList();}});document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value;const filter=e.target.closest('.care-history-options');if(filter){updateCareHealthHistory(filter.closest('details'));return;}if(id==='hFrom'||id==='hTo'){closeEventBubble();historyFilter[id==='hFrom'?'from':'to']=v;$('.history-date-picker summary').textContent=historyFilter.from||historyFilter.to?'📅 Periodo · filtrato':'📅 Periodo';$('#historyResults').innerHTML=historyList();}else if(id==='sFrom'||id==='sTo'){statsFilter.range=null;statsFilter[id==='sFrom'?'from':'to']=v;render();}else if(id==='importFile')restore(e.target.files[0]);});
-(async()=>{try{await bootAccounts();window.addEventListener('hashchange',()=>{if(currentAccount?.dbName===LEGACY_DB){handleCareImport();handleRoutineImport();}});setInterval(()=>{if(currentAccount&&!accountSetup&&db){updateCareClocks();void writeAutoBackup();}},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentAccount&&!accountSetup&&db){updateCareClocks();void writeAutoBackup();}});}catch(e){console.error(e);authShell(false);$('#main').innerHTML='<div class="notice">Impossibile aprire il diario locale. Controlla che il browser consenta IndexedDB, poi riapri la pagina.</div>';}})();
+(async()=>{try{await bootAccounts();window.addEventListener('hashchange',()=>{if(currentAccount?.dbName===LEGACY_DB){handleCareImport();handleRoutineImport();}});setInterval(()=>{if(currentAccount&&!accountSetup&&db){updateCareClocks();remindHome();void writeAutoBackup();}},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentAccount&&!accountSetup&&db){updateCareClocks();void writeAutoBackup();}});}catch(e){console.error(e);authShell(false);$('#main').innerHTML='<div class="notice">Impossibile aprire il diario locale. Controlla che il browser consenta IndexedDB, poi riapri la pagina.</div>';}})();
 </script><script>
 (function(){const b=document.getElementById('themeToggle');const root=document.documentElement;function apply(mode){root.dataset.theme=mode;const dark=mode==='dark';syncThemeChrome();b.innerHTML=dark?cuteEventArt('sun'):cuteEventArt('moon');b.setAttribute('aria-label',dark?'Attiva tema chiaro':'Attiva tema scuro');b.title=b.getAttribute('aria-label');}apply(root.dataset.theme);b.addEventListener('click',()=>{const mode=root.dataset.theme==='dark'?'light':'dark';apply(mode);try{localStorage.setItem('amara-ui-theme',mode)}catch(e){}});if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Amara offline:',e));}})();
 </script></body></html>

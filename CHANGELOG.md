@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Richiami visivi della Home
+- Le icone incomplete di «La nostra giornata» si animano a piccoli intervalli sfalsati. Il fumetto di Amara e le schede o i polpastrelli a cui rimanda brillano insieme durante il richiamo.
+- Il fumetto dà precedenza alle cure da registrare o vicine, mostrando fino a due nomi, poi alle attività incomplete. Il movimento ridotto disattiva i richiami automatici.
+- File: `index.html`, `sw.js` (cache v144). Verificati in Chromium a 320, 390 e 960 px nei due temi priorità, animazioni, tocco sul fumetto e movimento ridotto.
+
 ## 2026-12-05 — Alimentazione filtrabile e divisori più tenui
 - In Statistiche, «Alimentazione» mostra per impostazione iniziale gli ultimi cinque pasti del periodo. Si può filtrare per sole crocchette, pasti con aggiunte, singola aggiunta o snack. Il Diario apre lo stesso filtro e periodo.
 - I divisori delle cronologie hanno linee più leggere e date meno marcate.
