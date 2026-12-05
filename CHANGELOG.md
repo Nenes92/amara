@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Ritorno alla vista precedente
+- Chiudendo Storico salute dopo averlo aperto da Statistiche, si illuminano l’icona di Cure e quella di Storico salute.
+- Il tasto Indietro chiude il popup aperto o ripristina la schermata precedente con i filtri di Diario, Statistiche e Ricordi e la posizione di scorrimento. Le schede aperte dalla barra mantengono il comportamento di apertura predefinito.
+- File interessati: `index.html` e `sw.js` (cache v162). Verificati sintassi JavaScript e flusso di navigazione con History API simulata.
+
 ## 2026-12-05 — Icone di Cure e Benessere
 - Usata la pasticca di Cure anche nella barra in basso, nella pagina Cure e nei richiami della Home. Nel Diario, Benessere usa il cuore.
 - File interessati: `index.html` e `sw.js` (cache v161). Verificate la sintassi JavaScript e le associazioni delle icone di barra e Diario.
