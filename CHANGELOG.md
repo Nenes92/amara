@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Punti interrogativi nelle impostazioni
+- Riposizionati i sei comandi di aiuto sul bordo esterno delle icone. Nella disposizione compatta è previsto spazio sopra il sentiero per i comandi che sporgono verso l’alto.
+- File interessati: `index.html` e `sw.js` (cache v166). Verificati per calcolo posizione e margini su 16 combinazioni di schermo.
+
 ## 2026-12-05 — Indietro tra pop-up e conferma di uscita
 - Indietro ripristina il pop-up precedente, compresi campi e scorrimento, anche dopo aver seguito un collegamento a un’altra scheda. Un campo aperto galleggiante si chiude prima della scheda di registrazione.
 - Alla fine della cronologia compare «Tocca di nuovo Indietro per chiudere l’app». Una seconda pressione entro 2,5 secondi prosegue con il comportamento del dispositivo.

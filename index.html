@@ -1410,26 +1410,30 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 :root[data-scenery][data-theme] .settings-trail .home-fold .fold-toggle[data-home-fold]{gap:4px}
 .settings-trail .fold-toggle:focus-visible{outline-offset:0}
 .settings-trail .home-fold>.amara-guide-button{
- position:absolute;z-index:1;top:calc(var(--settings-stop-icon) * var(--help-y));
- inset-inline-start:calc(50% + var(--settings-stop-icon) * var(--help-x) - 16px);
+ --help-side:1;
+ --help-offset:calc(var(--settings-stop-icon) / 2 + 10px);
+ position:absolute;z-index:1;
+ top:calc(var(--settings-stop-icon) / 2 + var(--help-rise,0px));
+ inset-inline-start:calc(50% + var(--help-side) * var(--help-offset));
+ translate:-50% -50%;
  background:var(--paper);
 }
-.settings-trail [data-amara-guide="setting-profile"]{--help-x:.10;--help-y:-.02}
-.settings-trail [data-amara-guide="setting-account"]{--help-x:.41;--help-y:.49}
-.settings-trail [data-amara-guide="setting-backup"]{--help-x:.38;--help-y:.06}
-.settings-trail [data-amara-guide="setting-storage"]{--help-x:-.46;--help-y:.30}
-.settings-trail [data-amara-guide="setting-share"]{--help-x:-.34;--help-y:.55}
-.settings-trail [data-amara-guide="setting-export"]{--help-x:.46;--help-y:.24}
+.settings-trail .home-fold:nth-child(odd)>.amara-guide-button{--help-rise:7px}
+.settings-trail .home-fold:nth-child(even)>.amara-guide-button{--help-rise:-7px}
+.settings-trail .home-fold:is(:nth-child(1),:nth-child(4),:nth-child(5))>.amara-guide-button{--help-side:-1}
 .settings-trail-path{color:var(--accent);opacity:.34}
 .settings-trail-path--short{display:none}
 @media(max-height:730px){
- :root[data-scenery][data-theme] .settings-fold-grid.settings-trail{grid-auto-rows:max(calc(var(--settings-stop-icon) + 72px),calc((100svh - 290px) / 2))}
+ :root[data-scenery][data-theme] .settings-fold-grid.settings-trail{padding-block-start:28px;grid-auto-rows:max(calc(var(--settings-stop-icon) + 72px),calc((100svh - 290px) / 2))}
  .settings-trail .home-fold{width:min(32%,178px);margin-top:0}
  .settings-trail .home-fold:nth-child(-n+3){grid-row:1}
  .settings-trail .home-fold:nth-child(n+4){grid-row:2}
  .settings-trail .home-fold:nth-child(1),.settings-trail .home-fold:nth-child(6){--trail-x:17%}
  .settings-trail .home-fold:nth-child(2),.settings-trail .home-fold:nth-child(5){--trail-x:50%;margin-top:5px}
  .settings-trail .home-fold:nth-child(3),.settings-trail .home-fold:nth-child(4){--trail-x:83%}
+ .settings-trail .home-fold:is(:nth-child(1),:nth-child(6))>.amara-guide-button{--help-side:1}
+ .settings-trail .home-fold:is(:nth-child(3),:nth-child(4))>.amara-guide-button{--help-side:-1}
+ .settings-trail .home-fold:is(:nth-child(2),:nth-child(5))>.amara-guide-button{top:-10px;inset-inline-start:50%}
  .settings-trail-path--tall{display:none}
  .settings-trail-path--short{display:inline}
 }
