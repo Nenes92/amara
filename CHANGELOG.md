@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Scie evidenziate nei filtri ad albero
+- Nel Diario e nel pannello Alimentazione, le scie si illuminano dalla radice fino al filtro attivo. I nodi intermedi conservano il loro aspetto.
+- File: `index.html`, `sw.js` (cache v147). Verificati in Chromium a 320, 390 e 960 px nei due temi percorso di Umido, selezione di un solo pulsante, ripristino e ingresso dal pannello nel Diario.
+
 ## 2026-12-05 — Tremolio casuale e rotazione dei promemoria
 - Le icone incomplete di «La nostra giornata» tremolano insieme, a intervalli casuali fra 7 e 15 secondi. Il fumetto segue un ritmo indipendente.
 - Dopo ogni bagliore il fumetto passa al promemoria successivo. Il giro parte dalle cure e prosegue con le attività ancora da completare.
