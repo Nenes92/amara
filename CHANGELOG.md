@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Riepiloghi del grafico e nomi dei pasti
+- Nei fumetti del grafico Cacche e Pasti hanno un titolo colorato con il numero e i dettagli sotto. Pipì, Passeggiate e Snack mantengono il riepilogo semplice.
+- Nel Diario «Alimentazione» raggruppa pasti e snack. Il pannello delle Statistiche dedicato ai soli pasti si chiama «Pasti».
+- File: `index.html`, `sw.js` (cache v141). Verificati in Chromium a 320, 390 e 960 px nei due temi i fumetti e la distinzione tra Pasti e Alimentazione.
+
 ## 2026-12-05 — Ricordi e testi scorrevoli
 - La sezione «Ricordi» presenta soltanto Foto e Video. Nel Diario, la categoria «Ricordi / Giochi» raccoglie entrambe le voci.
 - Le etichette e i valori lunghi delle caselle, i titoli degli allegati e il sottotitolo del Diario scorrono orizzontalmente quando lo spazio manca. Con il movimento ridotto il testo va a capo.
