@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Conteggi leggibili e nomi dei filtri del Diario
+- In Statistiche → Alimentazione i conteggi sono racchiusi in piccoli ovali accanto alle icone. Anche i numeri a più cifre restano su una riga.
+- Nel Diario i libri di Passeggiate e bisogni, Cure, Benessere e Acquisti riprendono il nome della categoria. Terapie è un ramo di Cure. Gli eventi con il titolo predefinito dei Ricordi si chiamano «Foto / video». Restano visibili i titoli personalizzati.
+- File interessati: `index.html` e `sw.js` (cache v153). Verificati in Chromium i due temi a 320, 390 e 960 px, i conteggi a due cifre, i filtri, le voci precedenti e la riapertura offline.
+
 ## 2026-12-05 — Nomi e scie sfumate nei filtri ad albero
 - Nel Diario e in Statistiche → Alimentazione ogni filtro mostra l’icona e il nome, su due righe se serve. In Alimentazione resta visibile il conteggio accanto all’icona.
 - La scia e il suo bagliore sfumano prima e dopo ogni nodo, lasciando in evidenza l’icona. L’alone è più marcato sulla scelta attiva.
