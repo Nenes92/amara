@@ -127,22 +127,27 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
  border-color:color-mix(in srgb,var(--section-color) 35%,var(--line));
 }
 #dialog [data-all-event-choices] .theme-quick>button{
- background:color-mix(in srgb,var(--section-color) 18%,var(--paper));
- border-color:color-mix(in srgb,var(--section-color) 46%,var(--line));
+ background:color-mix(in srgb,var(--section-color) 42%,var(--paper));
+ border-color:color-mix(in srgb,var(--section-color) 72%,var(--line));
  box-shadow:none;
 }
+#dialog [data-all-event-choices] button:not(:has(.event-shortcut-tags)) .event-shortcut-label{
+ font-weight:750;
+}
 #dialog [data-all-event-choices] .theme-quick>button:has(.event-shortcut-tags){
- background:color-mix(in srgb,var(--section-color) 4%,var(--paper));
- border-color:var(--line);
+ background:transparent;
+ border-color:color-mix(in srgb,var(--line) 45%,transparent);
 }
 #dialog [data-all-event-choices] button:has(.event-shortcut-tags) .qicon{
- filter:saturate(.2);
- opacity:.78;
+ filter:grayscale(1);
+ opacity:.48;
 }
 #dialog [data-all-event-choices] button:has(.event-shortcut-tags) .event-shortcut-label>span:first-child{
- color:color-mix(in srgb,var(--ink) 75%,var(--muted));
+ color:color-mix(in srgb,var(--ink) 55%,var(--muted));
 }
-#dialog [data-all-event-choices] .theme-quick>button:hover{border-color:var(--section-color)}
+#dialog [data-all-event-choices] .theme-quick>button:is(:hover,:focus-visible){
+ border-color:var(--section-color);
+}
 #dialog [data-all-event-choices] .event-shortcut-tags small{
  background:color-mix(in srgb,var(--section-color) 20%,var(--paper));
 }

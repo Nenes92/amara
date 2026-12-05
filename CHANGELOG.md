@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Più contrasto in «Tutti gli eventi»
+- Le voci già disponibili dalla Home hanno sfondo trasparente, icone grigie attenuate ed etichette leggibili. Le altre voci hanno sfondo pieno e titolo in evidenza.
+- File interessati: `index.html` e `sw.js` (cache v173). Verificate le regole selettive per trasparenza, etichette e focus.
+
 ## 2026-12-05 — Gerarchia visiva di «Tutti gli eventi»
 - Attenuati pulsanti e icone delle voci con etichetta «Preferiti» o «Oggi in breve». Le etichette conservano il contrasto e le altre voci hanno uno sfondo e un bordo più evidenti.
 - File interessati: `index.html` e `sw.js` (cache v172). Verificata la selezione degli stili nel CSS.
