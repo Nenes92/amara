@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Aiuti sfalsati e categorie oltre l’anteprima
+- I sei punti interrogativi delle Impostazioni occupano posizioni diverse attorno alle rispettive icone.
+- Nello Storico salute «Mostra altri» pulsa delicatamente se una categoria selezionata compare solo dopo i primi otto eventi. Con movimento ridotto l’evidenziazione è statica.
+- File: `index.html`, `sw.js` (cache v135). Verificati in Chromium a 320, 390 e 960 px, nei due temi, apertura dei fumetti, filtri combinati, caso Antiparassitario e movimento ridotto.
+
 ## 2026-12-05 — Storico salute in Statistiche e guide delle Impostazioni
 - In Statistiche, «Storico salute» sostituisce «Eventi per categoria» e apre lo stesso pannello in Cure. I filtri aggiornano un’unica cronologia al di sotto dei controlli, senza sovrapposizioni.
 - Il riquadro «7 giorni» torna sempre al riepilogo giornaliero degli ultimi sette giorni. I periodi più lunghi restano nel selettore in alto.

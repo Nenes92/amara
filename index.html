@@ -602,6 +602,19 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .story-more-control>span{display:inline-flex;align-items:center;gap:5px}
 .story-more-control [aria-hidden="true"]{font-size:16px}
 .story-more:not([open]) .story-more-less,.story-more[open] .story-more-more{display:none}
+[data-hidden-care-category]>.story-more:not([open]) .story-more-more{
+ padding:2px 9px;border-radius:999px;color:var(--ink);
+ background:color-mix(in srgb,var(--accent) 21%,var(--paper));
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 42%,transparent);
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-hidden-care-category]>.story-more:not([open]) .story-more-more{
+  animation:care-history-glow 2.2s ease-in-out 4;
+ }
+}
+@keyframes care-history-glow{
+ 50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent),0 0 11px 3px color-mix(in srgb,var(--accent) 33%,transparent)}
+}
 @media(max-width:350px){.story-art{width:40px;height:40px}.story-art svg{width:35px;height:35px}.story-bubble{padding:10px;gap:8px}}
 
 /* A little living landscape, with an illustrated daily companion. */
@@ -1323,9 +1336,16 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 :root[data-scenery][data-theme] .settings-trail .home-fold .fold-toggle[data-home-fold]{gap:4px}
 .settings-trail .fold-toggle:focus-visible{outline-offset:0}
 .settings-trail .home-fold>.amara-guide-button{
- position:absolute;z-index:1;top:3px;inset-inline-start:calc(50% + var(--settings-stop-icon) / 2 - 20px);
+ position:absolute;z-index:1;top:calc(var(--settings-stop-icon) * var(--help-y));
+ inset-inline-start:calc(50% + var(--settings-stop-icon) * var(--help-x) - 16px);
  background:var(--paper);
 }
+.settings-trail [data-amara-guide="setting-profile"]{--help-x:-.37;--help-y:.03}
+.settings-trail [data-amara-guide="setting-account"]{--help-x:.41;--help-y:.10}
+.settings-trail [data-amara-guide="setting-backup"]{--help-x:.39;--help-y:.52}
+.settings-trail [data-amara-guide="setting-storage"]{--help-x:-.42;--help-y:.49}
+.settings-trail [data-amara-guide="setting-share"]{--help-x:.27;--help-y:0}
+.settings-trail [data-amara-guide="setting-export"]{--help-x:-.31;--help-y:.18}
 .settings-trail-path{color:var(--accent);opacity:.34}
 .settings-trail-path--short{display:none}
 @media(max-height:730px){
@@ -2909,6 +2929,7 @@ function careHealthCategory(e){
  }
  return {key:e.type,label:{vet:'Visite veterinarie',vaccine:'Vaccini',health:'Osservazioni sanitarie'}[e.type]};
 }
+const careHealthPreviewLimit=8;
 function careHealthHistory(rows){
  if(!rows.length)return empty('Non ci sono ancora eventi sanitari.','🩺');
  const options=new Map();
@@ -2923,13 +2944,17 @@ function careHealthHistory(rows){
   </div>
   <button type="button" class="btn outline small" data-care-history-clear>Azzera filtri</button>
  </details>${amaraGuideButton('healthFilters')}</div>
- <div data-care-history-results>${historyPreview(rows,'year',8)}</div></section>`;
+ <div data-care-history-results>${historyPreview(rows,'year',careHealthPreviewLimit)}</div></section>`;
 }
 function updateCareHealthHistory(filter){
  const selected=new Set([...filter.querySelectorAll('input:checked')].map(input=>input.value));
  const rows=careHealthEvents().filter(e=>!selected.size||selected.has(careHealthCategory(e).key));
  filter.querySelector('[data-care-history-count]').textContent=selected.size?'· '+rows.length+' '+(rows.length===1?'risultato':'risultati'):'';
- filter.closest('.care-health-history').querySelector('[data-care-history-results]').innerHTML=rows.length?historyPreview(rows,'year',8):empty('Nessun evento corrisponde ai filtri.','🩺');
+ const results=filter.closest('.care-health-history').querySelector('[data-care-history-results]');
+ const visibleCategories=new Set(rows.slice(0,careHealthPreviewLimit).map(e=>careHealthCategory(e).key));
+ const hasHiddenCategory=selected.size>0&&rows.slice(careHealthPreviewLimit).some(e=>!visibleCategories.has(careHealthCategory(e).key));
+ results.toggleAttribute('data-hidden-care-category',hasHiddenCategory);
+ results.innerHTML=rows.length?historyPreview(rows,'year',careHealthPreviewLimit):empty('Nessun evento corrisponde ai filtri.','🩺');
 }
 
 function renderCare(){
