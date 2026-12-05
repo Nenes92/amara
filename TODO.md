@@ -1,7 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
-- [ ] Controllare su telefono le posizioni casuali e la raggiungibilità dei sei «?» nelle impostazioni e l’aggiornamento della PWA a v167.
+- [ ] Controllare su telefono le posizioni lungo il perimetro e la raggiungibilità dei sei «?» nelle impostazioni e l’aggiornamento della PWA a v168.
 - [ ] Provare su Android il ritorno fra pop-up e schede, le bozze dei moduli, gli allegati, il doppio Indietro nella PWA installata e l’aggiornamento a v165.
 - [ ] Controllare su telefono la dimensione della pasticca in «Cure attive», la leggibilità dei due simboli in Statistiche e l’aggiornamento della PWA a v163.
 - [ ] Verificare su telefono l’alone su tutto il polpastrello e sull’icona Cure alla chiusura di Storico salute da Statistiche, il tasto Indietro tra popup, filtri e schede e l’aggiornamento della PWA a v164.

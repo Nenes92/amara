@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Punti interrogativi lungo tutto il perimetro
+- Le posizioni dei sei «?» vengono sorteggiate lungo l’intero perimetro delle icone a ogni apertura di Impostazioni. Lo spazio attorno alle icone lascia liberi i testi.
+- File interessati: `index.html` e `sw.js` (cache v168). Verificati quadranti, margini e collisioni su 300 disposizioni simulate.
+
 ## 2026-12-05 — Posizioni casuali per i punti interrogativi
 - All’apertura di Impostazioni varia la posizione dei sei comandi di aiuto lungo i bordi esterni. Le posizioni restano stabili durante la visita.
 - File interessati: `index.html` e `sw.js` (cache v167). Verificate estrazione, stabilità e applicazione delle posizioni nel markup.
