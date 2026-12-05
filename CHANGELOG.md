@@ -1,4 +1,10 @@
 # Registro modifiche
+## 2026-12-05 — Storico salute in Statistiche e guide delle Impostazioni
+- In Statistiche, «Storico salute» sostituisce «Eventi per categoria» e apre lo stesso pannello in Cure. I filtri aggiornano un’unica cronologia al di sotto dei controlli, senza sovrapposizioni.
+- Il riquadro «7 giorni» torna sempre al riepilogo giornaliero degli ultimi sette giorni. I periodi più lunghi restano nel selettore in alto.
+- Ogni tappa delle Impostazioni ha un punto interrogativo che apre la guida di Amara.
+- File: `index.html`, `sw.js` (cache v134). Verificati in Chromium a 320, 390 e 960 px, nei due temi, apertura dello Storico da Statistiche, filtri combinati, Mostra altri, ripristino del riepilogo e apertura delle sei guide e dei pannelli.
+
 ## 2026-12-05 — Fumetti di Amara e nuove guide
 - Più spazio tra testi e contorni nella nuvoletta della Home e nelle guide, anche quando il testo va a capo. La nuvola delle guide resta fissa se il contenuto scorre.
 - Nuovi punti interrogativi presso Preferiti, periodo del Diario, Programmi di cura, filtri dello Storico salute, Alimentazione e Conservazione dei dati.
