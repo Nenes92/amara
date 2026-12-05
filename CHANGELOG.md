@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Punti interrogativi visibili sopra le icone
+- Le tappe delle Impostazioni lasciano visibile la parte sporgente dei pulsanti di aiuto, anche quando il punto interrogativo è sorteggiato sopra l’icona.
+- File interessati: `index.html` e `sw.js` (cache v169). Verificata la regola di stile limitata alle Impostazioni.
+
 ## 2026-12-05 — Punti interrogativi lungo tutto il perimetro
 - Le posizioni dei sei «?» vengono sorteggiate lungo l’intero perimetro delle icone a ogni apertura di Impostazioni. Lo spazio attorno alle icone lascia liberi i testi.
 - File interessati: `index.html` e `sw.js` (cache v168). Verificati quadranti, margini e collisioni su 300 disposizioni simulate.
