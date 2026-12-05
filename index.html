@@ -262,7 +262,6 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 :root[data-theme="dark"] .meal-pick-starch{background:#65533d}:root[data-theme="dark"] .meal-pick-produce{background:#42533e}
 .extras-picker .meal-pick[aria-pressed=true]{border:2px solid var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .extras-picker .meal-pick[aria-pressed=true]::after{content:'✓';position:absolute;right:6px;top:5px;border-radius:50%;background:var(--accent);color:var(--paper);width:19px;height:19px;display:grid;place-items:center;font-size:12px}
-.meal-edit-extras{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:0}.meal-extra-check{display:flex;flex-direction:row;align-items:center;gap:8px}.meal-extra-check input{width:auto;accent-color:var(--accent)}
 .meal-extra-row{display:flex;flex-direction:column;gap:3px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}.meal-extra-row small{color:var(--muted)}.meal-recent h3{font-size:14px;margin:12px 0 4px}
 .meal-graph-base,.meal-graph-extra{font-family:system-ui,'Apple Color Emoji','Noto Color Emoji',sans-serif}
 
@@ -872,17 +871,29 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
 .event-entry .entry-guide{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:var(--ink)}
 .entry-guide>span{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:16px;background:color-mix(in srgb,var(--soft) 64%,var(--paper))}
 .entry-guide svg{display:block;width:39px;height:39px}
-.entry-picks{display:flex;flex-wrap:wrap;gap:6px;min-width:0;margin:0;padding:0;border:0}
+.entry-picks{min-width:0;margin:0;padding:0;border:0}
 .entry-picks legend{padding:0 0 5px;color:var(--muted);font-size:13px;font-weight:650}
 .game-picks{margin-bottom:9px}
-.entry-chip,.entry-choice{position:relative;font-size:12px}
+.entry-choice-grid{display:grid;grid-template-columns:repeat(var(--choice-columns,3),minmax(0,1fr));gap:5px}
+.entry-choice-grid.entry-choices-paired{--choice-columns:2}
+.entry-chip{position:relative;display:grid;min-width:0}
 .entry-chip>input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.entry-chip>span,.entry-choice,.event-entry .meal-extra-check{display:flex;align-items:center;gap:4px;min-height:36px;padding:5px 9px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
-.entry-chip>input:checked+span,.entry-choice[aria-pressed="true"],.event-entry .meal-extra-check:has(input:checked){border-color:var(--accent);background:var(--soft);font-weight:750}
-.entry-chip>input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
-.event-entry .meal-edit-extras{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0}
-.event-entry .meal-edit-extras legend{padding-bottom:4px}
-.event-entry .meal-extra-check input{flex:none}
+.entry-chip>.entry-choice,.entry-choice-grid>.entry-choice{
+ position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;
+ min-width:0;min-height:48px;padding:4px 3px;border:1px solid var(--line);border-radius:11px;
+ background:color-mix(in srgb,var(--paper) 78%,var(--soft));color:var(--ink);
+ font-size:11px;line-height:1.18;text-align:center;overflow-wrap:anywhere;
+}
+.entry-chip>.entry-choice{pointer-events:none}
+.entry-choice-icon{display:grid;place-items:center;width:22px;height:22px;font-size:16px;line-height:1}
+.entry-choice-icon svg{display:block;width:100%;height:100%}
+.entry-choice-grid .entry-choice[aria-pressed="true"],.entry-chip>input:checked+.entry-choice{
+ border-color:var(--accent);background:var(--soft);
+}
+.entry-choice-grid .entry-choice[aria-pressed="true"]::after,.entry-chip>input:checked+.entry-choice::after{
+ content:"";position:absolute;inset:4px 4px auto auto;width:5px;height:5px;border-radius:50%;background:var(--accent);
+}
+.entry-chip>input:focus-visible+.entry-choice{outline:2px solid var(--accent);outline-offset:1px}
 .event-entry .entry-options{margin-top:8px;border:1px solid var(--line);border-radius:13px}
 .event-entry .entry-options summary{padding:8px 10px;cursor:pointer;color:var(--ink);font-size:13px}
 .event-entry .entry-options[open] summary{color:var(--accent);font-weight:700}
@@ -1474,9 +1485,6 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 .entry-edit-bubble.entry-bubble-closing{position:absolute;z-index:2;pointer-events:none;animation:entry-bubble-out .14s ease-in both}
 .entry-bubble-actions{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-top:8px}
 .entry-choice-caption{display:block;margin:2px 0 5px;color:var(--muted);font-size:.8rem}
-.entry-answer-row{display:flex;flex-wrap:wrap;gap:5px}
-.entry-answer-row .entry-choice{font-size:.79rem;min-height:34px;padding:4px 9px;border-radius:999px}
-.entry-answer-row .entry-choice[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--ink);font-weight:700}
 .dialog:has(.event-entry,#planForm,#profileForm,#accountPasswordForm){width:min(410px,calc(100vw - 32px))}
 .event-entry .entry-toolbox{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .event-entry .entry-options{flex:1 1 0;min-width:0;margin:0;background:color-mix(in srgb,var(--paper) 69%,var(--soft))}
@@ -1553,7 +1561,7 @@ function bindDiaryMeal(form,row){
  };
 }
 function extrasFields(e){
- return `<fieldset class="full meal-edit-extras"><legend>Aggiunte alle crocchette</legend>${Object.entries(mealExtras).map(([k,o])=>`<label class="meal-extra-check"><input type="checkbox" name="mealExtra" value="${k}" ${extrasOf(e||{}).includes(k)?'checked':''}> ${o.icon} ${o.label}</label>`).join('')}</fieldset>`;
+ return `<fieldset class="full entry-picks entry-choice-grid"><legend>Aggiunte alle crocchette</legend>${Object.entries(mealExtras).map(([k,o])=>`<label class="entry-chip"><input type="checkbox" name="mealExtra" value="${k}" ${extrasOf(e||{}).includes(k)?'checked':''}><span class="entry-choice">${entryChoiceContent(o.label,o.icon)}</span></label>`).join('')}</fieldset>`;
 }
 let mealExtraTarget=null,mealExtraSelection=new Set();
 function mealChooser(row){
@@ -3767,6 +3775,20 @@ function render(){closeEventBubble();hideGraphMini();cancelGraphHold();if(!curre
 const entryControlSelector='input:not([type=hidden],[type=file],[type=checkbox],[type=radio],[readonly]),textarea:not([readonly]),select';
 const entryControls=new WeakMap();
 let activeEntry=null,entryBubbleIndex=0;
+const entryChoiceIcons={
+ kind:['kibblebag','wet','snack','leash','training','groom','health','purchase'],
+ foodType:['kibble','wet','🍚','🍝'],
+ stool:['💩','🪨','🟤','💧','💦','🫧','🩸','👁️'],
+ mood:['😌','🐾','⚡','🐕','💨','💤','•'],
+ meal:['🌅','☀️','🌙','🍽️'],
+ appetite:['🍽️','😋','🥄','—'],
+ severity:['◔','◑','●','—'],
+ certainty:['✓','?'],
+ intervalUnit:['🕒','calendar','calendar','calendar','meal']
+};
+function entryChoiceContent(label,icon){
+ return `<span class="entry-choice-icon" aria-hidden="true">${/^[a-z]+$/.test(icon)?cuteEventArt(icon):esc(icon)}</span><span>${esc(label)}</span>`;
+}
 const entryIcons={symptom:'💗',severity:'💗',notes:'✍️',note:'✍️',name:'🐾',title:'✏️',cost:'🪙',kg:'⚖️',place:'📍',activity:'🎾',hQ:'🔎'};
 function entryButton(label,className){
  const button=document.createElement('button');
@@ -3849,10 +3871,15 @@ function compactEntryControls(root){
   if(control.tagName==='SELECT'){
    const caption=document.createElement('span'),answers=document.createElement('div');
    caption.className='entry-choice-caption';caption.textContent=label;
-   answers.className='entry-answer-row';answers.setAttribute('role','group');answers.setAttribute('aria-label',label);
+   answers.className='entry-choice-grid';
+   if(control.options.length>4)card.classList.add('full');
+   else if(control.options.length!==3)answers.classList.add('entry-choices-paired');
+   answers.setAttribute('role','group');answers.setAttribute('aria-label',label);
    state.answers=answers;
    for(const option of control.options){
-    const button=entryButton(option.label,'entry-choice');button.dataset.value=option.value;
+    const button=entryButton('','entry-choice');button.dataset.value=option.value;
+    const index=choices[control.name]?.indexOf(option.value)??option.index;
+    button.innerHTML=entryChoiceContent(option.label,entryChoiceIcons[control.name]?.[index]||'—');
     button.onclick=()=>{if(closeEntryEditor(true,false)&&control.isConnected){commitEntryChoice(state,option.value);refreshEntry(state);}};
     answers.append(button);
    }
@@ -3966,10 +3993,9 @@ const eventEntryGuides={
 };
 const gameSuggestions=[['👃','Gioco olfattivo'],['🎾','Riporto'],['🧩','Problem solving'],['🐾','Allenamento']];
 function mealTimeChoices(current){
- const icons=['🌅','☀️','🌙','🍽️'];
- return `<fieldset class="entry-picks full"><legend>Tipo di pasto</legend>
- ${choices.meal.map((value,i)=>`<label class="entry-chip"><input type="radio" name="meal" value="${esc(value)}" ${value===current?'checked':''}><span><span aria-hidden="true">${icons[i]}</span> ${esc(value)}</span></label>`).join('')}
- <label class="entry-chip"><input type="radio" name="meal" value="" ${!choices.meal.includes(current)?'checked':''}><span>Non indicato</span></label></fieldset>`;
+ return `<fieldset class="entry-picks entry-choice-grid full"><legend>Tipo di pasto</legend>
+ ${choices.meal.map((value,i)=>`<label class="entry-chip"><input type="radio" name="meal" value="${esc(value)}" ${value===current?'checked':''}><span class="entry-choice">${entryChoiceContent(value,entryChoiceIcons.meal[i])}</span></label>`).join('')}
+ <label class="entry-chip"><input type="radio" name="meal" value="" ${!choices.meal.includes(current)?'checked':''}><span class="entry-choice">${entryChoiceContent('Non indicato','—')}</span></label></fieldset>`;
 }
 function eventEntryBody(type,e,data,shared){
  const c=C[type],guide=eventEntryGuides[type];
@@ -3985,7 +4011,7 @@ function eventEntryBody(type,e,data,shared){
  const media=`<div class="entry-media">${photoPickers('eventMedia',{multiple:true,video:true})}<div class="media-preview" id="draftMedia"></div></div>`;
  const inlineMedia=type==='memory'||attachmentCount;
  const mediaGroup=inlineMedia?'':`<details class="entry-options"><summary>${cuteEventArt('memory')}<span>Foto e video</span></summary>${media}</details>`;
- const games=type==='training'?`<div class="entry-picks game-picks" role="group" aria-label="Idee per il gioco">${gameSuggestions.map(([icon,value])=>`<button type="button" class="entry-choice" data-game-choice="${esc(value)}" aria-pressed="${value===data.activity}"><span aria-hidden="true">${icon}</span> ${esc(value)}</button>`).join('')}</div>`:'';
+ const games=type==='training'?`<div class="entry-picks entry-choice-grid entry-choices-paired game-picks" role="group" aria-label="Idee per il gioco">${gameSuggestions.map(([icon,value])=>`<button type="button" class="entry-choice" data-game-choice="${esc(value)}" aria-pressed="${value===data.activity}">${entryChoiceContent(value,icon)}</button>`).join('')}</div>`:'';
  return `<form id="eventForm" class="event-entry" data-entry-type="${type}">
  <div class="entry-guide"><span aria-hidden="true">${cuteEventArt(type)}</span><strong>${esc(guide.prompt)}</strong></div>
  ${games}

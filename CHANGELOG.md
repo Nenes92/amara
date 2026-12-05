@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Griglie illustrate nelle schede
+- In Nuovo acquisto le nove categorie occupano una griglia a tre colonne a tutta larghezza, con icone e stato selezionato evidenziato.
+- Lo stesso stile è usato per le scelte nelle schede, comprese categorie, pasti e aggiunte, salute, comportamento e gioco.
+- File: `index.html`, `sw.js` (cache v142). Verificati in Chromium a 320, 390 e 960 px nei due temi selezione, tastiera, campi delle crocchette e salvataggio di acquisti e pasti.
+
 ## 2026-12-05 — Riepiloghi del grafico e nomi dei pasti
 - Nei fumetti del grafico Cacche e Pasti hanno un titolo colorato con il numero e i dettagli sotto. Pipì, Passeggiate e Snack mantengono il riepilogo semplice.
 - Nel Diario «Alimentazione» raggruppa pasti e snack. Il pannello delle Statistiche dedicato ai soli pasti si chiama «Pasti».
