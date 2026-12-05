@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Sentieri dei filtri in Alimentazione
+- Nel pannello delle Statistiche, «Tutti i pasti» si dirama verso Solo crocchette, Con aggiunte e Snack. Da Con aggiunte partono tre scie per Pasta / riso, Frutta e verdura e Umido. La disposizione lascia spazio all’anteprima degli eventi.
+- File: `index.html`, `sw.js` (cache v145). Verificati in Chromium a 320, 390 e 960 px nei due temi disposizione, filtri, anteprima, periodo e collegamento al Diario.
+
 ## 2026-12-05 — Richiami visivi della Home
 - Le icone incomplete di «La nostra giornata» si animano a piccoli intervalli sfalsati. Il fumetto di Amara e le schede o i polpastrelli a cui rimanda brillano insieme durante il richiamo.
 - Il fumetto dà precedenza alle cure da registrare o vicine, mostrando fino a due nomi, poi alle attività incomplete. Il movimento ridotto disattiva i richiami automatici.

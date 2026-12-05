@@ -372,7 +372,7 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 :root[data-scenery="forest"][data-theme="dark"] .home-care-grid .care-counter[data-care-alert="soon"],:root[data-scenery="forest"][data-theme="dark"] .fold-grid .fold-toggle[data-care-alert="soon"]{background:var(--alert-bg);border-color:var(--alert-border)}
 :root[data-scenery="forest"][data-theme="dark"] .home-care-grid .care-counter[data-care-alert="due"],:root[data-scenery="forest"][data-theme="dark"] .fold-grid .fold-toggle[data-care-alert="due"]{background:var(--alert-bg);border-color:var(--alert-border)}
 
-.kibble-inline{display:inline-block;width:1.55em;height:1.55em;vertical-align:-.36em;flex:none;overflow:visible}.fold-icon .kibble-inline,.qicon .kibble-inline,.event-icon .kibble-inline{width:26px;height:26px}.meal-breakdown .kibble-inline{width:28px;height:28px}.stats-chart-note .kibble-inline{width:22px;height:22px}
+.kibble-inline{display:inline-block;width:1.55em;height:1.55em;vertical-align:-.36em;flex:none;overflow:visible}.fold-icon .kibble-inline,.qicon .kibble-inline,.event-icon .kibble-inline{width:26px;height:26px}.stats-chart-note .kibble-inline{width:22px;height:22px}
 
 .overview-chart{min-width:0}.overview-svg{display:block;width:100%;height:auto}.overview-band{fill:var(--soft);opacity:.28}.overview-lane:nth-child(even) .overview-band{fill:var(--tone2,var(--soft));opacity:.28}.overview-lane-label{fill:var(--ink);font-weight:650;font-size:10px}.overview-base{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;opacity:.65}.overview-count{font-size:11px;font-weight:750;paint-order:stroke;stroke:var(--paper);stroke-width:2px;stroke-linejoin:round}.overview-date{font-size:10px;fill:var(--muted)}.overview-extra{font-size:17px;font-family:system-ui,'Apple Color Emoji','Noto Color Emoji',sans-serif}.overview-averages{gap:7px}.overview-averages>span:first-child{width:100%;font-weight:650}.overview-mean{display:inline-flex;align-items:center;gap:3px;background:var(--paper);padding:4px 7px;border-radius:8px}.overview-return{display:flex;justify-content:flex-end;margin-top:8px}
 
@@ -1202,26 +1202,34 @@ body::before,#dialogBody::before{
 .supply-row:nth-of-type(even) .supply-meta{justify-content:flex-end}
 .supply-meta strong{color:var(--ink);font-size:12px;white-space:nowrap}
 .supply-meta .btn{min-height:32px}
-.food-filters,.meal-breakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}
-.food-filters{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.08fr)}
-.food-filters>[data-food-filter="snack"]{margin-inline-start:5px;--meal-tone:#bd9dcb}
+.food-summary{margin-bottom:8px}
+.food-toolbar{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.dialog .food-toolbar .stats-ranges{flex:1;margin:0}
+.food-tree{
+ position:relative;isolation:isolate;display:grid;max-width:460px;margin-inline:auto;
+ grid-template-areas:". plain starch" "meal mixed produce" ". snack wet";
+ grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(13px,5vw,25px);row-gap:4px;
+}
+.food-tree>[data-food-filter="meal"]{grid-area:meal;align-self:center;transform:translateY(-4px)}
+.food-tree>[data-food-filter="plain-meals"]{grid-area:plain;transform:translateX(-2px)}
+.food-tree>[data-food-filter="mixed-meals"]{grid-area:mixed;transform:translateX(3px)}
+.food-tree>[data-food-filter="snack"]{grid-area:snack;transform:translateX(-5px);--meal-tone:#bd9dcb}
+.food-tree>[data-food-filter="starch"]{grid-area:starch;transform:translateY(2px);--meal-tone:#88b9c9}
+.food-tree>[data-food-filter="produce"]{grid-area:produce;--meal-tone:#8fba78}
+.food-tree>[data-food-filter="wet"]{grid-area:wet;transform:translateY(-2px);--meal-tone:#d9a971}
 .food-filter{
- --meal-tone:var(--gold);display:grid;justify-items:center;align-content:center;
- gap:3px;min-width:0;padding:6px 2px;border:1px solid color-mix(in srgb,var(--meal-tone) 28%,var(--line));
+ --meal-tone:var(--gold);display:grid;grid-template-columns:1fr 1fr;justify-items:center;align-content:center;
+ gap:2px 3px;min-width:0;min-height:42px;padding:4px 2px;border:1px solid color-mix(in srgb,var(--meal-tone) 28%,var(--line));
  border-radius:11px;text-align:center;overflow-wrap:anywhere;
  background:color-mix(in srgb,var(--meal-tone) 12%,var(--paper));color:var(--ink);
 }
 .food-filter[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft)}
-.food-filter-icon{display:grid;place-items:center;width:25px;height:25px;font-size:19px}
-.food-filter-icon svg,.meal-row-icon svg{display:block;width:25px;height:25px}
-.meal-breakdown [data-food-filter="starch"]{--meal-tone:#88b9c9}
-.meal-breakdown [data-food-filter="produce"]{--meal-tone:#8fba78}
-.meal-breakdown [data-food-filter="wet"]{--meal-tone:#d9a971}
-.food-filter>b{font-size:15px;line-height:1.05}
-.food-filter>small{font-size:10px;line-height:1.15}
-.food-summary{margin-bottom:10px}
-.food-summary h3,.meal-recent h3{margin:0;font-size:14px}
-.food-summary .tagline{margin:6px 0}
+.food-filter-icon{display:grid;place-items:center;justify-self:end;width:19px;height:19px;font-size:15px}
+.food-filter-icon svg{display:block;width:19px;height:19px}
+.meal-row-icon svg{display:block;width:25px;height:25px}
+.food-filter>b{align-self:center;justify-self:start;font-size:13px;line-height:1.05}
+.food-filter>small{grid-column:1/-1;font-size:10px;line-height:1.15}
+.meal-recent h3{margin:0;font-size:14px}
 .meal-recent{margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 32%,transparent)}
 .meal-recent-list{max-width:510px;margin:9px auto 0}
 .meal-recent-list .meal-extra-row{
@@ -1584,7 +1592,7 @@ function saveMealExtras(){
  });
 }
 const foodFilters={
- meal:{label:'Pasti',icon:counterArt('meal')},
+ meal:{label:'Tutti i pasti',icon:counterArt('meal')},
  'plain-meals':{label:'Solo crocchette',icon:kibbleIcon()},
  'mixed-meals':{label:'Con aggiunte',icon:cuteEventArt('wet')},
  snack:{label:'Snack',icon:counterArt('snack')},
@@ -1605,11 +1613,13 @@ function mealFoodPanel(list){
   const {label,icon}=foodFilters[key];
   return `<button type="button" class="food-filter" data-food-filter="${key}" aria-pressed="${key==='meal'}"><span class="food-filter-icon" aria-hidden="true">${icon}</span><b>${list.filter(e=>foodMatches(e,key)).length}</b><small>${esc(label)}</small></button>`;
  };
- return `${statsRangeButtons('Periodo dell’alimentazione')}
- <section class="food-summary">
-  <div class="food-filters" role="group" aria-label="Filtri alimentazione">${['meal','plain-meals','mixed-meals','snack'].map(filterButton).join('')}</div>
-  <div class="amara-guide-heading"><h3>Aggiunte</h3>${amaraGuideButton('foodPeriod')}</div>
-  <div class="meal-breakdown" role="group" aria-label="Filtra per aggiunta">${Object.keys(mealExtras).map(filterButton).join('')}</div>
+ const branches='M48 72C94 72 100 19 145 22 M48 72C92 56 105 85 150 73 M48 72C90 77 94 128 144 128 M151 73C200 74 203 23 254 26 M151 73C196 53 213 87 254 74 M151 73C195 74 207 124 252 126';
+ return `<section class="food-summary">
+  <div class="food-toolbar">${statsRangeButtons('Periodo dell’alimentazione')}${amaraGuideButton('foodPeriod')}</div>
+  <div class="food-tree" role="group" aria-label="Filtri alimentazione">
+   ${diaryMiniTrail(branches,'0 0 300 150')}
+   ${['meal','plain-meals','mixed-meals','snack',...Object.keys(mealExtras)].map(filterButton).join('')}
+  </div>
  </section>
  <section class="meal-recent" data-food-preview>${foodPreview(list,'meal')}</section>
  <div class="fold-actions"><button class="btn outline small" data-action="meal-history">Apri nel Diario</button></div>`;
