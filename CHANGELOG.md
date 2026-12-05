@@ -1,4 +1,10 @@
 # Registro modifiche
+## 2026-12-05 — Registra dalla cronologia e riparti dalla vista iniziale
+- «Aggiungi evento» nella cronologia del Diario apre la registrazione del ramo selezionato. Nelle categorie che comprendono più tipi propone le relative scelte. Il comando è disponibile anche quando l’elenco è vuoto.
+- Al cambio di scheda la vista torna alle impostazioni iniziali. I collegamenti diretti aprono la sezione o il filtro indicato. Un salvataggio nella stessa scheda conserva la vista corrente.
+- «Salute» diventa «Sintomi e osservazioni». Nel campo di testo compaiono esempi come tosse, starnuti e morsi alla coda.
+- File interessati: `index.html` e `sw.js` (cache v154). Verificati in Chromium a 320, 390 e 960 px nei due temi i rami del Diario, il salvataggio di una visita, il cambio scheda, i collegamenti diretti e la riapertura offline.
+
 ## 2026-12-05 — Conteggi leggibili e nomi dei filtri del Diario
 - In Statistiche → Alimentazione i conteggi sono racchiusi in piccoli ovali accanto alle icone. Anche i numeri a più cifre restano su una riga.
 - Nel Diario i libri di Passeggiate e bisogni, Cure, Benessere e Acquisti riprendono il nome della categoria. Terapie è un ramo di Cure. Gli eventi con il titolo predefinito dei Ricordi si chiamano «Foto / video». Restano visibili i titoli personalizzati.
