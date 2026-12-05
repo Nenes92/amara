@@ -126,6 +126,9 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .theme-quick button{background:var(--paper);min-width:0;line-height:1.2}
 .theme-quick button>span:last-child{overflow-wrap:anywhere}
 .all-events-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.event-shortcut-label{display:grid;min-width:0;gap:4px}
+.event-shortcut-tags{display:flex;flex-wrap:wrap;gap:3px}
+.event-shortcut-tags small{border-radius:8px;padding:1px 5px;background:var(--soft);color:var(--ink);font-size:.72em;line-height:1.35}
 .favorite-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .fav-option{display:flex!important;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 7px;font-size:12px;line-height:1.3;min-width:0;color:var(--ink);cursor:pointer}
 .fav-option input[type=checkbox]{width:17px;height:17px;margin:0;flex-shrink:0;accent-color:var(--accent)}
@@ -1913,6 +1916,11 @@ function restoreModal(frame){
  ({activeFoldModal,mediaViewer,mediaDraft,formPlanLink,mealExtraTarget,mealExtraSelection,modalReturnFocus}=frame);
  modalHistoryToken=historyStep;
  $('#dialogBody').replaceChildren(...frame.nodes);
+ const choices=$('#dialogBody [data-all-event-choices]');
+ if(choices){
+  const current=themedShortcuts();
+  if(choices.innerHTML!==current)choices.innerHTML=current;
+ }
  setModalChrome(frame.title,frame.wide,frame.scope);
  $('#dialog').scrollTop=frame.scroll;
  (frame.focus?.isConnected?frame.focus:$('#closeModal')).focus({preventScroll:true});
@@ -2012,6 +2020,7 @@ function renderNav(){ $('#settingsTop').innerHTML=cuteEventArt('profile');$('#na
 function avatar(){return `<div class="avatar">${profile.photo?`<img alt="Foto del cane" src="${objectURL(profile.photo)}">`:'🐕'}</div>`;}
 function empty(text,icon='🐾'){return `<div class="empty"><span class="big">${cartoonIcon(icon)}</span>${esc(text)}</div>`;}
 function eventTitle(e){
+ if(e.type==='meal')return 'Pasto';
  if(e.type==='memory'&&e.title==='Ricordo / foto / video')return C.memory.label;
  return e.title||e.data?.product||e.data?.activity||e.data?.symptom||(isProbablePoop(e)?'Cacca incerta':C[e.type]?.label)||'Evento';
 }
@@ -2228,8 +2237,15 @@ function expenseGraphArt(d,size){
  return types.map((k,i)=>{const row=Math.floor(i/cols),count=Math.min(cols,n-row*cols),x=d.x+(i%cols-(count-1)/2)*step,y=d.y+(row-(rows-1)/2)*step;const body=cuteEventArt(k).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');return '<g transform="translate('+(x-icon/2)+' '+(y-icon/2)+') scale('+(icon/64)+')">'+body+'</g>';}).join('');
 }
 function favoriteIconButton(k){const c=shortcutInfo(k);return '<button type="button" data-shortcut-category="'+shortcutCategory(k)+'" '+(k==='kibble'?'data-action="buy-kibble"':'data-new="'+k+'"')+' aria-label="'+esc(c.label)+'"><span class="favorite-art">'+cuteEventArt(k)+'</span><span class="favorite-label">'+esc(({dose:'Medicina',vet:'Veterinario',vaccine:'Vaccino',parasite:'Antiparassitario',purchase:'Acquisto',memory:'Ricordo',training:'Gioco',groom:'Toeletta',kibble:'Crocchette',snack:'Snack'})[k]||c.label)+'</span></button>';}
-function shortcutButton(k){const c=shortcutInfo(k);return `<button data-shortcut-category="${shortcutCategory(k)}" ${k==='kibble'?'data-action="buy-kibble"':'data-new="'+k+'"'}><span class="qicon">${cuteEventArt(k)}</span><span>${esc(c.label)}</span></button>`;}
-function themedShortcuts(){return eventThemes.map(g=>`<section class="event-theme"><h3><span>${cartoonIcon(g.icon)}</span> ${esc(g.name)}</h3><div class="quick theme-quick">${g.keys.map(shortcutButton).join('')}</div></section>`).join('');}
+function shortcutButton(k,locations=[]){
+ const c=shortcutInfo(k);
+ const tags=locations.length?`<span class="event-shortcut-tags">${locations.map(label=>`<small>${esc(label)}</small>`).join('')}</span>`:'';
+ return `<button data-shortcut-category="${shortcutCategory(k)}" ${k==='kibble'?'data-action="buy-kibble"':'data-new="'+k+'"'}><span class="qicon">${cuteEventArt(k)}</span><span class="event-shortcut-label"><span>${esc(c.label)}</span>${tags}</span></button>`;
+}
+function themedShortcuts(){
+ const counters=favoriteCounters(),saved=favorites();
+ return eventThemes.map(g=>`<section class="event-theme"><h3><span>${cartoonIcon(g.icon)}</span> ${esc(g.name)}</h3><div class="quick theme-quick">${g.keys.map(k=>shortcutButton(k,[...(counters.includes(k)?['Oggi in breve']:[]),...(saved.includes(k)?['Preferiti']:[])])).join('')}</div></section>`).join('');
+}
 function favoriteEditor(){
  const selected=favorites(),counters=favoriteCounters();
  modal('Personalizza la home',`<form id="favoritesForm"><p class="muted">Scegli quali contatori a un tocco e quali moduli dettagliati tenere nella home. Le cure attive restano nel loro riquadro.</p><h3 class="fav-heading">Contatori di oggi</h3><div class="favorite-options">${counterTypes.map(k=>`<label class="fav-option"><input type="checkbox" name="counter" value="${k}" ${counters.includes(k)?'checked':''}><span>${cuteEventArt(k)} ${esc(counterLabels[k])}</span></label>`).join('')}</div><h3 class="fav-heading">Eventi preferiti</h3>${eventThemes.map(g=>`<section class="event-theme"><h3>${cartoonIcon(g.icon)} ${esc(g.name)}</h3><div class="favorite-options">${g.keys.map(k=>`<label class="fav-option"><input type="checkbox" name="favorite" value="${k}" ${selected.includes(k)?'checked':''}><span>${cuteEventArt(k)} ${esc(shortcutInfo(k).label)}</span></label>`).join('')}</div></section>`).join('')}<div class="form-actions"><button type="button" class="btn outline" data-action="reset-favorites">Ripristina predefiniti</button><button type="submit" class="btn">Salva preferiti</button></div></form>`);
@@ -4474,10 +4490,10 @@ function addHistoryEvent(){
    $('#eventForm').querySelector('[name="mealExtra"][value="'+subtype+'"]').checked=true;
   }
  }else if(group){
-  modal('Aggiungi · '+historyThemeLabels[theme],`<div class="event-theme"><div class="quick theme-quick">${group.keys.map(shortcutButton).join('')}</div></div>`);
+  modal('Aggiungi · '+historyThemeLabels[theme],`<div class="event-theme"><div class="quick theme-quick">${group.keys.map(k=>shortcutButton(k)).join('')}</div></div>`);
  }else choose();
 }
-function choose(){modal('Tutti gli eventi',`<div class="all-events-top"><p class="muted">Scegli cosa registrare, per tematica.</p><button class="btn outline small" data-action="favorites">Preferiti</button></div>${themedShortcuts()}`);}
+function choose(){modal('Tutti gli eventi',`<div class="all-events-top"><p class="muted">Le voci senza etichetta sono gli altri eventi.</p><button class="btn outline small" data-action="favorites">Preferiti</button></div><div data-all-event-choices>${themedShortcuts()}</div>`);}
 
 function photoPickers(id,{multiple=false,video=false,profile=false}={}){
  const accept=video?'image/*,video/*':'image/*';

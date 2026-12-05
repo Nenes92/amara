@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Pasti nel Diario e scorciatoie riconoscibili
+- Gli eventi di alimentazione registrati come pasto mostrano «Pasto» nelle cronologie. Il tipo di alimento e le aggiunte restano nei dettagli.
+- «Tutti gli eventi» indica le voci già presenti in «Oggi in breve» o nei Preferiti in base alla configurazione del profilo.
+- File interessati: `index.html` e `sw.js` (cache v170). Verificati titoli e combinazioni delle etichette nel markup.
+
 ## 2026-12-05 — Punti interrogativi visibili sopra le icone
 - Le tappe delle Impostazioni lasciano visibile la parte sporgente dei pulsanti di aiuto, anche quando il punto interrogativo è sorteggiato sopra l’icona.
 - File interessati: `index.html` e `sw.js` (cache v169). Verificata la regola di stile limitata alle Impostazioni.
