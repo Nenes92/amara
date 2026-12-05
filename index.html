@@ -2741,53 +2741,61 @@ function homeElementOnScreen(element){
  const {top,bottom}=element.getBoundingClientRect();
  return bottom>0&&top<window.innerHeight;
 }
+function homeWiggleFrames(scale,angle,shift=0){
+ const enlarged=(rotation=0)=>`translateX(${shift}px) ${rotation?`rotate(${rotation}deg) `:''}scale(${scale})`;
+ return [
+  {transform:'none',offset:0,easing:'ease-out'},
+  {transform:enlarged(),opacity:1,offset:.22},
+  {transform:enlarged(-angle),opacity:1,offset:.34},
+  {transform:enlarged(angle),opacity:1,offset:.46},
+  {transform:enlarged(-angle*.75),opacity:1,offset:.58},
+  {transform:enlarged(angle*.625),opacity:1,offset:.70},
+  {transform:enlarged(),opacity:1,offset:.78,easing:'ease-in-out'},
+  {transform:'none',offset:1}
+ ];
+}
 function scheduleProgressReminder(){
  progressReminderTimer=setTimeout(()=>{
   if(!$('.hero-speech')){progressReminderTimer=undefined;return;}
   if(homeRemindersCanPulse()){
    document.querySelectorAll('.progress-mini[data-done="false"] svg').forEach(icon=>{
     if(!homeElementOnScreen(icon))return;
-    icon.animate([
-     {transform:'none',offset:0,easing:'ease-out'},
-     {transform:'translateX(-3px) scale(1.7)',opacity:1,offset:.22},
-     {transform:'translateX(-3px) rotate(-8deg) scale(1.7)',opacity:1,offset:.34},
-     {transform:'translateX(-3px) rotate(8deg) scale(1.7)',opacity:1,offset:.46},
-     {transform:'translateX(-3px) rotate(-6deg) scale(1.7)',opacity:1,offset:.58},
-     {transform:'translateX(-3px) rotate(5deg) scale(1.7)',opacity:1,offset:.70},
-     {transform:'translateX(-3px) scale(1.7)',opacity:1,offset:.78,easing:'ease-in-out'},
-     {transform:'none',offset:1}
-    ],{duration:1040});
+    icon.animate(homeWiggleFrames(1.7,8,-3),{duration:1040});
    });
   }
   scheduleProgressReminder();
  },7000+Math.random()*8000);
 }
+let lastAnimatedReminder='';
 function remindHomeCompanion(){
  const speech=$('.hero-speech');
  if(!speech){syncHomeReminders();return;}
  if(!homeRemindersCanPulse()||speech.dataset.homeHint==='progress'||!homeElementOnScreen(speech))return;
- const key=homeReminderKey;
+ const today=events.filter(e=>statisticsDay(e)===careDayKey());
+ const hints=homeReminders(metrics(today),dueToday(),reminders(),new Date());
+ const current=hints.findIndex(hint=>hint.key===homeReminderKey);
+ const next=hints[current>=0&&lastAnimatedReminder===homeReminderKey?(current+1)%hints.length:Math.max(0,current)];
+ homeReminderKey=next.key;
+ speech.dataset.homeHint=next.target;
+ speech.dataset.hintCare=JSON.stringify(next.ids);
+ speech.querySelector('.hero-message').textContent=next.message;
+ if(next.target==='progress')return;
+ lastAnimatedReminder=next.key;
+ speech.animate(homeWiggleFrames(1.055,2),{duration:1040});
+ speech.querySelector('.hero-speech-cloud path').animate([
+  {fill:'#fff8e9'},{fill:'#f6deb1',offset:.65},{fill:'#fff8e9'}
+ ],{duration:1600,easing:'ease-in-out'});
  pulseHomeHint(speech,1600);
  homeHintTargets(speech).forEach(target=>pulseHomeHint(target,1600));
- homeHintAnimations.get(speech).finished.then(()=>{
-  if(!speech.isConnected||key!==homeReminderKey||!homeRemindersCanPulse())return;
-  const today=events.filter(e=>statisticsDay(e)===careDayKey());
-  const hints=homeReminders(metrics(today),dueToday(),reminders(),new Date());
-  const next=hints[(hints.findIndex(hint=>hint.key===key)+1)%hints.length];
-  homeReminderKey=next.key;
-  speech.dataset.homeHint=next.target;
-  speech.dataset.hintCare=JSON.stringify(next.ids);
-  speech.querySelector('.hero-message').textContent=next.message;
- },()=>{});
 }
 function syncHomeReminders(){
  if(page==='home'&&$('.hero-speech')){
   if(progressReminderTimer===undefined)scheduleProgressReminder();
-  if(companionReminderTimer===undefined)companionReminderTimer=setInterval(remindHomeCompanion,18000);
+  if(companionReminderTimer===undefined)companionReminderTimer=setInterval(remindHomeCompanion,15000);
  }else{
   clearTimeout(progressReminderTimer);clearInterval(companionReminderTimer);
   progressReminderTimer=companionReminderTimer=undefined;
-  homeReminderKey='';
+  homeReminderKey=lastAnimatedReminder='';
  }
 }
 function homeProgress(m,due){

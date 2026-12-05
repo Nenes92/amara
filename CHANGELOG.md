@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Il fumetto di Amara si anima con il promemoria
+- Ogni 15 secondi il fumetto si ingrandisce leggermente, tremola e torna alla dimensione normale. Il fondo si scalda per un istante e brilla l’elemento indicato dal messaggio mostrato.
+- File: `index.html`, `sw.js` (cache v150). Verificati in Chromium cadenza, fasi, cambio del messaggio e relativo bagliore, movimento ridotto.
+
 ## 2026-12-05 — Nodi delle scie e filtri delle aggiunte nel Diario
 - La foglia attiva ha il bagliore più marcato. I nodi intermedi lungo il percorso ricevono un alone più tenue.
 - Nel Diario, «Con aggiunte» ha tre rami selezionabili per Pasta / riso, Frutta e verdura e Umido.
