@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Ricordi e testi scorrevoli
+- La sezione «Ricordi» presenta soltanto Foto e Video. Nel Diario, la categoria «Ricordi / Giochi» raccoglie entrambe le voci.
+- Le etichette e i valori lunghi delle caselle, i titoli degli allegati e il sottotitolo del Diario scorrono orizzontalmente quando lo spazio manca. Con il movimento ridotto il testo va a capo.
+- File: `index.html`, `sw.js` (cache v140). Verificati in Chromium a 320, 390 e 960 px nei due temi filtri, etichette e valori della visita veterinaria, titoli degli allegati e movimento ridotto.
+
 ## 2026-12-05 — Riepilogo cacche e registrazione illustrata
 - Nel fumetto delle statistiche, il totale delle cacche è un titolo separato da certezza e consistenza.
 - Le schede degli eventi riuniscono Foto e video, Altri dettagli e Data in comandi illustrati. Il peso usa un unico campo in evidenza. L’icona del gioco raffigura un Kong e una corda annodata.
