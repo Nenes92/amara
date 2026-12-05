@@ -1852,7 +1852,7 @@ function go(p,{careId='',historyView,metric}={}){
  afterModalBack=modalBackPending?showDestination:null;
  if(!afterModalBack||(!careId&&!metric))showDestination();
 }
-function renderNav(){ $('#settingsTop').innerHTML=cuteEventArt('profile');$('#nav').innerHTML=tabs.map(([id,i,l])=>`<button data-nav="${id}" class="${page===id?'active':''}" ${page===id?'aria-current="page"':''}><span class="ni">${cuteEventArt(({home:'home',history:'book',care:'health',stats:'chart',gallery:'memory',settings:'profile'})[id]||'walk')}</span>${l}</button>`).join('');}
+function renderNav(){ $('#settingsTop').innerHTML=cuteEventArt('profile');$('#nav').innerHTML=tabs.map(([id,i,l])=>`<button data-nav="${id}" class="${page===id?'active':''}" ${page===id?'aria-current="page"':''}><span class="ni">${cuteEventArt(({home:'home',history:'book',care:'dose',stats:'chart',gallery:'memory',settings:'profile'})[id]||'walk')}</span>${l}</button>`).join('');}
 function avatar(){return `<div class="avatar">${profile.photo?`<img alt="Foto del cane" src="${objectURL(profile.photo)}">`:'🐕'}</div>`;}
 function empty(text,icon='🐾'){return `<div class="empty"><span class="big">${cartoonIcon(icon)}</span>${esc(text)}</div>`;}
 function eventTitle(e){
@@ -2634,7 +2634,7 @@ function careStory(due=dueToday(),up=reminders()){
  const remaining=storyMetricDetail('calendar',missing,'Dosi mancanti',
   missing?'Dosi previste oggi ancora da registrare. Sono comprese quelle in programma più tardi.':'Oggi non risultano dosi mancanti.',
   today.filter(s=>s.todayTotal>s.today).map(s=>({label:s.p.name,value:s.todayTotal-s.today})));
- return storyBubble(cuteEventArt('health'),'Le cure di oggi',message,progress+remaining,alert.state==='due'?'alert':alert.state==='soon'?'warm':'nature');
+ return storyBubble(cuteEventArt('dose'),'Le cure di oggi',message,progress+remaining,alert.state==='due'?'alert':alert.state==='soon'?'warm':'nature');
 }
 function panelStory(id,scope,icon,sub,rows,color){
  const name=profile.name||'il tuo cane';
@@ -3008,7 +3008,7 @@ function showAmaraGuide(source){
 function homeCarePanel(active){
  if(!active.length)return '';
  return `<section class="section home-care-panel">
-  <div class="section-head"><h2 class="home-color-heading palette-care"><span aria-hidden="true">💗</span> ${active.some(s=>!s.started)?'Cure attive e in programma':'Cure attive'}</h2>${amaraGuideButton('reminders')}</div>
+  <div class="section-head"><h2 class="home-color-heading palette-care"><span aria-hidden="true">${cuteEventArt('dose')}</span> ${active.some(s=>!s.started)?'Cure attive e in programma':'Cure attive'}</h2>${amaraGuideButton('reminders')}</div>
   <div class="home-care-grid">${active.map(s=>`<div class="care-card-stack" ${s.started?'':'tabindex="-1"'}>${careCard(s)}<button type="button" class="care-card-link" data-plan="${esc(s.p.id)}" aria-label="Programma ${esc(s.p.name)}">Programma ›</button></div>`).join('')}</div>
  </section>`;
 }
@@ -3324,7 +3324,7 @@ function updateCareHealthHistory(filter){
 function renderCare(){
  const due=dueToday(),up=reminders(),health=careHealthEvents();
  const vaccines=health.filter(e=>e.type==='vaccine');
- return `<div class="page-title illustrated-page-title palette-care">${illustratedPageHeading('health','Cure e salute','Programmi, somministrazioni e visite.')}${amaraGuideButton('care')}<button class="btn" data-action="new-plan">＋ Cura</button></div><div class="fold-grid care-fold-grid paw-menu">${homePanel('plans','🌸','Programmi di cura',plans.length+' programmi',careProgramPicker(),'care','nature')}${homePanel('reminders','📅','Visite e controlli',(up.some(e=>followupAlert(e)==='due')?'🔴 ':up.some(e=>followupAlert(e)==='soon')?'🔔 ':'')+up.length+' entro 30 gg',up.length?careFollowups(up):empty('Nessun promemoria nei prossimi 30 giorni.','📅'),'care','food')}${homePanel('vaccines','💉','Vaccini',vaccines.length+' '+(vaccines.length===1?'vaccino':'vaccini'),vaccines.length?historyPreview(vaccines,'year',8):empty('Nessun vaccino registrato.','💉'),'care','nature')}${homePanel('history','📖','Storico salute',health.length+' '+(health.length===1?'evento':'eventi'),careHealthHistory(health),'care','recent')}${careScheduleFold(due,up)}${pawPrint('care',carePawKeys)}</div>${careStory(due,up)}<div class="notice">${esc(careReminderHelp)}</div>`;
+ return `<div class="page-title illustrated-page-title palette-care">${illustratedPageHeading('dose','Cure e salute','Programmi, somministrazioni e visite.')}${amaraGuideButton('care')}<button class="btn" data-action="new-plan">＋ Cura</button></div><div class="fold-grid care-fold-grid paw-menu">${homePanel('plans','🌸','Programmi di cura',plans.length+' programmi',careProgramPicker(),'care','nature')}${homePanel('reminders','📅','Visite e controlli',(up.some(e=>followupAlert(e)==='due')?'🔴 ':up.some(e=>followupAlert(e)==='soon')?'🔔 ':'')+up.length+' entro 30 gg',up.length?careFollowups(up):empty('Nessun promemoria nei prossimi 30 giorni.','📅'),'care','food')}${homePanel('vaccines','💉','Vaccini',vaccines.length+' '+(vaccines.length===1?'vaccino':'vaccini'),vaccines.length?historyPreview(vaccines,'year',8):empty('Nessun vaccino registrato.','💉'),'care','nature')}${homePanel('history','📖','Storico salute',health.length+' '+(health.length===1?'evento':'eventi'),careHealthHistory(health),'care','recent')}${careScheduleFold(due,up)}${pawPrint('care',carePawKeys)}</div>${careStory(due,up)}<div class="notice">${esc(careReminderHelp)}</div>`;
 }
 
 const metricNames={overview:'Riepilogo giornaliero',walks:'Passeggiate',poops:'Cacche',pees:'Pipì',distance:'Distanza (km)',meals:'Pasti',snacks:'Snack',doses:'Somministrazioni',cost:'Spese',events:'Eventi totali'};

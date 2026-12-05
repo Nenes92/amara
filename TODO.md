@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] Verificare su telefono le icone di Cure e Benessere e l’aggiornamento della PWA a v161.
 - [ ] Verificare su telefono la scia di «Durata delle scorte», i colori più tenui dell’icona del sacchetto, i comandi secondari nella registrazione e l’aggiornamento della PWA a v160.
 - [ ] Registrazione Pasto dal Diario su telefono: crocchette, aggiunte facoltative e aggiornamento della PWA a v156.
 - [ ] Diario: resa dell’alone e uso dell’azione secondaria «Aggiungi evento» nei rami con e senza eventi, tastiera nel campo Sintomi e osservazioni, ritorno alla vista iniziale dopo un cambio di scheda e aggiornamento della PWA a v159.

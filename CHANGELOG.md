@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Icone di Cure e Benessere
+- Usata la pasticca di Cure anche nella barra in basso, nella pagina Cure e nei richiami della Home. Nel Diario, Benessere usa il cuore.
+- File interessati: `index.html` e `sw.js` (cache v161). Verificate la sintassi JavaScript e le associazioni delle icone di barra e Diario.
+
 ## 2026-12-05 — Colori più tenui per il sacchetto
 - Ridotta la saturazione dell’icona del sacchetto per accordare blu e rosso alla palette dell’app.
 - File interessati: `index.html` e `sw.js` (cache v160). Filtro verificato in Chromium nei due temi.
