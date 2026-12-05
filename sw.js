@@ -38,7 +38,7 @@ async function receiveSharedFiles(request){
  }catch(e){return Response.redirect(new URL('index.html?shareError=failed'+suffix,BASE).href,303);}
 }
 
-const CACHE='amara-shell-v150';
+const CACHE='amara-shell-v151';
 const BASE=new URL('./',self.location.href);
 const FILES=['./','index.html','manifest.webmanifest?v=12','icon-192.svg?v=10','icon-512.svg?v=10'].map(p=>new URL(p,BASE).href);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()));});

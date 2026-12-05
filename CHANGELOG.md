@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Filtri a icone nel Diario e stelline in Home
+- I filtri secondari del Diario occupano meno spazio. Le icone seguono i sentieri esistenti, con un alone tenue sui passaggi intermedi e più marcato sulla scelta attiva.
+- Il fumetto di Amara mantiene il richiamo ogni 15 secondi. Dopo l’ingrandimento e il tremolio parte una scia di stelline dorate. Il promemoria si illumina quando la scia lo raggiunge.
+- File interessati: `index.html` e `sw.js` (cache v151). Verificati in Chromium i filtri a 320, 390 e 960 px nei due temi, l’ordine del richiamo, l’uscita dalla Home durante la scia, il movimento ridotto e il riavvio offline.
+
 ## 2026-12-05 — Il fumetto di Amara si anima con il promemoria
 - Ogni 15 secondi il fumetto si ingrandisce leggermente, tremola e torna alla dimensione normale. Il fondo si scalda per un istante e brilla l’elemento indicato dal messaggio mostrato.
 - File: `index.html`, `sw.js` (cache v150). Verificati in Chromium cadenza, fasi, cambio del messaggio e relativo bagliore, movimento ridotto.
