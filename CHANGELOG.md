@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Punti interrogativi delle Impostazioni
+- I sei aiuti sono distribuiti ad altezze diverse, vicino alla sommità o sui lati delle icone.
+- File: `index.html`, `sw.js` (cache v136). Verificate in Chromium disposizione e apertura dei fumetti nei due temi, con le varianti corta e alta del sentiero.
+
 ## 2026-12-05 — Aiuti sfalsati e categorie oltre l’anteprima
 - I sei punti interrogativi delle Impostazioni occupano posizioni diverse attorno alle rispettive icone.
 - Nello Storico salute «Mostra altri» pulsa delicatamente se una categoria selezionata compare solo dopo i primi otto eventi. Con movimento ridotto l’evidenziazione è statica.
