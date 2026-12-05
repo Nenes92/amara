@@ -837,6 +837,12 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .amara-guide-portrait svg{width:30px;height:30px}
 .amara-guide-portrait img{width:100%;height:100%;object-fit:cover}
 .amara-guide-copy{margin:8px 0 0;font-size:12px;line-height:1.45}
+.routine-guide-tip{padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--routine-guide-color) 20%,var(--paper))}
+.routine-guide-tip strong{display:block;color:var(--routine-guide-color)}
+.routine-guide-poop{--routine-guide-color:#8b4d35}
+.routine-guide-meal{--routine-guide-color:#38684f}
+:root[data-theme="dark"] .routine-guide-poop{--routine-guide-color:#f5bc94}
+:root[data-theme="dark"] .routine-guide-meal{--routine-guide-color:#bde3bc}
 .event-bubble-inline{z-index:9}
 .event-bubble-scroll{position:relative;max-height:inherit;overflow:auto;overscroll-behavior:contain;padding:12px 14px}
 .event-bubble-description{margin:6px 0 0;font-size:12px;line-height:1.35}
@@ -1579,10 +1585,10 @@ function mealFoodPanel(list){
   </button>`).join('')}</div>`:'<p class="muted">Nessuna aggiunta nel periodo.</p>'}
  </section><div class="fold-actions"><button class="btn outline small" data-action="meal-history">Apri diario dei pasti</button></div>`;
 }
-// A tap opens consistency; holding also shows certainty for the same event.
+const normalPoopStool="Normale / formata";
 const poopStoolOptions=[
  {value:'Dura / secca',label:'Secca / dura',icon:'🪨'},
- {value:'Normale / formata',label:'Normale',icon:'💩'},
+ {value:normalPoopStool,label:'Normale',icon:'💩'},
  {value:'Morbida',label:'Molle',icon:'🟤'},
  {value:'Liquida',label:'Liquida',icon:'💧'}
 ];
@@ -1599,12 +1605,12 @@ function savePoopDetails(id,certainty,stool,detailForm=null){
   else counterNotice(updated);
  });
 }
-function poopDetailsForm(row,showCertainty=false,editing=false){
+function poopDetailsForm(row,editing=false){
  const certainty=isProbablePoop(row)?'Probabile':'Certa',stool=row.data?.stool||'';
- return `<form id="poopDetailsForm">${editing?'<h3 class="poop-picker-heading">Proprietà della cacca</h3>':'<p class="meal-added-note">💩 Cacca già registrata.</p>'}${showCertainty?`<h3 class="poop-picker-heading">Sei sicuro che l'abbia fatta?</h3><div class="poop-picker-grid" role="group" aria-label="Certezza"><button type="button" class="meal-pick poop-pick" data-poop-certainty="Certa" aria-pressed="${certainty==='Certa'}"><span class="meal-pick-art" aria-hidden="true">✓</span><b>Sì, sicuro</b></button><button type="button" class="meal-pick poop-pick" data-poop-certainty="Probabile" aria-pressed="${certainty==='Probabile'}"><span class="meal-pick-art" aria-hidden="true">?</span><b>Non sono sicuro</b></button></div>`:''}<h3 class="poop-picker-heading">Consistenza <small>(facoltativa)</small></h3>${stool&&!poopStoolOptions.some(o=>o.value===stool)?`<p class="muted">Consistenza registrata: ${esc(stool)}</p>`:''}<div class="poop-picker-grid" role="group" aria-label="Consistenza">${poopStoolOptions.map(o=>`<button type="button" class="meal-pick poop-pick" data-poop-stool="${esc(o.value)}" aria-pressed="${stool===o.value}"><span class="meal-pick-art" aria-hidden="true">${o.icon}</span><b>${o.label}</b></button>`).join('')}</div><div class="form-actions">${editing?'':'<button type="button" class="btn outline" data-action="close">Lascia così</button>'}<button class="btn" type="submit">${showCertainty?'Salva dettagli':'Salva consistenza'}</button></div></form>`;
+ return `<form id="poopDetailsForm">${editing?'<h3 class="poop-picker-heading">Proprietà della cacca</h3>':'<p class="meal-added-note">💩 Cacca già registrata.</p>'}<h3 class="poop-picker-heading">Sei sicuro che l'abbia fatta?</h3><div class="poop-picker-grid" role="group" aria-label="Certezza"><button type="button" class="meal-pick poop-pick" data-poop-certainty="Certa" aria-pressed="${certainty==='Certa'}"><span class="meal-pick-art" aria-hidden="true">✓</span><b>Sì, sicuro</b></button><button type="button" class="meal-pick poop-pick" data-poop-certainty="Probabile" aria-pressed="${certainty==='Probabile'}"><span class="meal-pick-art" aria-hidden="true">?</span><b>Non sono sicuro</b></button></div><h3 class="poop-picker-heading">Consistenza <small>(facoltativa)</small></h3>${stool&&!poopStoolOptions.some(o=>o.value===stool)?`<p class="muted">Consistenza registrata: ${esc(stool)}</p>`:''}<div class="poop-picker-grid" role="group" aria-label="Consistenza">${poopStoolOptions.map(o=>`<button type="button" class="meal-pick poop-pick" data-poop-stool="${esc(o.value)}" aria-pressed="${stool===o.value}"><span class="meal-pick-art" aria-hidden="true">${o.icon}</span><b>${o.label}</b></button>`).join('')}</div><div class="form-actions">${editing?'':'<button type="button" class="btn outline" data-action="close">Lascia così</button>'}<button class="btn" type="submit">Salva dettagli</button></div></form>`;
 }
-function poopChooser(row,showCertainty=false){
- modal(showCertainty?'Dettagli della cacca':'Consistenza della cacca',poopDetailsForm(row,showCertainty));
+function poopChooser(row){
+ modal('Dettagli della cacca',poopDetailsForm(row));
  bindPoopDetails($('#poopDetailsForm'),row);
 }
 function bindPoopDetails(form,row,editing=false){
@@ -1617,12 +1623,12 @@ function bindPoopDetails(form,row,editing=false){
 function registerCounter(type,details=false){
  if(!counterTypes.includes(type))return;
  const data=type==='meal'?{foodType:'Crocchette',product:'Crocchette',extras:''}
-  :type==='poop'?{count:'1',certainty:'Certa'}:type==='pee'?{count:'1'}:{};
+  :type==='poop'?{count:'1',certainty:'Certa',stool:details?'':normalPoopStool}:type==='pee'?{count:'1'}:{};
  const row={id:uid(),type,at:new Date().toISOString(),title:'',notes:'',data,media:[]};
  return queueCounter(async()=>{
   await req('events','put',row);await load();render();counterNotice(row);
   if(page!=='home'||!$('#modal').hidden)return;
-  if(type==='poop')poopChooser(row,details);
+  if(type==='poop'&&details)poopChooser(row);
   if(type==='meal'&&details)mealChooser(row);
  });
 }
@@ -1955,7 +1961,7 @@ function yesterdayPoopCount(rows,now=new Date()){
 }
 function quickMetric(type,i,n,l,yesterday=null,probable=0,pad=null){
  const state=dailyRoutineState(type,n,yesterday),label={good:'Obiettivo raggiunto',warn:'Da completare',low:'Sotto il riferimento'}[state]||'';
- return `<button type="button" class="daily-counter${pad?' paw-button':''}"${pad?pawPlacement('home',type,pad):''} ${state?'data-routine-state="'+state+'"':''} data-count-event="${type}" aria-label="Registra ${esc(C[type].label)}: aggiungi uno. Totale di oggi: ${esc(n)}${type==='poop'?'. Tocco breve: consistenza. Pressione prolungata: certezza e consistenza'+(probable?'. Di cui '+probable+' incerte':''):type==='meal'?'. Pressione prolungata: scegli le aggiunte':''}${label?'. '+label:''}"><span class="daily-shape">${counterArt(type)}<strong class="daily-number">${esc(n)}</strong></span><small>${esc(l)}${type==='poop'&&probable?`<span class="probable-count">${esc(probable)} inc.</span>`:''}</small></button>`;
+ return `<button type="button" class="daily-counter${pad?' paw-button':''}"${pad?pawPlacement('home',type,pad):''} ${state?'data-routine-state="'+state+'"':''} data-count-event="${type}" aria-label="Registra ${esc(C[type].label)}: aggiungi uno. Totale di oggi: ${esc(n)}${type==='poop'?'. Tocco breve: cacca certa, consistenza normale. Pressione prolungata: certezza e consistenza'+(probable?'. Di cui '+probable+' incerte':''):type==='meal'?'. Pressione prolungata: scegli le aggiunte':''}${label?'. '+label:''}"><span class="daily-shape">${counterArt(type)}<strong class="daily-number">${esc(n)}</strong></span><small>${esc(l)}${type==='poop'&&probable?`<span class="probable-count">${esc(probable)} inc.</span>`:''}</small></button>`;
 }
 
 const DEFAULT_MEAL_TIMES=['12:00','19:00'];
@@ -2680,7 +2686,7 @@ function pawPrint(scope,keys,states=[]){
 }
 const careReminderHelp='Tocca una cura per segnare una dose che hai già dato. Per una cura impostata ogni 6 ore, se la registri alle 15:00, il nuovo promemoria sarà alle 21:00, anche se quello precedente era a un altro orario. Le cure ai pasti seguono sempre gli orari che hai scelto. I promemoria si vedono quando apri l’app. Per le dosi, segui le indicazioni ricevute.';
 const amaraGuides={
- routine:['Registrare in un tocco','Tocca una zampa o un’altra icona per segnare cosa ho appena fatto. Tieni premuto sul pasto per scegliere le aggiunte. Per la cacca, un tocco apre la consistenza e una pressione prolungata aggiunge anche la certezza.'],
+ routine:['Registrare in un tocco','Tocca il polpastrello o l’icona dell’attività che vuoi segnare.'],
  reminders:['Come funzionano i promemoria delle cure',careReminderHelp],
  diary:['Orientarsi nel Diario','Segui i sentieri per scegliere cosa vuoi rivedere. Puoi anche scegliere un periodo o usare Cerca. Tocca una voce per aprire il suo riepilogo.'],
  care:['Orientarsi in Cure','Nel palmo trovi le prossime scadenze. Programmi di cura serve a impostare o cambiare le cadenze. In Storico salute puoi rivedere tutto quello che mi hai già registrato.'],
@@ -2713,7 +2719,9 @@ function showAmaraGuide(source){
    <span class="amara-guide-portrait" aria-hidden="true">${portrait}</span>
    <div><small id="eventBubbleTitle">${esc(guide[0])}</small><strong>${esc(name)}</strong></div>
    <button type="button" class="close" data-event-bubble-close="1" aria-label="Chiudi fumetto">×</button>
-  </div><p class="amara-guide-copy">${esc(guide[1])}</p>`;
+  </div><p class="amara-guide-copy">${esc(guide[1])}</p>${source.dataset.amaraGuide==='routine'?`
+   <p class="amara-guide-copy routine-guide-tip routine-guide-poop"><strong>💩 Cacche</strong> Un tocco segna una cacca certa, di consistenza normale. Tieni premuto per scegliere la consistenza o segnare «Non sono sicuro» se pensi che l’abbia fatta senza averlo visto. Nel contatore sarà indicata come incerta.</p>
+   <p class="amara-guide-copy routine-guide-tip routine-guide-meal"><strong>🍽️ Pasti</strong> Un tocco segna un pasto di crocchette. Tieni premuto per scegliere le aggiunte.</p>`:''}`;
  openAnchoredBubble(source,content,null,'amara-guide-bubble',cloud);
 }
 function homeCarePanel(active){
@@ -4060,7 +4068,7 @@ function openAnchoredBubble(source,content,fallback,variant='',decoration=''){
 }
 window.addEventListener('resize',placeEventBubble);
 document.addEventListener('scroll',e=>{if(eventBubble&&!eventBubble.panel.contains(e.target))placeEventBubble();},true);
-function showEvent(id){const e=events.find(x=>x.id===id);if(!e)return;const c=C[e.type]||C.memory;modal(eventTitle(e),`<div class="muted">${esc(c.label)} · ${esc(dateText(e.at))} · ${timeText(e.at)}</div>${e.estimated&&!e.acceptedHistory?'<div class="notice">Ricostruzione indicativa, non registrazione effettuata sul momento.</div>':''}${eventFacts(e).map(({label,value,multiline})=>`<div class="detail-line"><small>${esc(label)}</small>${multiline?`<div style="white-space:pre-wrap">${esc(value)}</div>`:esc(value)}</div>`).join('')}${e.media?.length?`<div class="detail-media">${e.media.map((m,i)=>`<button data-view="${esc(e.id)}" data-index="${i}" aria-label="Apri allegato">${m.kind==='video'?`<video preload="metadata" muted src="${objectURL(m.blob,true)}"></video><span>▶ Video</span>`:`<img alt="${esc(m.name)}" src="${objectURL(m.blob,true)}">`}</button>`).join('')}</div>`:''}${e.type==='poop'?poopDetailsForm(e,true,true):e.type==='meal'?diaryMealForm(e):''}<div class="form-actions"><button class="btn danger" data-delete="${esc(e.id)}">Elimina</button><button class="btn" data-edit="${esc(e.id)}">${e.type==='purchase'?'Modifica prezzo / foto':'Modifica'}</button></div>`);if(e.type==='poop')bindPoopDetails($('#poopDetailsForm'),e,true);if(e.type==='meal')bindDiaryMeal($('#diaryMealForm'),e);}
+function showEvent(id){const e=events.find(x=>x.id===id);if(!e)return;const c=C[e.type]||C.memory;modal(eventTitle(e),`<div class="muted">${esc(c.label)} · ${esc(dateText(e.at))} · ${timeText(e.at)}</div>${e.estimated&&!e.acceptedHistory?'<div class="notice">Ricostruzione indicativa, non registrazione effettuata sul momento.</div>':''}${eventFacts(e).map(({label,value,multiline})=>`<div class="detail-line"><small>${esc(label)}</small>${multiline?`<div style="white-space:pre-wrap">${esc(value)}</div>`:esc(value)}</div>`).join('')}${e.media?.length?`<div class="detail-media">${e.media.map((m,i)=>`<button data-view="${esc(e.id)}" data-index="${i}" aria-label="Apri allegato">${m.kind==='video'?`<video preload="metadata" muted src="${objectURL(m.blob,true)}"></video><span>▶ Video</span>`:`<img alt="${esc(m.name)}" src="${objectURL(m.blob,true)}">`}</button>`).join('')}</div>`:''}${e.type==='poop'?poopDetailsForm(e,true):e.type==='meal'?diaryMealForm(e):''}<div class="form-actions"><button class="btn danger" data-delete="${esc(e.id)}">Elimina</button><button class="btn" data-edit="${esc(e.id)}">${e.type==='purchase'?'Modifica prezzo / foto':'Modifica'}</button></div>`);if(e.type==='poop')bindPoopDetails($('#poopDetailsForm'),e,true);if(e.type==='meal')bindDiaryMeal($('#diaryMealForm'),e);}
 let mediaViewer=null;
 function viewMedia(id,i,scope='event'){
  const items=scope==='gallery'?orderedMedia(events,galleryFilter):orderedMedia(events.filter(e=>e.id===id));

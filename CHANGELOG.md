@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Cacche in un tocco e guida dei polpastrelli
+- In Home, il tocco breve su Cacche salva subito una cacca certa con consistenza normale. Tenendo premuto si possono specificare certezza e consistenza.
+- Il fumetto parla di polpastrelli, distingue Cacche e Pasti con due colori e spiega quando usare «Non sono sicuro».
+- File: `index.html`, `sw.js` (cache v138). Verificati in Chromium tocco simulato, dettagli salvati, registrazione dei pasti e fumetto nei due temi a 320, 390 e 960 px.
+
 ## 2026-12-05 — Da Prossime scadenze alla cura in Home
 - Toccando una cura nel pannello del palmo si apre la Home, con la scheda corrispondente al centro e un breve alone. Una cura futura compare durante quella visita alla Home. «Registra» mantiene l’azione separata.
 - File: `index.html`, `sw.js` (cache v137). Verificati in Chromium a 320, 390 e 960 px il salto alle cure attive e future, l’evidenziazione nei due temi e la registrazione dal pulsante dedicato.
