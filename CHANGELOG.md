@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Palette di «Tutti gli eventi»
+- Le sei categorie hanno tinte leggere distinte, riprese dalla palette dell’app e applicate anche ai pulsanti e alle etichette.
+- File interessati: `index.html` e `sw.js` (cache v171). Verificate applicazione delle sei palette e presenza delle etichette nel markup.
+
 ## 2026-12-05 — Pasti nel Diario e scorciatoie riconoscibili
 - Gli eventi di alimentazione registrati come pasto mostrano «Pasto» nelle cronologie. Il tipo di alimento e le aggiunte restano nei dettagli.
 - «Tutti gli eventi» indica le voci già presenti in «Oggi in breve» o nei Preferiti in base alla configurazione del profilo.

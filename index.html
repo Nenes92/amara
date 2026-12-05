@@ -122,6 +122,19 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 .section-actions .btn{font-size:11px;padding:7px 9px;white-space:nowrap}
 .event-theme{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
 .event-theme h3{margin:0 0 9px;font-size:14px;color:var(--ink)}
+#dialog [data-all-event-choices] .event-theme{
+ background:color-mix(in srgb,var(--section-color) 20%,var(--paper));
+ border-color:color-mix(in srgb,var(--section-color) 35%,var(--line));
+}
+#dialog [data-all-event-choices] .theme-quick>button{
+ background:color-mix(in srgb,var(--section-color) 8%,var(--paper));
+ border-color:color-mix(in srgb,var(--section-color) 24%,var(--line));
+ box-shadow:none;
+}
+#dialog [data-all-event-choices] .theme-quick>button:hover{border-color:var(--section-color)}
+#dialog [data-all-event-choices] .event-shortcut-tags small{
+ background:color-mix(in srgb,var(--section-color) 20%,var(--paper));
+}
 .theme-quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .theme-quick button{background:var(--paper);min-width:0;line-height:1.2}
 .theme-quick button>span:last-child{overflow-wrap:anywhere}
@@ -2158,12 +2171,12 @@ function metrics(list){const m={walks:0,poops:0,probablePoops:0,pees:0,distance:
 function metric(i,n,l){return `<div class="card metric"><span class="mi">${i}</span><strong>${esc(n)}</strong><small>${esc(l)}</small></div>`;}
 
 const eventThemes=[
- {name:'Passeggiate e bisogni',icon:'🐾',keys:['walk','pee','poop']},
- {name:'Alimentazione',icon:kibbleIcon(),keys:['meal','snack']},
- {name:'Terapie e prevenzione',icon:'🌸',keys:['dose','parasite','vaccine']},
- {name:'Salute e benessere',icon:'🩺',keys:['vet','health','weight','groom']},
- {name:'Acquisti e accessori',icon:'🛍️',keys:['purchase']},
- {name:'Ricordi / Giochi',icon:'📷',keys:['training','memory']}
+ {name:'Passeggiate e bisogni',palette:'home',icon:'🐾',keys:['walk','pee','poop']},
+ {name:'Alimentazione',palette:'history',icon:kibbleIcon(),keys:['meal','snack']},
+ {name:'Terapie e prevenzione',palette:'care',icon:'🌸',keys:['dose','parasite','vaccine']},
+ {name:'Salute e benessere',palette:'stats',icon:'🩺',keys:['vet','health','weight','groom']},
+ {name:'Acquisti e accessori',palette:'settings',icon:'🛍️',keys:['purchase']},
+ {name:'Ricordi / Giochi',palette:'gallery',icon:'📷',keys:['training','memory']}
 ];
 const shortcutInfo=k=>k==='kibble'?{label:'Acquisto crocchette',icon:kibbleIcon()}:k==='meal'?{...C.meal,icon:kibbleIcon()}:C[k];
 const defaultShortcuts=['walk','poop','pee','meal','snack','dose','purchase','memory'];
@@ -2244,7 +2257,7 @@ function shortcutButton(k,locations=[]){
 }
 function themedShortcuts(){
  const counters=favoriteCounters(),saved=favorites();
- return eventThemes.map(g=>`<section class="event-theme"><h3><span>${cartoonIcon(g.icon)}</span> ${esc(g.name)}</h3><div class="quick theme-quick">${g.keys.map(k=>shortcutButton(k,[...(counters.includes(k)?['Oggi in breve']:[]),...(saved.includes(k)?['Preferiti']:[])])).join('')}</div></section>`).join('');
+ return eventThemes.map(g=>`<section class="event-theme palette-${g.palette}"><h3><span>${cartoonIcon(g.icon)}</span> ${esc(g.name)}</h3><div class="quick theme-quick">${g.keys.map(k=>shortcutButton(k,[...(counters.includes(k)?['Oggi in breve']:[]),...(saved.includes(k)?['Preferiti']:[])])).join('')}</div></section>`).join('');
 }
 function favoriteEditor(){
  const selected=favorites(),counters=favoriteCounters();
