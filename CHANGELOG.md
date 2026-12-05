@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Alone leggero per «Aggiungi evento»
+- Il comando secondario della Cronologia ha un alone appena visibile, sfumato verso i bordi.
+- File interessati: `index.html` e `sw.js` (cache v159). Verificati in Chromium a 320, 390 e 960 px nei due temi, con cronologia vuota e popolata, apertura delle schede e riavvio offline.
+
 ## 2026-12-05 — Azioni secondarie e scia delle scorte
 - Foto e video, Altri dettagli e Data e ora usano comandi più discreti in tutte le schede di registrazione.
 - Una scia curva tratteggiata collega gli acquisti in «Durata delle scorte» nell’ordine già mostrato. Il sacchetto di crocchette è illustrato in blu e rosso con lupo e cervo.
