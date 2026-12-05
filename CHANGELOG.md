@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Tremolio più visibile nella Home
+- Le icone incomplete di «La nostra giornata» si ingrandiscono fino a 1,7 volte, oscillano brevemente e tornano alla dimensione normale.
+- File: `index.html`, `sw.js` (cache v148). Verificati in Chromium ordine delle fasi, scala massima e intervalli casuali delle sole icone incomplete.
+
 ## 2026-12-05 — Scie evidenziate nei filtri ad albero
 - Nel Diario e nel pannello Alimentazione, le scie si illuminano dalla radice fino al filtro attivo. I nodi intermedi conservano il loro aspetto.
 - File: `index.html`, `sw.js` (cache v147). Verificati in Chromium a 320, 390 e 960 px nei due temi percorso di Umido, selezione di un solo pulsante, ripristino e ingresso dal pannello nel Diario.
