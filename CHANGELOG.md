@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Gerarchia visiva di «Tutti gli eventi»
+- Attenuati pulsanti e icone delle voci con etichetta «Preferiti» o «Oggi in breve». Le etichette conservano il contrasto e le altre voci hanno uno sfondo e un bordo più evidenti.
+- File interessati: `index.html` e `sw.js` (cache v172). Verificata la selezione degli stili nel CSS.
+
 ## 2026-12-05 — Palette di «Tutti gli eventi»
 - Le sei categorie hanno tinte leggere distinte, riprese dalla palette dell’app e applicate anche ai pulsanti e alle etichette.
 - File interessati: `index.html` e `sw.js` (cache v171). Verificate applicazione delle sei palette e presenza delle etichette nel markup.
