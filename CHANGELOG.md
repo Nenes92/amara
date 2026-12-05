@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Indietro tra pop-up e conferma di uscita
+- Indietro ripristina il pop-up precedente, compresi campi e scorrimento, anche dopo aver seguito un collegamento a un’altra scheda. Un campo aperto galleggiante si chiude prima della scheda di registrazione.
+- Alla fine della cronologia compare «Tocca di nuovo Indietro per chiudere l’app». Una seconda pressione entro 2,5 secondi prosegue con il comportamento del dispositivo.
+- File interessati: `index.html` e `sw.js` (cache v165). Verificati sintassi e percorsi con History API simulata.
+
 ## 2026-12-05 — Alone di Storico salute e Cure
 - Alla chiusura di Storico salute da Statistiche si illumina l’intera sagoma del polpastrello. Rafforzato l’alone sull’icona Cure nella barra.
 - File interessati: `index.html` e `sw.js` (cache v164). Verificati i bersagli dell’effetto e la modalità con movimento ridotto tramite simulazione.
