@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Colori più tenui per il sacchetto
+- Ridotta la saturazione dell’icona del sacchetto per accordare blu e rosso alla palette dell’app.
+- File interessati: `index.html` e `sw.js` (cache v160). Filtro verificato in Chromium nei due temi.
+
 ## 2026-12-05 — Alone leggero per «Aggiungi evento»
 - Il comando secondario della Cronologia ha un alone appena visibile, sfumato verso i bordi.
 - File interessati: `index.html` e `sw.js` (cache v159). Verificati in Chromium a 320, 390 e 960 px nei due temi, con cronologia vuota e popolata, apertura delle schede e riavvio offline.
