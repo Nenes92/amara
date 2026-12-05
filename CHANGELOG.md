@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Posizioni casuali per i punti interrogativi
+- All’apertura di Impostazioni varia la posizione dei sei comandi di aiuto lungo i bordi esterni. Le posizioni restano stabili durante la visita.
+- File interessati: `index.html` e `sw.js` (cache v167). Verificate estrazione, stabilità e applicazione delle posizioni nel markup.
+
 ## 2026-12-05 — Punti interrogativi nelle impostazioni
 - Riposizionati i sei comandi di aiuto sul bordo esterno delle icone. Nella disposizione compatta è previsto spazio sopra il sentiero per i comandi che sporgono verso l’alto.
 - File interessati: `index.html` e `sw.js` (cache v166). Verificati per calcolo posizione e margini su 16 combinazioni di schermo.

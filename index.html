@@ -1410,7 +1410,7 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 :root[data-scenery][data-theme] .settings-trail .home-fold .fold-toggle[data-home-fold]{gap:4px}
 .settings-trail .fold-toggle:focus-visible{outline-offset:0}
 .settings-trail .home-fold>.amara-guide-button{
- --help-side:1;
+ --help-side:var(--help-random-side,1);
  --help-offset:calc(var(--settings-stop-icon) / 2 + 10px);
  position:absolute;z-index:1;
  top:calc(var(--settings-stop-icon) / 2 + var(--help-rise,0px));
@@ -1418,9 +1418,6 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
  translate:-50% -50%;
  background:var(--paper);
 }
-.settings-trail .home-fold:nth-child(odd)>.amara-guide-button{--help-rise:7px}
-.settings-trail .home-fold:nth-child(even)>.amara-guide-button{--help-rise:-7px}
-.settings-trail .home-fold:is(:nth-child(1),:nth-child(4),:nth-child(5))>.amara-guide-button{--help-side:-1}
 .settings-trail-path{color:var(--accent);opacity:.34}
 .settings-trail-path--short{display:none}
 @media(max-height:730px){
@@ -1433,7 +1430,9 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
  .settings-trail .home-fold:nth-child(3),.settings-trail .home-fold:nth-child(4){--trail-x:83%}
  .settings-trail .home-fold:is(:nth-child(1),:nth-child(6))>.amara-guide-button{--help-side:1}
  .settings-trail .home-fold:is(:nth-child(3),:nth-child(4))>.amara-guide-button{--help-side:-1}
- .settings-trail .home-fold:is(:nth-child(2),:nth-child(5))>.amara-guide-button{top:-10px;inset-inline-start:50%}
+ .settings-trail .home-fold:is(:nth-child(2),:nth-child(5))>.amara-guide-button{
+  top:-10px;inset-inline-start:calc(50% + var(--help-rise));
+ }
  .settings-trail-path--tall{display:none}
  .settings-trail-path--short{display:inline}
 }
@@ -2842,8 +2841,10 @@ function historyPreview(rows,period='day',limit=4,nextOffset=null){
 function homePanel(id,icon,title,sub,body,scope='home',color=id,rows=null){
  const pad=scope==='care'?carePawKeys.indexOf(id):-1;
  const destination=scope==='stats'?{meals:'book',history:'dose'}[id]:'';
+ const help=scope==='settings'?settingsHelpPositions[id]:null;
+ const helpPosition=help?` style="--help-random-side:${help.side};--help-rise:${help.rise}px"`:'';
  const bodyId='fold-body-'+scope+'-'+id;icon=id==='food'?cuteEventArt('kibblebag'):id==='meals'?cuteEventArt('meal'):cartoonIcon(icon);
- return `<section class="home-fold fold-${color}"><button type="button" class="fold-toggle${pad>=0?' paw-button':''}"${pad>=0?pawPlacement('care',id,carePawBounds[pad]):''} data-care-alert="${sub.startsWith('🔴')?'due':sub.startsWith('🔔')?'soon':''}" data-home-fold="${id}" data-fold-scope="${scope}" aria-haspopup="dialog"><span class="fold-icon" aria-hidden="true">${icon}${destination?`<span class="fold-destination">${cuteEventArt(destination)}</span>`:''}</span><span class="fold-text"><strong>${esc(title)}</strong><small>${esc(sub)}</small></span></button>${scope==='settings'?amaraGuideButton('setting-'+id):''}${body===null?'':`<template id="${bodyId}">${panelStory(id,scope,icon,sub,rows,color)}<div class="story-details">${body}</div></template>`}</section>`;
+ return `<section class="home-fold fold-${color}"${helpPosition}><button type="button" class="fold-toggle${pad>=0?' paw-button':''}"${pad>=0?pawPlacement('care',id,carePawBounds[pad]):''} data-care-alert="${sub.startsWith('🔴')?'due':sub.startsWith('🔔')?'soon':''}" data-home-fold="${id}" data-fold-scope="${scope}" aria-haspopup="dialog"><span class="fold-icon" aria-hidden="true">${icon}${destination?`<span class="fold-destination">${cuteEventArt(destination)}</span>`:''}</span><span class="fold-text"><strong>${esc(title)}</strong><small>${esc(sub)}</small></span></button>${scope==='settings'?amaraGuideButton('setting-'+id):''}${body===null?'':`<template id="${bodyId}">${panelStory(id,scope,icon,sub,rows,color)}<div class="story-details">${body}</div></template>`}</section>`;
 }
 function foodFold(){
  const t=foodTotals(events);
@@ -4241,7 +4242,13 @@ function settingsTrailArt(){
  </svg>`;
 }
 
+let settingsHelpPositions={};
 function renderSettings(){
+ if(!document.querySelector('#main > .settings-trail')){
+  settingsHelpPositions=Object.fromEntries(['profile','account','backup','storage','share','export'].map(id=>[
+   id,{side:Math.random()<.5?-1:1,rise:Math.round(Math.random()*32)-16}
+  ]));
+ }
  const profileBody=`<div class="profile-row">${avatar()}<div><h2>${esc(profile.name||'Il mio cane')}</h2><p class="muted">${esc(profile.breed||'Razza / incrocio da inserire')}</p><button class="btn secondary small" data-action="edit-profile">Modifica profilo</button></div></div>${profile.birth?`<div class="detail-line"><small>Data di nascita</small>${esc(profile.birth)}</div>`:''}${profile.adoption?`<div class="detail-line"><small>Insieme dal</small>${esc(profile.adoption)}</div>`:''}${profile.note?`<div class="detail-line"><small>Note</small>${esc(profile.note)}</div>`:''}`;
  const accountBody=`<p class="muted">${esc(currentAccount.email)}</p><p class="muted">Profilo locale su questo dispositivo.</p><div class="account-buttons"><button class="btn outline small" data-action="account-password">Cambia password</button><button class="btn secondary small" data-action="account-logout">Esci</button><button class="btn danger small" data-action="account-delete">Elimina account</button></div>`;
  const shareBody=`<p class="muted">Invia il link e le istruzioni di installazione. Ogni amico sceglie il nome del proprio cane. Il diario di ciascuno resta separato.</p><button class="btn" data-action="share-app">Condividi app</button>`;
