@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Nodi delle scie e filtri delle aggiunte nel Diario
+- La foglia attiva ha il bagliore più marcato. I nodi intermedi lungo il percorso ricevono un alone più tenue.
+- Nel Diario, «Con aggiunte» ha tre rami selezionabili per Pasta / riso, Frutta e verdura e Umido.
+- File: `index.html`, `sw.js` (cache v149). Verificati in Chromium a 320, 390 e 960 px nei due temi selezione unica, nodi intermedi e filtri delle singole aggiunte.
+
 ## 2026-12-05 — Tremolio più visibile nella Home
 - Le icone incomplete di «La nostra giornata» si ingrandiscono fino a 1,7 volte, oscillano brevemente e tornano alla dimensione normale.
 - File: `index.html`, `sw.js` (cache v148). Verificati in Chromium ordine delle fasi, scala massima e intervalli casuali delle sole icone incomplete.

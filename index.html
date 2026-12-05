@@ -1013,15 +1013,28 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
 }
 
 .meal-filter-tree{
- position:relative;isolation:isolate;display:grid;grid-template:repeat(5,26px)/repeat(3,minmax(0,1fr));
- column-gap:clamp(10px,4vw,25px);max-width:490px;margin:3px auto 10px;
+ position:relative;isolation:isolate;display:grid;grid-template:repeat(3,minmax(45px,auto))/repeat(4,minmax(0,1fr));
+ column-gap:clamp(7px,3vw,20px);row-gap:4px;max-width:530px;margin:3px auto 10px;
 }
-.meal-filter-tree>.illustrated-filter{align-self:center}
-.meal-filter-tree>[data-filter-value=""]{grid-area:2/1/5/2}
-.meal-filter-tree>[data-filter-value="meal"]{grid-area:1/2/4/3}
-.meal-filter-tree>[data-filter-value="snack"]{grid-area:4/2/6/3}
-.meal-filter-tree>[data-filter-value="plain-meals"]{grid-area:1/3/3/4}
-.meal-filter-tree>[data-filter-value="mixed-meals"]{grid-area:3/3/5/4}
+.meal-filter-tree>.illustrated-filter{align-self:center;min-height:44px}
+.meal-filter-tree>[data-filter-value=""]{grid-area:2/1/3/2}
+.meal-filter-tree>[data-filter-value="meal"]{grid-area:1/2/3/3}
+.meal-filter-tree>[data-filter-value="snack"]{grid-area:3/2/4/3}
+.meal-filter-tree>[data-filter-value="plain-meals"]{grid-area:1/3/2/4}
+.meal-filter-tree>[data-filter-value="mixed-meals"]{grid-area:2/3/3/4}
+.meal-filter-tree>[data-filter-value="starch"]{grid-area:1/4/2/5}
+.meal-filter-tree>[data-filter-value="produce"]{grid-area:2/4/3/5}
+.meal-filter-tree>[data-filter-value="wet"]{grid-area:3/4/4/5}
+:is(.illustrated-filter,.food-filter)[data-trail-ancestor]{
+ border-color:color-mix(in srgb,var(--accent) 44%,var(--line));
+ background:color-mix(in srgb,var(--accent) 9%,var(--paper));
+}
+[data-trail-ancestor] :is(.illustrated-filter-art,.food-filter-icon){
+ filter:drop-shadow(0 0 3px color-mix(in srgb,var(--accent) 52%,transparent));
+}
+:is(.diary-filter-tree,.meal-filter-tree,.food-tree) [aria-pressed="true"] :is(.illustrated-filter-art,.food-filter-icon){
+ filter:drop-shadow(0 0 4px var(--accent));
+}
 .diary-mini-trail{position:absolute;inset:0;width:100%;height:100%;color:var(--bark);z-index:-1;pointer-events:none}
 .diary-trail-base{opacity:.85}
 :root[data-theme="dark"] .diary-mini-trail{color:var(--accent)}
@@ -1611,16 +1624,14 @@ function foodMatches(e,filter){
  if(filter==='mixed-meals')return extras.length>0;
  return extras.includes(filter);
 }
-function foodFilterTrail(selected){
- return linkedFilterTrail([
+const foodFilterBranches=[
   ['meal','plain-meals','M48 72C94 72 100 19 145 22'],
   ['meal','mixed-meals','M48 72C92 56 105 85 150 73'],
   ['meal','snack','M48 72C90 77 94 128 144 128'],
   ['mixed-meals','starch','M151 73C200 74 203 23 254 26'],
   ['mixed-meals','produce','M151 73C196 53 213 87 254 74'],
   ['mixed-meals','wet','M151 73C195 74 207 124 252 126']
- ],selected,'0 0 300 150');
-}
+ ];
 function mealFoodPanel(list){
  const filterButton=key=>{
   const {label,icon}=foodFilters[key];
@@ -1629,7 +1640,7 @@ function mealFoodPanel(list){
  return `<section class="food-summary">
   <div class="food-toolbar">${statsRangeButtons('Periodo dell’alimentazione')}${amaraGuideButton('foodPeriod')}</div>
   <div class="food-tree" role="group" aria-label="Filtri alimentazione">
-   ${foodFilterTrail('meal')}
+   ${linkedFilterTrail(foodFilterBranches,[],'0 0 300 150')}
    ${['meal','plain-meals','mixed-meals','snack',...Object.keys(mealExtras)].map(filterButton).join('')}
   </div>
  </section>
@@ -1650,8 +1661,13 @@ function updateFoodPreview(){
  if(!preview)return;
  const list=events.filter(e=>statsInRange(e,statsFilter.from,statsFilter.to));
  preview.innerHTML=foodPreview(list,foodFilter);
- panel.querySelector('.food-tree .diary-mini-trail').outerHTML=foodFilterTrail(foodFilter);
- panel.querySelectorAll('[data-food-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.foodFilter===foodFilter)));
+ const route=filterTrailRoute(foodFilterBranches,foodFilter);
+ panel.querySelector('.food-tree .diary-mini-trail').outerHTML=linkedFilterTrail(foodFilterBranches,route,'0 0 300 150');
+ panel.querySelectorAll('[data-food-filter]').forEach(button=>{
+  const key=button.dataset.foodFilter;
+  button.setAttribute('aria-pressed',String(key===foodFilter));
+  button.toggleAttribute('data-trail-ancestor',route.some(([from])=>from===key));
+ });
 }
 const normalPoopStool="Normale / formata";
 const poopStoolOptions=[
@@ -2997,8 +3013,8 @@ function illustratedPageHeading(icon,title,description){
 
 const historyIconLabels={walk:'Passeggiata',poop:'Cacca',pee:'Pipì',meal:'Pasto',snack:'Snack',dose:'Terapie',vet:'Veterinario',vaccine:'Vaccino',parasite:'Antiparassitario',purchase:'Acquisto',health:'Salute',weight:'Peso',training:'Gioco',groom:'Igiene',memory:'Ricordo'};
 const galleryIconFilters=[['image','Foto','memory'],['video','Video','🎬']];
-function illustratedFilterButton([value,name,icon,full],selected,kind){
- return `<button type="button" class="illustrated-filter" data-filter-kind="${kind}" data-filter-value="${esc(value)}" aria-label="${esc(full||name)}" aria-pressed="${value===selected}"><span class="illustrated-filter-art" aria-hidden="true">${icon==='🎬'?icon:cuteEventArt(icon)}</span><span>${esc(name)}</span></button>`;
+function illustratedFilterButton([value,name,icon,full],selected,kind,ancestor=false){
+ return `<button type="button" class="illustrated-filter" data-filter-kind="${kind}" data-filter-value="${esc(value)}" aria-label="${esc(full||name)}" aria-pressed="${value===selected}" ${ancestor?'data-trail-ancestor':''}><span class="illustrated-filter-art" aria-hidden="true">${/^[a-z]+$/.test(icon)?cuteEventArt(icon):esc(icon)}</span><span>${esc(name)}</span></button>`;
 }
 function illustratedFilterChoices(options,selected,kind,label){
  return `<div class="illustrated-filters filter-${kind}" role="group" aria-label="${esc(label)}">${options.map(option=>illustratedFilterButton(option,selected,kind)).join('')}</div>`;
@@ -3012,29 +3028,40 @@ function diaryMiniTrail(path,viewBox='0 0 300 130',selectedPath=''){
   ${selectedPath?`<g class="diary-trail-selected">${strokes(selectedPath,.38,2.4)}</g>`:''}
  </svg>`;
 }
-function linkedFilterTrail(branches,selected,viewBox){
+function filterTrailRoute(branches,selected){
  const branchByNode=new Map(branches.map(branch=>[branch[1],branch]));
  const route=[];
- for(let branch=branchByNode.get(selected);branch;branch=branchByNode.get(branch[0]))route.unshift(branch[2]);
- return diaryMiniTrail(branches.map(branch=>branch[2]).join(' '),viewBox,route.join(' '));
+ for(let branch=branchByNode.get(selected);branch;branch=branchByNode.get(branch[0]))route.unshift(branch);
+ return route;
+}
+function linkedFilterTrail(branches,route,viewBox){
+ return diaryMiniTrail(branches.map(branch=>branch[2]).join(' '),viewBox,route.map(branch=>branch[2]).join(' '));
 }
 function diaryFilterTree(options,selected,label){
  const paths=['M50 65Q74 66 86 55T150 26','M50 65Q79 58 97 82T150 104','M50 65Q90 57 118 63T184 59T250 39','M50 65Q90 57 118 63T184 68T250 91'];
  const branches=options.slice(1).map(([key],i)=>['',key,paths[i]]);
- return `<div class="diary-filter-tree" role="group" aria-label="${esc(label)}">${linkedFilterTrail(branches,selected)}${options.map(option=>illustratedFilterButton(option,selected,'history')).join('')}</div>`;
+ const route=filterTrailRoute(branches,selected);
+ return `<div class="diary-filter-tree" role="group" aria-label="${esc(label)}">${linkedFilterTrail(branches,route)}${options.map(option=>illustratedFilterButton(option,selected,'history',route.some(([from])=>from===option[0]))).join('')}</div>`;
 }
 function mealFilterTree(selected){
- const choices=[['','Tutta l’alimentazione','book'],['meal','Tutti i pasti','meal'],['plain-meals','Solo crocchette','kibble'],['mixed-meals','Con aggiunte','wet'],['snack','Snack','snack']];
- const active=Object.hasOwn(mealExtras,selected)?'mixed-meals':selected;
- const branches=[
-  ['','meal','M50 65Q76 70 93 53T150 39'],
-  ['','snack','M50 65Q80 52 99 84T150 104'],
-  ['meal','plain-meals','M150 39Q180 48 200 33T250 26'],
-  ['meal','mixed-meals','M150 39Q180 27 199 58T250 78']
+ const choices=[
+  ['','Tutta l’alimentazione','book'],['meal','Tutti i pasti','meal'],['plain-meals','Solo crocchette','kibble'],
+  ['mixed-meals','Con aggiunte','wet'],['snack','Snack','snack'],
+  ...Object.entries(mealExtras).map(([key,{label,icon}])=>[key,label,key==='wet'?'wet':icon])
  ];
+ const branches=[
+  ['','meal','M48 75C84 73 107 46 149 49'],
+  ['','snack','M48 75C87 81 104 124 148 127'],
+  ['meal','plain-meals','M149 49C195 43 202 20 250 24'],
+  ['meal','mixed-meals','M149 49C195 48 208 80 250 75'],
+  ['mixed-meals','starch','M250 75C288 72 308 24 351 23'],
+  ['mixed-meals','produce','M250 75C294 62 309 84 350 75'],
+  ['mixed-meals','wet','M250 75C293 80 309 124 351 127']
+ ];
+ const route=filterTrailRoute(branches,selected);
  return `<div class="meal-filter-tree" role="group" aria-label="Filtri alimentazione">
-  ${linkedFilterTrail(branches,active)}
-  ${choices.map(option=>illustratedFilterButton(option,active,'history')).join('')}
+  ${linkedFilterTrail(branches,route,'0 0 400 150')}
+  ${choices.map(option=>illustratedFilterButton(option,selected,'history',route.some(([from])=>from===option[0]))).join('')}
  </div>`;
 }
 function historyCategoryFilters(){
@@ -4378,7 +4405,7 @@ async function action(e){const help=document.querySelector('.routine-footer deta
  if(d.historyTheme!==undefined){historyFilter.theme=d.historyTheme;historyFilter.type='';historyFilter.kibble=false;historyFilter.subtype='';}
  else{
   historyFilter.theme=activeHistoryTheme();historyFilter.kibble=d.filterValue==='kibble';
-  historyFilter.subtype=['supplies','plain-meals','mixed-meals'].includes(d.filterValue)?d.filterValue:'';
+  historyFilter.subtype=['supplies','plain-meals','mixed-meals'].includes(d.filterValue)||Object.hasOwn(mealExtras,d.filterValue)?d.filterValue:'';
   historyFilter.type=historyFilter.kibble?'purchase':historyFilter.subtype?'':d.filterValue;
  }
  $('#historyCategoryFilters').outerHTML=historyCategoryFilters();$('#historyResults').innerHTML=historyList();updateDiaryTitle();
