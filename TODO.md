@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] Registrazione Pasto dal Diario su telefono: crocchette, aggiunte facoltative e aggiornamento della PWA a v156.
 - [ ] Diario: posizione e uso di «Aggiungi evento» nei rami con e senza eventi, tastiera nel campo Sintomi e osservazioni, ritorno alla vista iniziale dopo un cambio di scheda e aggiornamento della PWA a v155.
 - [ ] Diario e Statistiche → Alimentazione: leggibilità dei nomi dei filtri, dei conteggi a più cifre su una riga e della scia sfumata nei due temi su telefono. Home: seguire la scia dal fumetto al promemoria anche con una scheda in basso e con movimento ridotto. Verificare l’aggiornamento della PWA a v153.
 - [ ] Fumetti di inserimento su Android e iOS con tastiera, foto e video, date nei Ricordi, accesso con compilazione automatica e movimento ridotto. Verificare anche la riapertura offline dopo aggiornamento a v100.

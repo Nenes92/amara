@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Registra un pasto in un passaggio
+- «Pasto» parte dalle crocchette e propone subito le aggiunte facoltative. La scelta del momento della giornata è rimossa dalla registrazione. Le classificazioni storiche vengono conservate anche in modifica.
+- File interessati: `index.html` e `sw.js` (cache v156). Verificati in Chromium il salvataggio con aggiunta, la modifica di un pasto storico e il flusso separato dello snack.
+
 ## 2026-12-05 — Più spazio per «Aggiungi evento» nel Diario
 - Il pulsante della Cronologia ha un fondo caldo, un segno più nel cerchio e uno spazio dedicato sopra l’elenco o il riquadro vuoto.
 - File interessati: `index.html` e `sw.js` (cache v155). Verificati in Chromium a 320, 390 e 960 px nei due temi lo spazio attorno al pulsante, l’apertura della scheda corretta e la riapertura offline.

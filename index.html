@@ -1551,7 +1551,7 @@ const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=
 const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2); const pad=n=>String(n).padStart(2,'0');
 const dayKey=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; const localDT=(d=new Date())=>`${dayKey(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; const dateText=d=>new Date(d).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'long',year:'numeric'}); const timeText=d=>new Date(d).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}); const iso=d=>new Date(d).toISOString(); const dayShift=(n,d=new Date())=>{const x=new Date(d);x.setDate(x.getDate()+n);return x}; const num=v=>Number(v)||0;
 const C={walk:{label:'Passeggiata',icon:'🐾',fields:[['distance','Distanza (km)','decimal'],['place','Luogo / percorso','text'],['poop','Numero di cacche','count'],['pee','Numero di pipì','count'],['stool','Consistenza feci','stool'],['mood','Comportamento','mood']]},poop:{label:'Cacca',icon:'💩',fields:[['count','Numero','count1'],['certainty','Certezza','certainty'],['stool','Consistenza','stool'],['color','Colore / particolarità','text']]},pee:{label:'Pipì',icon:'💧',fields:[['count','Numero','count1'],['quality','Aspetto / particolarità','text']]},meal:{label:'Pasto',icon:'🦴',fields:[['foodType','Tipo di alimento','foodType'],['product','Alimento / marca','text'],['grams','Quantità (g)','decimal'],['meal','Tipo di pasto','meal'],['appetite','Appetito','appetite']]},snack:{label:'Snack / masticativo',icon:'🦴',fields:[['product','Prodotto / alimento','text'],['grams','Quantità (g, se nota)','decimal'],['quantity','Pezzi / quantità descritta','text'],['reaction','Reazione osservata','text']]},dose:{label:'Medicina / cura',icon:'💊',fields:[['product','Nome del prodotto / cura','text'],['quantity','Dose e unità','text'],['reaction','Reazione osservata','text']]},vet:{label:'Visita veterinaria',icon:'🩺',fields:[['doctor','Veterinario / clinica','text'],['reason','Motivo','text'],['result','Esito / prescrizioni','text'],['cost','Costo (€)','decimal'],['followup','Prossimo controllo','date']]},vaccine:{label:'Vaccino',icon:'💉',fields:[['product','Vaccino / nome','text'],['doctor','Veterinario','text'],['followup','Prossimo richiamo','date'],['cost','Costo (€)','decimal']]},parasite:{label:'Antiparassitario',icon:'🛡️',fields:[['product','Prodotto','text'],['quantity','Dose','text'],['followup','Prossima applicazione','date']]},purchase:{label:'Acquisto',icon:'🛍️',fields:[['product','Prodotto / marca / modello','text'],['kind','Categoria acquisto','kind'],['quantity','Quantità / formato (facoltativo)','text'],['bags','Numero di sacchi','number'],['bagKg','Peso di ciascun sacco (kg)','decimal'],['finished','Data fine scorta (facoltativa)','date'],['cost','Prezzo totale (€)','decimal'],['shop','Negozio','text']]},health:{label:'Sintomi e osservazioni',icon:'❤️',fields:[['symptom','Sintomo / osservazione','text','Es. tosse, starnuti, morsi alla coda'],['severity','Intensità','severity'],['durationText','Da quanto / durata','text'],['reaction','Circostanze o evoluzione','text']]},weight:{label:'Peso',icon:'⚖️',fields:[['kg','Peso (kg)','decimal']]},training:{label:'Educazione / gioco',icon:'🧩',fields:[['activity','Attività / esercizio','text'],['duration','Durata (min)','number'],['mood','Comportamento','mood'],['result','Risultato / progressi','text']]},groom:{label:'Igiene / toeletta',icon:'🫧',fields:[['activity','Attività svolta','text'],['product','Prodotto utilizzato','text'],['cost','Costo (€)','decimal']]},memory:{label:'Foto / video',icon:'📷',fields:[['place','Luogo','text'],['mood','Comportamento','mood']]}};
-const choices={certainty:['Certa','Probabile'],foodType:['Crocchette','Umido','Riso','Pasta'],stool:['Normale / formata','Dura / secca','Morbida','Molto molle','Liquida','Muco','Sangue osservato','Non osservata'],mood:['Tranquilla','Allegra / giocosa','Energica','Timorosa','Agitata','Stanca','Altro'],meal:['Colazione','Pranzo','Cena','Altro'],appetite:['Normale','Molto appetito','Poco appetito','Non ha mangiato'],kind:['Crocchette','Cibo umido','Snack / masticativi','Guinzaglio / pettorina','Giochi','Igiene','Salute','Altro'],severity:['Lieve','Moderata','Intensa','Non valutata']};
+const choices={certainty:['Certa','Probabile'],foodType:['Crocchette','Umido','Riso','Pasta'],stool:['Normale / formata','Dura / secca','Morbida','Molto molle','Liquida','Muco','Sangue osservato','Non osservata'],mood:['Tranquilla','Allegra / giocosa','Energica','Timorosa','Agitata','Stanca','Altro'],appetite:['Normale','Molto appetito','Poco appetito','Non ha mangiato'],kind:['Crocchette','Cibo umido','Snack / masticativi','Guinzaglio / pettorina','Giochi','Igiene','Salute','Altro'],severity:['Lieve','Moderata','Intensa','Non valutata']};
 const tabs=[["home","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z\"/><path d=\"M9 21v-7h6v7\"/></svg>","Oggi"],["history","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"3\" width=\"15\" height=\"18\" rx=\"2\"/><path d=\"M9 3v18M12 8h5M12 12h5M12 16h3\"/></svg>","Diario"],["care","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8Z\"/><path d=\"M8 12h3l1-3 2 6 1-3h2\"/></svg>","Cure"],["stats","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3v18h18M7 16v-4M12 16V7M17 16v-7\"/></svg>","Statistiche"],["gallery","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"m3 17 5-5 4 4 4-6 5 7\"/></svg>","Ricordi"],["settings","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21v-2a8 8 0 0 1 16 0v2\"/></svg>","Profilo"]];
 function defaultHistoryFilter(){return {q:'',type:'',from:'',to:''};}
 function defaultStatsFilter(){return {from:dayKey(dayShift(-6,careDayStart())),to:careDayKey(),metric:'overview',range:'7'};}
@@ -4061,7 +4061,6 @@ const entryChoiceIcons={
  foodType:['kibble','wet','🍚','🍝'],
  stool:['💩','🪨','🟤','💧','💦','🫧','🩸','👁️'],
  mood:['😌','🐾','⚡','🐕','💨','💤','•'],
- meal:['🌅','☀️','🌙','🍽️'],
  appetite:['🍽️','😋','🥄','—'],
  severity:['◔','◑','●','—'],
  certainty:['✓','?'],
@@ -4273,7 +4272,7 @@ const eventEntryGuides={
  walk:{fields:['place'],prompt:'Dove siete andati?'},
  poop:{fields:['count','stool'],prompt:'Com’era?'},
  pee:{fields:['count'],prompt:'Quante pipì ha fatto?'},
- meal:{fields:['meal','foodType'],prompt:'Che pasto ha fatto?',save:'Salva pasto'},
+ meal:{fields:[],prompt:'Crocchette',save:'Salva pasto'},
  snack:{fields:['product'],prompt:'Che snack le hai dato?'},
  dose:{fields:['product','quantity'],prompt:'Quale cura hai registrato?'},
  vet:{fields:['reason','doctor'],prompt:'Perché siete andati dal veterinario?'},
@@ -4287,29 +4286,21 @@ const eventEntryGuides={
  memory:{fields:[],prompt:'Scegli una foto o un video.'}
 };
 const gameSuggestions=[['👃','Gioco olfattivo'],['🎾','Riporto'],['🧩','Problem solving'],['🐾','Allenamento']];
-function mealTimeChoices(current){
- return `<fieldset class="entry-picks entry-choice-grid full"><legend>Tipo di pasto</legend>
- ${choices.meal.map((value,i)=>`<label class="entry-chip"><input type="radio" name="meal" value="${esc(value)}" ${value===current?'checked':''}><span class="entry-choice">${entryChoiceContent(value,entryChoiceIcons.meal[i])}</span></label>`).join('')}
- <label class="entry-chip"><input type="radio" name="meal" value="" ${!choices.meal.includes(current)?'checked':''}><span class="entry-choice">${entryChoiceContent('Non indicato','—')}</span></label></fieldset>`;
-}
 function eventEntryBody(type,e,data,shared){
  const c=C[type],guide=eventEntryGuides[type];
  const mainFields=guide.fields.map(key=>c.fields.find(f=>f[0]===key));
- const extraFields=c.fields.filter(([key])=>!guide.fields.includes(key));
- const renderField=f=>{
-  const [key]=f;
-  if(type==='meal'&&key==='meal')return mealTimeChoices(data.meal);
-  if(type==='meal'&&key==='foodType'&&(!e||mealKind(e)==='kibble'))return '<input type="hidden" name="foodType" value="Crocchette">';
-  return field(f,data[key]);
- };
+ const extraFields=c.fields.filter(([key])=>!guide.fields.includes(key)&&(type!=='meal'||!['meal','foodType'].includes(key)));
+ const renderField=f=>field(f,data[f[0]]);
+ const prompt=type==='meal'&&e?mealOptions[mealKind(e)]?.label||'Alimento non indicato':guide.prompt;
+ const mealData=type==='meal'?`<input type="hidden" name="meal" value="${esc(data.meal||'')}"><input type="hidden" name="foodType" value="${esc(data.foodType||'')}">`:'';
  const at=e?new Date(e.at):new Date(),attachmentCount=(e?.media?.length||0)+(shared?.media?.length||0);
  const media=`<div class="entry-media">${photoPickers('eventMedia',{multiple:true,video:true})}<div class="media-preview" id="draftMedia"></div></div>`;
  const inlineMedia=type==='memory'||attachmentCount;
  const mediaGroup=inlineMedia?'':`<details class="entry-options"><summary>${cuteEventArt('memory')}<span>Foto e video</span></summary>${media}</details>`;
  const games=type==='training'?`<div class="entry-picks entry-choice-grid entry-choices-paired game-picks" role="group" aria-label="Idee per il gioco">${gameSuggestions.map(([icon,value])=>`<button type="button" class="entry-choice" data-game-choice="${esc(value)}" aria-pressed="${value===data.activity}">${entryChoiceContent(value,icon)}</button>`).join('')}</div>`:'';
  return `<form id="eventForm" class="event-entry" data-entry-type="${type}">
- <div class="entry-guide"><span aria-hidden="true">${cuteEventArt(type)}</span><strong>${esc(guide.prompt)}</strong></div>
- ${games}
+ <div class="entry-guide"><span aria-hidden="true">${cuteEventArt(type)}</span><strong>${esc(prompt)}</strong></div>
+ ${mealData}${games}
  <div class="fields entry-main-fields">${mainFields.map(renderField).join('')}${type==='meal'?extrasFields(e):''}${type==='purchase'?'<div class="full notice" id="purchasePreview" hidden></div>':''}</div>
  ${inlineMedia?media:''}
  <div class="entry-toolbox">
@@ -4333,7 +4324,7 @@ function bindGameSuggestions(form){
  activity.addEventListener('input',sync);
  buttons.forEach(button=>button.addEventListener('click',()=>{activity.value=button.dataset.gameChoice;activity.dispatchEvent(new Event('input',{bubbles:true}));}));
 }
-function editEvent(type,e=null,link=null,shared=null){const c=C[type];if(!c)return;mediaDraft=[...(e?.media||[]),...(shared?.media||[])];formPlanLink=link||(e?.planId?{id:e.planId,at:e.scheduledAt}:null);const data=type==='meal'?{foodType:'Crocchette',product:'Crocchette',...(e?.data||{})}:e?.data||{};modal((e?'Modifica · ':'Nuovo · ')+c.label,eventEntryBody(type,e,data,shared));const entryForm=$('#eventForm');
+function editEvent(type,e=null,link=null,shared=null){const c=C[type];if(!c)return;mediaDraft=[...(e?.media||[]),...(shared?.media||[])];formPlanLink=link||(e?.planId?{id:e.planId,at:e.scheduledAt}:null);const data=e?.data||(type==='meal'&&!e?{foodType:'Crocchette',product:'Crocchette'}:{});modal((e?'Modifica · ':'Nuovo · ')+c.label,eventEntryBody(type,e,data,shared));const entryForm=$('#eventForm');
  if(type==='training')bindGameSuggestions(entryForm);
  entryForm.addEventListener('invalid',ev=>{const section=ev.target.closest('details');if(section)section.open=true;},true);
  entryForm.elements.at.addEventListener('change',ev=>{
