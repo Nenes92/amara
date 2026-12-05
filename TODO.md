@@ -1,7 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
-- [ ] Diario: riconoscibilità delle sole icone nei filtri dei sentieri, soprattutto Pasto, Solo crocchette, Con aggiunte e Umido. Home: seguire la scia dal fumetto al promemoria nei due temi, anche con una scheda in basso e con movimento ridotto. Verificare l’aggiornamento della PWA a v151.
+- [ ] Diario e Statistiche → Alimentazione: leggibilità di icone, nomi, conteggi e scia sfumata su schermi stretti e nei due temi. Home: seguire la scia dal fumetto al promemoria anche con una scheda in basso e con movimento ridotto. Verificare l’aggiornamento della PWA a v152.
 - [ ] Fumetti di inserimento su Android e iOS con tastiera, foto e video, date nei Ricordi, accesso con compilazione automatica e movimento ridotto. Verificare anche la riapertura offline dopo aggiornamento a v100.
 - [ ] Diario: verificare su dispositivo reale le curve asimmetriche tra le date, gli orari vicino alle voci e la posizione delle nuvolette e lo sfondo a ossicini nella lista.
 - [ ] Cronologie: orari e icone vicini alla descrizione, icone di più aggiunte su schermi stretti, sottotitolo del Diario e separatori giornalieri, settimanali e annuali.

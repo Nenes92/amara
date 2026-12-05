@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Nomi e scie sfumate nei filtri ad albero
+- Nel Diario e in Statistiche → Alimentazione ogni filtro mostra l’icona e il nome, su due righe se serve. In Alimentazione resta visibile il conteggio accanto all’icona.
+- La scia e il suo bagliore sfumano prima e dopo ogni nodo, lasciando in evidenza l’icona. L’alone è più marcato sulla scelta attiva.
+- File interessati: `index.html` e `sw.js` (cache v152). Verificati in Chromium i due temi a 320, 390 e 960 px, filtri, conteggi, passaggio al Diario e riapertura offline.
+
 ## 2026-12-05 — Filtri a icone nel Diario e stelline in Home
 - I filtri secondari del Diario occupano meno spazio. Le icone seguono i sentieri esistenti, con un alone tenue sui passaggi intermedi e più marcato sulla scelta attiva.
 - Il fumetto di Amara mantiene il richiamo ogni 15 secondi. Dopo l’ingrandimento e il tremolio parte una scia di stelline dorate. Il promemoria si illumina quando la scia lo raggiunge.
