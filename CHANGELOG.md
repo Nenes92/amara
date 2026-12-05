@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Tremolio casuale e rotazione dei promemoria
+- Le icone incomplete di «La nostra giornata» tremolano insieme, a intervalli casuali fra 7 e 15 secondi. Il fumetto segue un ritmo indipendente.
+- Dopo ogni bagliore il fumetto passa al promemoria successivo. Il giro parte dalle cure e prosegue con le attività ancora da completare.
+- File: `index.html`, `sw.js` (cache v146). Verificati in Chromium gli estremi degli intervalli, i due ritmi, il giro dei promemoria, il completamento e l’uscita dalla Home.
+
 ## 2026-12-05 — Sentieri dei filtri in Alimentazione
 - Nel pannello delle Statistiche, «Tutti i pasti» si dirama verso Solo crocchette, Con aggiunte e Snack. Da Con aggiunte partono tre scie per Pasta / riso, Frutta e verdura e Umido. La disposizione lascia spazio all’anteprima degli eventi.
 - File: `index.html`, `sw.js` (cache v145). Verificati in Chromium a 320, 390 e 960 px nei due temi disposizione, filtri, anteprima, periodo e collegamento al Diario.

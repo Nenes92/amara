@@ -2642,29 +2642,36 @@ function homeDailyProgress(m,due){
  const completed=goals.filter(g=>g.n>=g.target).length;
  return {goals,completed,percent:Math.round(100*completed/goals.length)};
 }
-function homeCompanion(m,due,up,now=new Date()){
- const p=homeDailyProgress(m,due),h=now.getHours(),greeting=h>=5&&h<12?'Buongiorno!':h>=12&&h<18?'Ciao!':h>=18&&h<23?'Buonasera!':'Ciao, nottambulo!';
+let homeReminderKey='';
+function homeReminders(m,due,up,now){
  const at=now.getTime(),todayEnd=careDayEnd(at).getTime();
- const care=due.filter(s=>s.started&&(careAlert(s,at)==='due'||s.next<todayEnd&&careAlert(s,at)==='soon')).slice(0,2);
- const followup=up.some(e=>followupAlert(e)==='due');
- const routine=['walk','meal','poop','pee'].find(type=>p.goals.some(g=>g.type===type&&g.n<g.target));
- const routineMessage={
+ const care=due.filter(s=>s.started&&(careAlert(s,at)==='due'||s.next<todayEnd&&careAlert(s,at)==='soon'));
+ const hints=[];
+ for(let i=0;i<care.length;i+=2){
+  const pair=care.slice(i,i+2),ids=pair.map(s=>s.p.id),names=pair.map(s=>s.p.name).join(' e ');
+  hints.push({key:'care:'+JSON.stringify(ids),target:'care',ids,message:'Controlliamo '+(pair.length===1?'il promemoria':'i promemoria')+' per '+names+'?'});
+ }
+ if(up.some(e=>followupAlert(e)==='due'))hints.push({key:'followup',target:'followup',ids:[],message:'Controlliamo insieme il mio richiamo?'});
+ const routineMessages={
   walk:'Se abbiamo fatto un giretto, segnalo qui!',
   meal:'Hai già segnato il mio pasto?',
   poop:'Ti va di aggiornare il contatore delle cacche?',
   pee:'Ti va di aggiornare il contatore delle pipì?'
  };
- let message,target='progress';
- if(care.length){
-  const names=care.map(s=>s.p.name).join(' e ');
-  message='Controlliamo '+(care.length===1?'il promemoria':'i promemoria')+' per '+names+'?';
-  target='care';
- }else if(followup){
-  message='Controlliamo insieme il mio richiamo?';target='followup';
- }else if(routine){
-  message=routineMessage[routine];target=routine;
- }else message=p.completed===p.goals.length?'Abbiamo fatto tutto per oggi. Che bello stare con te!':'Vediamo insieme come va la giornata?';
- return `<button type="button" class="hero-speech" data-home-hint="${target}" data-hint-care="${esc(JSON.stringify(care.map(s=>s.p.id)))}">
+ const progress=homeDailyProgress(m,due);
+ for(const [target,message] of Object.entries(routineMessages)){
+  if(progress.goals.some(g=>g.type===target&&g.n<g.target))hints.push({key:target,target,ids:[],message});
+ }
+ if(!hints.length)hints.push({key:'progress',target:'progress',ids:[],
+  message:progress.completed===progress.goals.length?'Abbiamo fatto tutto per oggi. Che bello stare con te!':'Vediamo insieme come va la giornata?'});
+ return hints;
+}
+function homeCompanion(m,due,up,now=new Date()){
+ const h=now.getHours(),greeting=h>=5&&h<12?'Buongiorno!':h>=12&&h<18?'Ciao!':h>=18&&h<23?'Buonasera!':'Ciao, nottambulo!';
+ const hints=homeReminders(m,due,up,now);
+ const {key,target,ids,message}=hints.find(hint=>hint.key===homeReminderKey)||hints[0];
+ homeReminderKey=key;
+ return `<button type="button" class="hero-speech" data-home-hint="${target}" data-hint-care="${esc(JSON.stringify(ids))}">
   <svg class="hero-speech-cloud" viewBox="0 0 250 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
    <path d="M10 60C1 53 3 39 12 34C9 24 23 16 48 18C66 10 93 9 116 14C136 9 164 10 185 15C198 10 208 7 224 3C220 12 219 16 219 20C237 21 245 30 242 39C252 48 248 62 239 66C237 77 215 83 192 79C178 87 148 88 134 83C115 89 89 88 72 82C50 88 26 83 20 75C10 73 7 66 10 60Z"/>
   </svg><b>${esc(greeting)}</b><span class="hero-message">${esc(message)}</span><span class="hero-hint-arrow" aria-hidden="true">↓</span></button>`;
@@ -2697,19 +2704,52 @@ function highlightHomeHint(button){
  pulseHomeHint(button,1600);
  targets.forEach(target=>pulseHomeHint(target,1600));
 }
-function remindHome(){
- if(page!=='home'||document.hidden||!$('#modal').hidden||eventBubble||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const onScreen=element=>{
-  const {top,bottom}=element.getBoundingClientRect();
-  return bottom>0&&top<window.innerHeight;
- };
- document.querySelectorAll('.progress-mini[data-done="false"] svg').forEach((icon,i)=>{
-  if(onScreen(icon))icon.animate([{transform:'none'},{transform:'translateY(-2px) scale(1.16)',opacity:1},{transform:'none'}],{duration:760,delay:i*120,easing:'ease-in-out'});
- });
+let progressReminderTimer,companionReminderTimer;
+function homeRemindersCanPulse(){
+ return page==='home'&&!document.hidden&&$('#modal').hidden&&!eventBubble&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function homeElementOnScreen(element){
+ const {top,bottom}=element.getBoundingClientRect();
+ return bottom>0&&top<window.innerHeight;
+}
+function scheduleProgressReminder(){
+ progressReminderTimer=setTimeout(()=>{
+  if(!$('.hero-speech')){progressReminderTimer=undefined;return;}
+  if(homeRemindersCanPulse()){
+   document.querySelectorAll('.progress-mini[data-done="false"] svg').forEach(icon=>{
+    if(homeElementOnScreen(icon))icon.animate([{transform:'none'},{transform:'rotate(-7deg) scale(1.12)',opacity:1},{transform:'rotate(7deg) scale(1.12)',opacity:1},{transform:'none'}],{duration:760,easing:'ease-in-out'});
+   });
+  }
+  scheduleProgressReminder();
+ },7000+Math.random()*8000);
+}
+function remindHomeCompanion(){
  const speech=$('.hero-speech');
- if(!speech||speech.dataset.homeHint==='progress'||!onScreen(speech))return;
+ if(!speech){syncHomeReminders();return;}
+ if(!homeRemindersCanPulse()||speech.dataset.homeHint==='progress'||!homeElementOnScreen(speech))return;
+ const key=homeReminderKey;
  pulseHomeHint(speech,1600);
  homeHintTargets(speech).forEach(target=>pulseHomeHint(target,1600));
+ homeHintAnimations.get(speech).finished.then(()=>{
+  if(!speech.isConnected||key!==homeReminderKey||!homeRemindersCanPulse())return;
+  const today=events.filter(e=>statisticsDay(e)===careDayKey());
+  const hints=homeReminders(metrics(today),dueToday(),reminders(),new Date());
+  const next=hints[(hints.findIndex(hint=>hint.key===key)+1)%hints.length];
+  homeReminderKey=next.key;
+  speech.dataset.homeHint=next.target;
+  speech.dataset.hintCare=JSON.stringify(next.ids);
+  speech.querySelector('.hero-message').textContent=next.message;
+ },()=>{});
+}
+function syncHomeReminders(){
+ if(page==='home'&&$('.hero-speech')){
+  if(progressReminderTimer===undefined)scheduleProgressReminder();
+  if(companionReminderTimer===undefined)companionReminderTimer=setInterval(remindHomeCompanion,18000);
+ }else{
+  clearTimeout(progressReminderTimer);clearInterval(companionReminderTimer);
+  progressReminderTimer=companionReminderTimer=undefined;
+  homeReminderKey='';
+ }
 }
 function homeProgress(m,due){
  const p=homeDailyProgress(m,due);
@@ -3823,7 +3863,7 @@ function renderSettings(){
  const csvBody=`<p class="muted">Scarica gli eventi in CSV, apribile con Excel. Non include i file multimediali.</p><button class="btn secondary" data-action="csv">Scarica CSV</button>`;
  return `<div class="page-title illustrated-page-title palette-settings">${illustratedPageHeading('profile','Impostazioni','Il tuo profilo, il diario e i tuoi dati.')}${amaraGuideButton('settings')}</div><div class="fold-grid settings-fold-grid settings-trail" aria-label="Impostazioni del diario">${homePanel('profile',settingsArt('profile'),'Profilo del cane',profile.name||'Personalizza il diario',profileBody,'settings','nature')}${homePanel('account',settingsArt('account'),'Account','Accesso e password',accountBody,'settings','violet')}${homePanel('backup',settingsArt('backup'),'Backup e cambio telefono',autoBackupConfig?'Backup automatico configurato':'Salva e ripristina il diario',backupStorageCard(),'settings','food')}${homePanel('storage',settingsArt('storage'),'Conservazione dei dati',storageProtection==='granted'?'Archivio protetto':'Protezione locale',storageSafetyCard(),'settings','nature')}${homePanel('share',settingsArt('share'),'Condividi app','Invita i tuoi amici',shareBody,'settings','recent')}${homePanel('export',settingsArt('export'),'Esporta storico','File CSV per Excel',csvBody,'settings','care')}${settingsTrailArt()}</div>`;
 }
-function render(){closeEventBubble();hideGraphMini();cancelGraphHold();if(!currentAccount||!db||accountSetup)return;applyScenery();$('#brandName').textContent=profile.name||'Il suo diario';clearUrls(urls);renderNav();$('#main').innerHTML=({home:renderHome,history:renderHistory,care:renderCare,stats:renderStats,gallery:renderGallery,settings:renderSettings}[page]||renderHome)();careRenderDay=careDayKey();careRenderKey=careKey();updateDiaryTitle();updateSlidingLabels($('#main'));refreshFoldModal();updateCareClocks();}
+function render(){closeEventBubble();hideGraphMini();cancelGraphHold();if(!currentAccount||!db||accountSetup)return;applyScenery();$('#brandName').textContent=profile.name||'Il suo diario';clearUrls(urls);renderNav();$('#main').innerHTML=({home:renderHome,history:renderHistory,care:renderCare,stats:renderStats,gallery:renderGallery,settings:renderSettings}[page]||renderHome)();careRenderDay=careDayKey();careRenderKey=careKey();updateDiaryTitle();updateSlidingLabels($('#main'));refreshFoldModal();updateCareClocks();syncHomeReminders();}
 
 /* Keep the original controls for validation and saving. Edit one value at a time. */
 const entryControlSelector='input:not([type=hidden],[type=file],[type=checkbox],[type=radio],[readonly]),textarea:not([readonly]),select';
@@ -4487,7 +4527,7 @@ async function bootAccounts(){
 
 document.addEventListener('click',action);document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-stat-point]')){e.preventDefault();if(e.shiftKey)showStatPoint(e.target.dataset);else showGraphMini(e.target,true);}else if((e.key==='Enter'||e.key===' ')&&e.target.matches('article[data-event]')){e.preventDefault();showEventBubble(e.target.dataset.event,e.target);}});$('#addTop').onclick=choose;
 document.addEventListener('input',e=>{if(e.target.id==='hQ'){closeEventBubble();historyFilter.q=e.target.value;$('#historyResults').innerHTML=historyList();}});document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value;const filter=e.target.closest('.care-history-options');if(filter){updateCareHealthHistory(filter.closest('details'));return;}if(id==='hFrom'||id==='hTo'){closeEventBubble();historyFilter[id==='hFrom'?'from':'to']=v;$('.history-date-picker summary').textContent=historyFilter.from||historyFilter.to?'📅 Periodo · filtrato':'📅 Periodo';$('#historyResults').innerHTML=historyList();}else if(id==='sFrom'||id==='sTo'){statsFilter.range=null;statsFilter[id==='sFrom'?'from':'to']=v;render();}else if(id==='importFile')restore(e.target.files[0]);});
-(async()=>{try{await bootAccounts();window.addEventListener('hashchange',()=>{if(currentAccount?.dbName===LEGACY_DB){handleCareImport();handleRoutineImport();}});setInterval(()=>{if(currentAccount&&!accountSetup&&db){updateCareClocks();remindHome();void writeAutoBackup();}},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentAccount&&!accountSetup&&db){updateCareClocks();void writeAutoBackup();}});}catch(e){console.error(e);authShell(false);$('#main').innerHTML='<div class="notice">Impossibile aprire il diario locale. Controlla che il browser consenta IndexedDB, poi riapri la pagina.</div>';}})();
+(async()=>{try{await bootAccounts();window.addEventListener('hashchange',()=>{if(currentAccount?.dbName===LEGACY_DB){handleCareImport();handleRoutineImport();}});setInterval(()=>{if(currentAccount&&!accountSetup&&db){updateCareClocks();void writeAutoBackup();}},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentAccount&&!accountSetup&&db){updateCareClocks();void writeAutoBackup();}});}catch(e){console.error(e);authShell(false);$('#main').innerHTML='<div class="notice">Impossibile aprire il diario locale. Controlla che il browser consenta IndexedDB, poi riapri la pagina.</div>';}})();
 </script><script>
 (function(){const b=document.getElementById('themeToggle');const root=document.documentElement;function apply(mode){root.dataset.theme=mode;const dark=mode==='dark';syncThemeChrome();b.innerHTML=dark?cuteEventArt('sun'):cuteEventArt('moon');b.setAttribute('aria-label',dark?'Attiva tema chiaro':'Attiva tema scuro');b.title=b.getAttribute('aria-label');}apply(root.dataset.theme);b.addEventListener('click',()=>{const mode=root.dataset.theme==='dark'?'light':'dark';apply(mode);try{localStorage.setItem('amara-ui-theme',mode)}catch(e){}});if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Amara offline:',e));}})();
 </script></body></html>
