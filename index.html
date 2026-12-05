@@ -1850,9 +1850,15 @@ function closeModal(fromBack=false){
  if(highlight){
   const button=document.querySelector('[data-fold-scope="care"][data-home-fold="history"]');
   button?.scrollIntoView({block:'nearest',behavior:'instant'});
-  for(const icon of [document.querySelector('[data-nav="care"] .ni'),button?.querySelector('.fold-icon')]){
-   if(icon)pulseHomeHint(icon,2800);
-  }
+  const pad=document.querySelector('.care-fold-grid .paw-pad[data-paw-counter="history"]');
+  const careIcon=document.querySelector('[data-nav="care"] .ni');
+  if(pad)pulseHomeHint(pad,2800,{
+   fill:'#dfb360',fillOpacity:.42,stroke:'#dfb360',strokeOpacity:1,strokeWidth:3
+  });
+  if(careIcon)pulseHomeHint(careIcon,2800,{
+   backgroundColor:'#ffdf9a',outline:'2px solid #fff1bd',outlineOffset:'2px',
+   boxShadow:'0 0 0 4px #dfb36088, 0 0 19px 6px #f6c971bb'
+  });
  }
 }
 window.addEventListener('popstate',()=>{
@@ -2813,12 +2819,12 @@ function homeCompanion(m,due,up,now=new Date()){
   </svg><b>${esc(greeting)}</b><span class="hero-message">${esc(message)}</span><span class="hero-hint-arrow" aria-hidden="true">↓</span></button>`;
 }
 const homeHintAnimations=new WeakMap();
-function pulseHomeHint(element,duration){
- const glow=element.matches('.hero-speech')
+function pulseHomeHint(element,duration,highlight){
+ const glow=highlight??(element.matches('.hero-speech')
   ?{filter:'drop-shadow(0 0 8px #dfb360bb)'}
   :element.matches('.paw-button')
   ?{background:'#dfb36057'}
-  :{outline:'2px solid #dfb360',outlineOffset:'2px',boxShadow:'0 0 16px 3px #dfb36099'};
+  :{outline:'2px solid #dfb360',outlineOffset:'2px',boxShadow:'0 0 16px 3px #dfb36099'});
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const frames=reduced?[glow,glow]:[glow,{...glow,offset:.7},{}];
  homeHintAnimations.get(element)?.cancel();

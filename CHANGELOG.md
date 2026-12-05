@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-05 — Alone di Storico salute e Cure
+- Alla chiusura di Storico salute da Statistiche si illumina l’intera sagoma del polpastrello. Rafforzato l’alone sull’icona Cure nella barra.
+- File interessati: `index.html` e `sw.js` (cache v164). Verificati i bersagli dell’effetto e la modalità con movimento ridotto tramite simulazione.
+
 ## 2026-12-05 — Dimensione della pasticca e rimandi in Statistiche
 - Ridimensionata la pasticca di «Cure attive». In Statistiche, aggiunto il simbolo del Diario su Alimentazione e quello di Cure su Storico salute.
 - File interessati: `index.html` e `sw.js` (cache v163). Verificati sintassi JavaScript e simboli nel markup generato.

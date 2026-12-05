@@ -2,7 +2,7 @@
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
 - [ ] Controllare su telefono la dimensione della pasticca in «Cure attive», la leggibilità dei due simboli in Statistiche e l’aggiornamento della PWA a v163.
-- [ ] Verificare su telefono il doppio alone alla chiusura di Storico salute da Statistiche, il tasto Indietro tra popup, filtri e schede e l’aggiornamento della PWA a v162.
+- [ ] Verificare su telefono l’alone su tutto il polpastrello e sull’icona Cure alla chiusura di Storico salute da Statistiche, il tasto Indietro tra popup, filtri e schede e l’aggiornamento della PWA a v164.
 - [ ] Verificare su telefono le icone di Cure e Benessere e l’aggiornamento della PWA a v161.
 - [ ] Verificare su telefono la scia di «Durata delle scorte», i colori più tenui dell’icona del sacchetto, i comandi secondari nella registrazione e l’aggiornamento della PWA a v160.
 - [ ] Registrazione Pasto dal Diario su telefono: crocchette, aggiunte facoltative e aggiornamento della PWA a v156.
