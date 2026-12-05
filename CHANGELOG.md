@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-05 — Riepilogo cacche e registrazione illustrata
+- Nel fumetto delle statistiche, il totale delle cacche è un titolo separato da certezza e consistenza.
+- Le schede degli eventi riuniscono Foto e video, Altri dettagli e Data in comandi illustrati. Il peso usa un unico campo in evidenza. L’icona del gioco raffigura un Kong e una corda annodata.
+- File: `index.html`, `sw.js` (cache v139). Verificati in Chromium a 320, 390 e 960 px nei due temi il riepilogo, i comandi illustrati e il salvataggio di peso e gioco.
+
 ## 2026-12-05 — Cacche in un tocco e guida dei polpastrelli
 - In Home, il tocco breve su Cacche salva subito una cacca certa con consistenza normale. Tenendo premuto si possono specificare certezza e consistenza.
 - Il fumetto parla di polpastrelli, distingue Cacche e Pasti con due colori e spiega quando usare «Non sono sicuro».

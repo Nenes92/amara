@@ -217,7 +217,7 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 :root[data-theme="dark"] .stat-lilac{--stat-tint:#51465c}
 :root[data-theme="dark"] .stat-rose{--stat-tint:#5b434a}
 .stats-filter{padding:11px;margin:0 0 12px}.stats-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stats-dates input{width:100%;min-width:0}.stats-ranges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.stats-ranges .btn{flex:1;white-space:nowrap;font-size:12px;padding:8px}
-.stats-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}.stats-page>.stats-card{margin-top:0;scroll-margin-top:12px}.stats-tiles [data-stat-metric="overview"]{grid-column:span 2}.graph-point{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent;outline:none}.graph-point:focus,.graph-point:active{outline:none}.graph-point *{-webkit-tap-highlight-color:transparent}.graph-mini-tip{position:fixed;z-index:90;max-width:min(230px,calc(100vw - 20px));padding:8px 11px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:13px;box-shadow:0 4px 16px #0003;font-size:12px;line-height:1.35;pointer-events:none;overflow-wrap:anywhere}.graph-mini-tip[hidden]{display:none}.graph-mini-tip::after{content:"";position:absolute;width:8px;height:8px;background:var(--paper);border-right:1px solid var(--line);border-bottom:1px solid var(--line);left:var(--tip-arrow,50%);bottom:-5px;transform:translateX(-50%) rotate(45deg)}.graph-mini-tip.below::after{bottom:auto;top:-5px;transform:translateX(-50%) rotate(225deg)}.graph-mini-row+.graph-mini-row{margin-top:3px}.graph-mini-row{font-weight:550}.graph-point-hit{fill:transparent;pointer-events:all}.graph-point:focus-visible:not(.graph-pointer-focus) .graph-point-hit{stroke:currentColor;stroke-width:1.5;stroke-dasharray:3 2}.graph-point-hint{margin:5px 0 9px;color:var(--muted);font-size:12px}.graph-detail-list{display:grid;gap:7px;margin:12px 0}.graph-detail-row{width:100%;text-align:left;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.graph-detail-row small{color:var(--muted)}
+.stats-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}.stats-page>.stats-card{margin-top:0;scroll-margin-top:12px}.stats-tiles [data-stat-metric="overview"]{grid-column:span 2}.graph-point{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent;outline:none}.graph-point:focus,.graph-point:active{outline:none}.graph-point *{-webkit-tap-highlight-color:transparent}.graph-mini-tip{position:fixed;z-index:90;max-width:min(230px,calc(100vw - 20px));padding:8px 11px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:13px;box-shadow:0 4px 16px #0003;font-size:12px;line-height:1.35;pointer-events:none;overflow-wrap:anywhere}.graph-mini-tip[hidden]{display:none}.graph-mini-tip::after{content:"";position:absolute;width:8px;height:8px;background:var(--paper);border-right:1px solid var(--line);border-bottom:1px solid var(--line);left:var(--tip-arrow,50%);bottom:-5px;transform:translateX(-50%) rotate(45deg)}.graph-mini-tip.below::after{bottom:auto;top:-5px;transform:translateX(-50%) rotate(225deg)}.graph-mini-row+.graph-mini-row{margin-top:3px}.graph-mini-row{font-weight:550}.graph-mini-total{display:block;color:var(--accent);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:4px}.graph-point-hit{fill:transparent;pointer-events:all}.graph-point:focus-visible:not(.graph-pointer-focus) .graph-point-hit{stroke:currentColor;stroke-width:1.5;stroke-dasharray:3 2}.graph-point-hint{margin:5px 0 9px;color:var(--muted);font-size:12px}.graph-detail-list{display:grid;gap:7px;margin:12px 0}.graph-detail-row{width:100%;text-align:left;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.graph-detail-row small{color:var(--muted)}
 .stat-tile{min-width:0;display:flex;align-items:center;flex-direction:column;justify-content:center;text-align:center;gap:3px;padding:8px 5px 7px;border-radius:15px;background:var(--stat-tint);border:1px solid var(--line);box-shadow:0 2px 6px #3027110a}
 .stat-art{width:30px;height:30px;display:grid;place-items:center;font-size:25px;line-height:1}.stat-art .daily-art{width:30px;height:30px}
 .stat-tile strong{font-size:clamp(15px,4.4vw,21px);line-height:1.2;color:var(--stat-color);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}.stat-tile small{font-size:11px;line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
@@ -869,9 +869,9 @@ article.event.event-bubble-source b{text-decoration:underline;text-decoration-co
 .supply-forecast small{color:var(--muted);font-size:11px}
 
 /* Guided entry, with optional details kept in native disclosures. */
-.event-entry .entry-guide{display:flex;align-items:center;gap:10px;padding:8px 11px;margin-bottom:10px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--paper) 60%,var(--soft));color:var(--accent)}
-.entry-guide>span{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:var(--paper)}
-.entry-guide svg{display:block;width:31px;height:31px}
+.event-entry .entry-guide{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:var(--ink)}
+.entry-guide>span{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:16px;background:color-mix(in srgb,var(--soft) 64%,var(--paper))}
+.entry-guide svg{display:block;width:39px;height:39px}
 .entry-picks{display:flex;flex-wrap:wrap;gap:6px;min-width:0;margin:0;padding:0;border:0}
 .entry-picks legend{padding:0 0 5px;color:var(--muted);font-size:13px;font-weight:650}
 .game-picks{margin-bottom:9px}
@@ -1461,7 +1461,6 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 .entry-field-value:empty{display:none}
 .entry-field-plus{flex:none;color:var(--accent);font-size:1.13rem}
 .entry-field-trigger[aria-expanded=true] .entry-field-plus{transform:rotate(45deg)}
-.entry-health .entry-field-trigger{background:color-mix(in srgb,var(--pink) 72%,var(--paper));padding:7px 10px}
 .entry-edit-bubble{position:relative;width:min(100%,310px);margin:9px 0 5px;padding:10px;border:1px solid var(--line);border-radius:8px 19px 19px 19px;background:var(--paper);box-shadow:0 6px 16px #0002;transform-origin:20px 0;animation:entry-bubble-in .19s ease-out both}
 .entry-edit-bubble:before{content:"";position:absolute;top:-5px;left:17px;width:8px;height:8px;transform:rotate(45deg);background:var(--paper);border:solid var(--line);border-width:1px 0 0 1px}
 .entry-edit-bubble input,.entry-edit-bubble textarea{display:block;width:100%;min-width:0;max-width:100%;font-size:16px}
@@ -1473,11 +1472,17 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 .entry-answer-row .entry-choice{font-size:.79rem;min-height:34px;padding:4px 9px;border-radius:999px}
 .entry-answer-row .entry-choice[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--ink);font-weight:700}
 .dialog:has(.event-entry,#planForm,#profileForm,#accountPasswordForm){width:min(410px,calc(100vw - 32px))}
-.event-entry .entry-options{border-color:transparent;margin-top:5px}
-.event-entry .entry-options summary{display:inline-block;background:var(--soft);border-radius:999px;padding:5px 10px}
-.event-entry .entry-options summary::marker{content:""}
+.event-entry .entry-toolbox{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.event-entry .entry-options{flex:1 1 0;min-width:0;margin:0;background:color-mix(in srgb,var(--paper) 69%,var(--soft))}
+.event-entry .entry-options[open]{flex-basis:100%}
+.event-entry .entry-options summary{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:2px;min-height:54px;padding:4px 3px;text-align:center;line-height:1.2;font-size:11px;overflow-wrap:anywhere;list-style:none}
 .event-entry .entry-options summary::-webkit-details-marker{display:none}
-.event-entry .entry-options[open]>summary{margin-bottom:6px}
+.event-entry .entry-options summary svg{display:block;width:26px;height:26px}
+.event-entry .entry-options[open]>summary{flex-direction:row;justify-content:flex-start;gap:8px;min-height:40px;padding-inline:9px}
+.event-entry .entry-main-fields>.entry-field:only-child{grid-column:1/-1}
+.event-entry .entry-primary .entry-field-trigger{min-height:64px;padding:8px 11px;background:color-mix(in srgb,var(--soft) 72%,var(--paper));border:1px solid var(--line)}
+.event-entry .entry-primary .entry-field-icon{width:44px;height:44px}
+.event-entry .entry-primary .entry-field-icon svg{width:38px;height:38px}
 .event-entry .entry-date>.entry-field{margin:0 9px 9px}
 .history-search>.entry-field{margin-top:5px}
 #authForm .entry-field,#onboardForm .entry-field,#accountPasswordForm .entry-field{margin-bottom:7px}
@@ -1889,7 +1894,8 @@ function cuteEventArt(k){
  coin:'<circle cx="32" cy="32" r="24" fill="#dfbf7e" stroke="#a58b51" stroke-width="2"/><circle cx="32" cy="32" r="18" fill="#f4dba4" stroke="#b99a62" stroke-width="2"/><path d="M41 22q-15-8-19 10t19 10M17 29h19m-19 6h17" fill="none" stroke="#947440" stroke-width="3" stroke-linecap="round"/>',
  purchase:'<path d="M12 23h40l4 32H8Z" fill="#cba57a" stroke="#84694d" stroke-width="2"/><path d="M23 25v-9a9 9 0 0 1 18 0v9" fill="none" stroke="#84694d" stroke-width="4" stroke-linecap="round"/><path d="M24 40q8-12 16 0-8 11-16 0" fill="#f5dfbd"/>',
  memory:'<rect x="5" y="18" width="54" height="37" rx="9" fill="#b9a5ce" stroke="#716182" stroke-width="2"/><path d="M20 18l4-8h16l4 8" fill="#d5c3e4" stroke="#716182" stroke-width="2"/><circle cx="32" cy="36" r="13" fill="#e9ddf2" stroke="#716182" stroke-width="3"/><circle cx="32" cy="36" r="7" fill="#7b9b9c"/><circle cx="29" cy="32" r="3" fill="#e7f4ed"/><path d="M47 24h5" stroke="#fff1db" stroke-width="3" stroke-linecap="round"/>',
- training:'<path d="M8 40a24 24 0 1 1 48 0 24 24 0 0 1-48 0" fill="#8db8be" stroke="#4c7b80" stroke-width="2"/><path d="M15 23q25 9 34 31M9 43q21-9 38-22" fill="none" stroke="#e1e8cf" stroke-width="5"/><path d="M19 24l-5 6" stroke="#d9f1e9" stroke-width="3" stroke-linecap="round"/>',
+ training:'<g stroke-linecap="round" stroke-linejoin="round"><path d="M10 31c-3-7 0-12 5-13 0-6 7-8 12-4 3 2 3 6 2 9 4 3 4 8 1 12 4 3 5 10 1 14-5 5-20 5-25-1-4-5-2-12 4-17Z" fill="#ca7471" stroke="#874747" stroke-width="2"/><path d="M10 31q9 6 20 4M15 18q-1 6 14 5" fill="none" stroke="#a65454" stroke-width="2"/><path d="M9 39l3-3" stroke="#f3ae9f" stroke-width="3"/><ellipse cx="22" cy="45" rx="5.5" ry="3.5" fill="#663b40"/><path d="M37 49 58 16" stroke="#745c62" stroke-width="10"/><path d="M37 49 58 16" stroke="#e8c981" stroke-width="7"/><path d="m41 43 5 1m-2-7 5 1m-1-7 5 1m-2-7 5 1" stroke="#83a591" stroke-width="3"/><path d="m37 46-5 7m8-5-2 8m16-36 3-9m0 11 5-7" stroke="#e0b281" stroke-width="3"/><circle cx="40" cy="44" r="6.5" fill="#acc29f" stroke="#687e6e" stroke-width="2"/><circle cx="55" cy="21" r="6.5" fill="#bd9cc3" stroke="#806a89" stroke-width="2"/><path d="m36 42 7 4m9-27 6 4" stroke="#f5e5bb" stroke-width="2.5"/></g>',
+ note:'<path d="M13 8h26l11 11v36H13Z" fill="#ead7ad" stroke="#8e7555" stroke-width="2" stroke-linejoin="round"/><path d="M39 8v12h11M21 27h17m-17 8h14" fill="none" stroke="#a38562" stroke-width="3" stroke-linecap="round"/><path d="m29 54 4-10 20-20 6 6-20 20Z" fill="#a2bc8f" stroke="#637657" stroke-width="2" stroke-linejoin="round"/>',
  vaccine:'<g transform="rotate(38 32 32)" stroke="#876478" stroke-width="2" stroke-linejoin="round"><rect x="23" y="16" width="18" height="31" rx="4" fill="#e3b5c6"/><path d="M26 16V8h12v8M21 8h22M32 47v13M24 25h8m-8 8h8m-8 8h8" fill="none" stroke-linecap="round"/><path d="M26 19h12v6H26Z" fill="#fae7eb" stroke="none"/></g>',
  vet:'<path d="M14 10v17a13 13 0 0 0 26 0V10M27 40v4a12 12 0 0 0 24 0v-5" fill="none" stroke="#a77c94" stroke-width="5" stroke-linecap="round"/><circle cx="51" cy="34" r="7" fill="#e9b7ca" stroke="#876478" stroke-width="2"/><circle cx="14" cy="10" r="4" fill="#e9b7ca"/><circle cx="40" cy="10" r="4" fill="#e9b7ca"/>',
  parasite:'<path d="M32 6 54 15v18c0 12-10 21-22 27C20 54 10 45 10 33V15Z" fill="#d8aabd" stroke="#8a697b" stroke-width="2"/><path d="m21 32 8 8 15-18" fill="none" stroke="#fff0e8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -3194,7 +3200,9 @@ function graphMiniLines(d){
  case 'walks':return [count(v,'passeggiata','passeggiate')];
  case 'poops':
   for(const e of rows){const a=e.data||{};if(a.stool&&a.stool!=='Non osservata')add(a.stool,num(e.type==='walk'?a.poop:a.count||1));}
-  return [...(m.probablePoops?[count(v-m.probablePoops,'cacca certa','cacche certe'),count(m.probablePoops,'cacca incerta','cacche incerte')]:[count(v,'cacca','cacche')]),...groupedLines((name,n)=>n+' · '+name)];
+  return [count(v,'cacca in totale','cacche in totale'),
+   ...(m.probablePoops?['Certezza: '+count(v-m.probablePoops,'certa','certe')+' · '+count(m.probablePoops,'incerta','incerte')]:[]),
+   ...(grouped.size?['Consistenza: '+groupedLines((name,n)=>name+' ('+statFmt(n)+')').join(' · ')]:[])];
  case 'pees':return [statFmt(v)+' pipì'];
  case 'distance':return [statFmt(v)+' km'];
  case 'snacks':
@@ -3215,7 +3223,10 @@ function showGraphMini(anchor,focusAction=false){
  if(graphMiniAnchor===anchor&&graphMiniTip&&!graphMiniTip.hidden){hideGraphMini();return;}
  const lines=graphMiniLines(anchor.dataset);
  if(!graphMiniTip){graphMiniTip=document.createElement('div');graphMiniTip.className='graph-mini-tip';graphMiniTip.setAttribute('role','status');graphMiniTip.setAttribute('aria-live','polite');document.body.appendChild(graphMiniTip);}
- graphMiniTip.innerHTML=(lines.length?lines:['Nessuna registrazione']).map(line=>'<div class="graph-mini-row">'+esc(line)+'</div>').join('');
+ const hasPoopTotal=anchor.dataset.statPoint==='poops'&&!anchor.dataset.graphMissing&&lines.length>0;
+ graphMiniTip.innerHTML=(lines.length?lines:['Nessuna registrazione']).map((line,i)=>hasPoopTotal&&i===0
+  ?'<strong class="graph-mini-total">'+esc(line)+'</strong>'
+  :'<div class="graph-mini-row">'+esc(line)+'</div>').join('');
  const expense=anchor.dataset.statPoint==='cost'?events.find(e=>e.id===anchor.dataset.pointId):null;
  if(expense&&!hasPrice(expense.data||{}))graphMiniTip.innerHTML+=`<button type="button" class="btn outline small" data-expense-price="${esc(expense.id)}">Aggiungi prezzo</button>`;
  graphMiniTip.classList.toggle('graph-mini-action',!!graphMiniTip.querySelector('button'));
@@ -3830,8 +3841,8 @@ function compactEntryControls(root){
    }
    card.append(caption,answers);
   }else{
-   const question=control.name==='symptom'&&control.form?.id==='eventForm';
-   state.label=question?'Che cosa hai notato?':label;
+   const guide=['kg','symptom'].includes(control.name)&&control.form?.querySelector('.entry-guide');
+   state.label=guide&&control.name==='symptom'?guide.querySelector('strong').textContent:label;
    const trigger=entryButton('','entry-field-trigger'),icon=document.createElement('span');
    const copy=document.createElement('span'),title=document.createElement('strong'),value=document.createElement('small');
    icon.className='entry-field-icon';icon.setAttribute('aria-hidden','true');
@@ -3842,10 +3853,12 @@ function compactEntryControls(root){
    copy.className='entry-field-copy';copy.append(title,value);trigger.append(icon,copy,plus);
    trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','entryBubble'+(++entryBubbleIndex));
    Object.assign(state,{trigger,value});trigger.onclick=()=>activeEntry?.control===control?closeEntryEditor(true):openEntryEditor(state);
-   if(question){
-    card.classList.add('entry-health','full');
-    const guide=control.form.querySelector('.entry-guide');
-    if(guide){icon.innerHTML=guide.firstElementChild.innerHTML;guide.remove();}
+   if(guide){
+    card.classList.add('entry-primary','full');
+    icon.innerHTML=guide.firstElementChild.innerHTML;
+    guide.remove();
+   }else if(control.name==='activity'&&control.form?.dataset.entryType==='training'){
+    icon.innerHTML=cuteEventArt('training');
    }
    card.append(trigger);
   }
@@ -3927,7 +3940,7 @@ const eventEntryGuides={
  parasite:{fields:['product','quantity'],prompt:'Quale prodotto hai usato?'},
  purchase:{fields:['kind','product','bags','bagKg','cost'],prompt:'Che cosa hai comprato?'},
  health:{fields:['symptom','severity'],prompt:'Che cosa hai notato?'},
- weight:{fields:['kg'],prompt:'Quanto pesa oggi?'},
+ weight:{fields:['kg'],prompt:'Quanto pesa oggi?',save:'Salva peso'},
  training:{fields:['activity'],prompt:'A cosa avete giocato?',save:'Salva gioco'},
  groom:{fields:['activity'],prompt:'Che cosa avete fatto?'},
  memory:{fields:[],prompt:'Scegli una foto o un video.'}
@@ -3951,21 +3964,25 @@ function eventEntryBody(type,e,data,shared){
  };
  const at=e?new Date(e.at):new Date(),attachmentCount=(e?.media?.length||0)+(shared?.media?.length||0);
  const media=`<div class="entry-media">${photoPickers('eventMedia',{multiple:true,video:true})}<div class="media-preview" id="draftMedia"></div></div>`;
- const mediaGroup=type==='memory'||attachmentCount?media:`<details class="entry-options"><summary>📷 Foto e video</summary>${media}</details>`;
+ const inlineMedia=type==='memory'||attachmentCount;
+ const mediaGroup=inlineMedia?'':`<details class="entry-options"><summary>${cuteEventArt('memory')}<span>Foto e video</span></summary>${media}</details>`;
  const games=type==='training'?`<div class="entry-picks game-picks" role="group" aria-label="Idee per il gioco">${gameSuggestions.map(([icon,value])=>`<button type="button" class="entry-choice" data-game-choice="${esc(value)}" aria-pressed="${value===data.activity}"><span aria-hidden="true">${icon}</span> ${esc(value)}</button>`).join('')}</div>`:'';
- return `<form id="eventForm" class="event-entry">
+ return `<form id="eventForm" class="event-entry" data-entry-type="${type}">
  <div class="entry-guide"><span aria-hidden="true">${cuteEventArt(type)}</span><strong>${esc(guide.prompt)}</strong></div>
  ${games}
  <div class="fields entry-main-fields">${mainFields.map(renderField).join('')}${type==='meal'?extrasFields(e):''}${type==='purchase'?'<div class="full notice" id="purchasePreview" hidden></div>':''}</div>
+ ${inlineMedia?media:''}
+ <div class="entry-toolbox">
  ${mediaGroup}
- <details class="entry-options"><summary>✏️ Altri dettagli</summary><div class="fields entry-extra-fields">
+ <details class="entry-options"><summary>${cuteEventArt('note')}<span>Altri dettagli</span></summary><div class="fields entry-extra-fields">
  <label class="full">Titolo (facoltativo)<input name="title" placeholder="${esc(c.label)}" value="${esc(e?.title||'')}"></label>
  ${extraFields.map(renderField).join('')}
  ${type==='walk'?'<div class="full notice">Lascia cacca o pipì vuote se non le hai osservate. Usa 0 se sai che non le ha fatte. Se le registri qui, evita di registrarle di nuovo separatamente.</div>':''}
  <label class="full">Note<textarea name="notes" placeholder="Aggiungi un’osservazione o un ricordo…">${esc(e?.notes||'')}</textarea></label>
  </div></details>
- <details class="entry-options entry-date"><summary>🕒 ${esc(e?dateText(at):'Oggi')} · ${esc(timeText(at))}</summary>
+ <details class="entry-options entry-date"><summary>${cuteEventArt('calendar')}<span data-entry-date-label>${esc(e?dateText(at):'Oggi')} · ${esc(timeText(at))}</span></summary>
  <label>Data e ora<input type="datetime-local" name="at" required value="${esc(localDT(at))}"></label></details>
+ </div>
  <div class="form-actions"><button type="button" class="btn outline" data-action="close">Annulla</button><button class="btn" type="submit">${esc(e?'Salva modifiche':guide.save||'Salva evento')}</button></div>
  </form>`;
 }
@@ -3980,8 +3997,8 @@ function editEvent(type,e=null,link=null,shared=null){const c=C[type];if(!c)retu
  if(type==='training')bindGameSuggestions(entryForm);
  entryForm.addEventListener('invalid',ev=>{const section=ev.target.closest('details');if(section)section.open=true;},true);
  entryForm.elements.at.addEventListener('change',ev=>{
-  const stamp=new Date(ev.target.value),summary=entryForm.querySelector('.entry-date summary');
-  summary.textContent=Number.isFinite(stamp.getTime())?'🕒 '+(dayKey(stamp)===dayKey()?'Oggi':dateText(stamp))+' · '+timeText(stamp):'🕒 Data e ora';
+  const stamp=new Date(ev.target.value),summary=entryForm.querySelector('[data-entry-date-label]');
+  summary.textContent=Number.isFinite(stamp.getTime())?(dayKey(stamp)===dayKey()?'Oggi':dateText(stamp))+' · '+timeText(stamp):'Data e ora';
  });
  showDraft();if(type==='purchase'){const form=$('#eventForm');form.addEventListener('input',updatePurchaseFields);form.addEventListener('change',updatePurchaseFields);updatePurchaseFields();}const addMedia=ev=>{for(const f of ev.target.files){if(!/^(image|video)\//.test(f.type)){notify('Tipo di file non supportato');continue;}mediaDraft.push({id:uid(),name:f.name,kind:f.type.startsWith('video/')?'video':'image',blob:f});}ev.target.value='';showDraft();};$('#eventMediaGallery').onchange=addMedia;$('#eventMediaCamera').onchange=addMedia;$('#eventForm').onsubmit=async ev=>{ev.preventDefault();const b=ev.submitter;b.disabled=true;try{const fd=new FormData(ev.target),d={};for(const [k] of c.fields)d[k]=String(fd.get(k)||'');if(type==='meal')d.extras=Object.keys(mealExtras).filter(k=>fd.getAll('mealExtra').includes(k)).join(',');const row={id:e?.id||shared?.eventId||uid(),type,at:iso(fd.get('at')),title:String(fd.get('title')).trim(),notes:String(fd.get('notes')).trim(),data:d,media:[...mediaDraft],...(e?.estimated?{estimated:true,estimateBatch:e.estimateBatch,acceptedHistory:!!e.acceptedHistory}:{}),...(formPlanLink?{planId:formPlanLink.id,scheduledAt:formPlanLink.at}:{}),...(e?.unscheduled?{unscheduled:true}:{})};if(formPlanLink?.at&&events.some(x=>x.id!==row.id&&x.planId===row.planId&&x.scheduledAt===row.scheduledAt)){notify('Dose già registrata.');b.disabled=false;return;}await req('events','put',row);if(shared){try{await clearSharedImport(shared.id);}catch(err){console.warn('Pulizia condivisione:',err);}forgetShareURL();pendingShared=null;}await load();closeModal();render();notify('Evento salvato.');}catch(err){b.disabled=false;fail(err);}};}
 
