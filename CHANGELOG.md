@@ -1,4 +1,7 @@
 # Registro modifiche
+## 2026-12-06 — Cloud senza comandi superflui (v180)
+- Stato automatico, account collegato e scaricamento backup; importazione visibile solo senza collegamento cloud. Rimossi dalla schermata i controlli manuali ridondanti; backup già configurati e dati conservati. Foto ancora locali. Sintassi verificata.
+
 ## 2026-12-06 — Sincronizzazione essenziale (v178)
 - Stato cloud e unico comando principale; backup completo, file automatico, disconnessione e ripristino nelle opzioni avanzate chiuse. Nessun cambio ai dati o al motore. Sintassi verificata.
 
