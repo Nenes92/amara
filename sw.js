@@ -38,9 +38,9 @@ async function receiveSharedFiles(request){
  }catch(e){return Response.redirect(new URL('index.html?shareError=failed'+suffix,BASE).href,303);}
 }
 
-const CACHE='amara-shell-v174';
+const CACHE='amara-shell-v175';
 const BASE=new URL('./',self.location.href);
-const FILES=['./','index.html','manifest.webmanifest?v=12','icon-192.svg?v=10','icon-512.svg?v=10'].map(p=>new URL(p,BASE).href);
+const FILES=['./','index.html','cloud-sync.js','manifest.webmanifest?v=12','icon-192.svg?v=10','icon-512.svg?v=10'].map(p=>new URL(p,BASE).href);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('amara-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{const request=event.request;const url=new URL(request.url);if(request.method==='GET'&&url.origin===BASE.origin&&url.pathname===new URL('manifest.webmanifest',BASE).pathname&&url.searchParams.has('appName')){event.respondWith(Promise.resolve(namedManifestResponse(url.searchParams.get('appName'))));return;}if(request.method==='POST'&&url.origin===BASE.origin&&url.pathname===new URL('share-inbox',BASE).pathname){event.respondWith(receiveSharedFiles(request));return;}if(request.method!=='GET'||url.origin!==BASE.origin||!url.pathname.startsWith(BASE.pathname))return;if(request.mode==='navigate'){event.respondWith(fetch(new Request(request,{cache:'no-cache'})).then(response=>{if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(new URL('index.html',BASE).href,copy)));}return response;}).catch(()=>caches.match(new URL('index.html',BASE).href)));return;}if(!FILES.includes(url.href))return;event.respondWith(fetch(new Request(request,{cache:'no-cache'})).then(response=>{if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(request,copy)));}return response;}).catch(()=>caches.match(request)));});
