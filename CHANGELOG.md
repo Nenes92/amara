@@ -1,4 +1,7 @@
 # Registro modifiche
+## 2026-12-06 — Sincronizzazione essenziale (v178)
+- Stato cloud e unico comando principale; backup completo, file automatico, disconnessione e ripristino nelle opzioni avanzate chiuse. Nessun cambio ai dati o al motore. Sintassi verificata.
+
 ## 2026-12-06 — Ottimizzazione foto esistenti (v177)
 - Comando esplicito nelle opzioni backup; prepara copia completa con originali, richiede conferma, riduce solo immagini oltre 100 KiB se la nuova copia è più piccola. Video e altri dati preservati; sintassi verificata, prova Android aperta.
 
