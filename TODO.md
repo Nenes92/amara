@@ -37,3 +37,5 @@ Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono a
 Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e commit. Non segnare confermato senza conferma esplicita.
 
 - [ ] Verificare su Android la scheda unificata Sincronizzazione e sicurezza, rinnovo permessi, aggiornamento file esterno, esportazione e protezione locale. Futuro: sincronizzazione cloud bidirezionale con autenticazione, gestione conflitti e backup indipendente; configurazione e test da completare.
+
+- [ ] Cloud v175: verificare su due dispositivi reali login, caricamento iniziale, ricezione eventi, offline/riapertura, conflitti, eliminazioni con media locali, profili indipendenti, condivisione e ripristino JSON. NAS e gestione interattiva dei conflitti da sviluppare.
