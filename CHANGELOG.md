@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-06 — Fotografie leggere (v176)
+- Nuove foto del profilo e del diario (anche da condivisione) ridotte a 900 px, JPEG adattivo con obiettivo 100 KiB. Originali di galleria, foto già archiviate, backup importati e video invariati.
+- Sintassi verificata; test reale su Android aperto. Foto ancora escluse dal cloud.
+
 ## 2026-12-06 — Cloud e condivisione backup (v175)
 - Collegamento Google opt-in, sincronizzazione per record con confronto a tre vie e conflitti non sovrascritti; media esclusi dal cloud, backup completo condivisibile. Cache aggiornata.
 - Verificati sintassi e sei casi di riconciliazione/filtraggio; test end-to-end Firebase e Android su due dispositivi ancora da effettuare.
