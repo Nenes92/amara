@@ -1,4 +1,7 @@
 # Registro modifiche
+## 2026-12-06 — Ottimizzazione foto esistenti (v177)
+- Comando esplicito nelle opzioni backup; prepara copia completa con originali, richiede conferma, riduce solo immagini oltre 100 KiB se la nuova copia è più piccola. Video e altri dati preservati; sintassi verificata, prova Android aperta.
+
 ## 2026-12-06 — Fotografie leggere (v176)
 - Nuove foto del profilo e del diario (anche da condivisione) ridotte a 900 px, JPEG adattivo con obiettivo 100 KiB. Originali di galleria, foto già archiviate, backup importati e video invariati.
 - Sintassi verificata; test reale su Android aperto. Foto ancora escluse dal cloud.
