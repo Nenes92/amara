@@ -41,3 +41,5 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] Cloud v175: verificare su due dispositivi reali login, caricamento iniziale, ricezione eventi, offline/riapertura, conflitti, eliminazioni con media locali, profili indipendenti, condivisione e ripristino JSON. NAS e gestione interattiva dei conflitti da sviluppare.
 
 - [ ] v176: provare foto nuove da fotocamera, galleria e condivisione, profilo iniziale e modifica; verificare dimensioni, backup e integrità delle foto storiche. Foto cloud leggere da integrare dopo il test della sincronizzazione dati.
+
+- [ ] v177: verificare su Android download del backup originale, annullamento, ottimizzazione foto esistenti, risparmio e ripristino.
