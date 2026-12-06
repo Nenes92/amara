@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] Verificare indicatore peso backup, compressione video esistenti e scelta in caso di errore per nuovi video.
 - [ ] Controllare su telefono le sei tinte e la distinzione tra voci con e senza etichetta in «Tutti gli eventi», nei due temi, e l’aggiornamento della PWA a v173.
 - [ ] Controllare su telefono il titolo «Pasto» nelle liste, le etichette di «Tutti gli eventi» prima e dopo aver cambiato i Preferiti e l’aggiornamento della PWA a v170.
 - [ ] Controllare su telefono la visibilità e la raggiungibilità dei sei «?» lungo tutto il perimetro, in particolare sopra le icone, e l’aggiornamento della PWA a v169.
