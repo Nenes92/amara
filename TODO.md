@@ -45,3 +45,5 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] v177: verificare su Android download del backup originale, annullamento, ottimizzazione foto esistenti, risparmio e ripristino.
 
 - [ ] v178: verificare su Android pannello compatto, accesso Google, sincronizzazione e accessibilità delle opzioni avanzate.
+
+- [ ] v180: verificare su Android stato e account, scaricamento e recupero locale; ripristino su dispositivo nuovo e foto cloud ancora da completare.
