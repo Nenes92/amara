@@ -43,3 +43,5 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] v176: provare foto nuove da fotocamera, galleria e condivisione, profilo iniziale e modifica; verificare dimensioni, backup e integrità delle foto storiche. Foto cloud leggere da integrare dopo il test della sincronizzazione dati.
 
 - [ ] v177: verificare su Android download del backup originale, annullamento, ottimizzazione foto esistenti, risparmio e ripristino.
+
+- [ ] v178: verificare su Android pannello compatto, accesso Google, sincronizzazione e accessibilità delle opzioni avanzate.
