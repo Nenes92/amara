@@ -1,4 +1,7 @@
 # Registro modifiche
+## 2026-12-06 — Video brevi nel cloud (v183)
+- Compressione quando supportata, upload a blocchi con verifica integrità al recupero, limiti prudenziali e conservazione locale in caso di errore. Sintassi verificata; compressione, audio e trasferimento reali da testare su Android.
+
 ## 2026-12-06 — Foto e aspetto nel cloud (v182)
 - Foto interne sincronizzate in documenti indipendenti, copie fino a 150 KiB, impronte SHA-256 per riconciliazione, originali locali preservati; video esclusi. Aspetto e tema inclusi; profilo remoto recuperabile in archivio nuovo senza dati. Sintassi e quattro casi di confronto verificati; prova reale su due dispositivi aperta.
 
