@@ -1978,7 +1978,7 @@ window.addEventListener('popstate',()=>{
  }
  modalClosing=false;
  if(state?.amaraExit===viewSession&&!state.amaraStep){
-  notify('Tocca di nuovo Indietro per chiudere l’app.');
+  if(window.parent!==window){window.parent.postMessage({type:'myhome-exit-warning'},location.origin);notify('Tocca di nuovo Indietro per tornare a My Home');}else notify('Tocca di nuovo Indietro per chiudere l’app.');
   clearTimeout(exitTimer);
   exitTimer=setTimeout(()=>{
    if(history.state?.amaraExit===viewSession&&!history.state.amaraStep)history.forward();
