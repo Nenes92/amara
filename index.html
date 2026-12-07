@@ -1612,11 +1612,16 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 .daily-counters.paw-menu .standard-walk{position:absolute;left:1%;bottom:8%;width:22%;max-width:78px;z-index:2;background:transparent}
 .hero[data-sky]{min-height:261px}
 @media(max-width:650px){.hero[data-sky]{min-height:232px}}
-.boarding-toggle{position:absolute;z-index:3;left:7px;bottom:2px;display:flex;flex-direction:column;align-items:center;max-width:90px;min-width:60px;padding:2px 5px 4px;border-radius:13px;background:transparent;color:#3d4b37;line-height:1.1}
+.hero[data-sky]>.boarding-toggle{position:absolute;z-index:3;left:7px;bottom:42px;display:flex;flex-direction:column;align-items:center;max-width:90px;min-width:60px;padding:2px 5px 4px;border-radius:13px;background:transparent;color:#3d4b37;line-height:1.1}
 .boarding-ranch{display:block;width:61px;height:40px;filter:drop-shadow(0 2px 2px #263a2640)}
 .boarding-toggle small{font-size:10px;font-weight:750;overflow-wrap:anywhere;background:#fff8e9d9;padding:2px 5px;border-radius:8px;text-align:center}
-.boarding-toggle[aria-pressed="true"] .boarding-ranch{filter:drop-shadow(0 0 5px #e6f3ad) drop-shadow(0 2px 2px #263a2640)}
-.boarding-toggle[aria-pressed="true"] small{background:#e2efc6;box-shadow:0 0 0 1px #758e52}
+.hero[data-sky]:has(>.boarding-toggle[aria-pressed="true"]){min-height:285px}
+.hero[data-sky]>.boarding-toggle[aria-pressed="true"]{left:50%;top:42%;bottom:auto;transform:translate(-50%,-50%);max-width:145px;padding:4px 10px}
+.boarding-toggle[aria-pressed="true"] .boarding-ranch{width:88px;height:58px;filter:drop-shadow(0 0 9px #f5f9c4) drop-shadow(0 0 6px #e0efa2) drop-shadow(0 2px 3px #263a2640)}
+:root[data-scenery][data-theme] .hero[data-sky]:has(>.boarding-toggle[aria-pressed="true"]) .hero-speech{margin-left:0;width:min(100%,370px)}
+@media(max-width:350px){.hero[data-sky]:has(>.boarding-toggle[aria-pressed="true"]){min-height:300px}}
+
+.boarding-toggle[aria-pressed="true"] small{font-size:12px;background:#e2efc6;box-shadow:0 0 0 1px #758e52,0 0 9px #e6f3ad99}
 :root[data-scenery][data-theme] .hero[data-sky] .hero-speech{margin-left:84px;width:calc(100% - 84px);justify-self:end}
 </style></head><body><div class="shell"><header><div class="brand"><a class="my-home-return" href="https://nenes92.github.io/my-home/" aria-label="Torna a My Home" title="Torna a My Home">←</a><div class="brand-mark">🐾</div><div><b id="brandName">Il suo diario</b><small>Una vita da ricordare</small></div></div><div class="header-actions"><button class="btn outline" type="button" id="themeToggle" aria-label="Cambia tema">☾</button><button class="btn outline" id="settingsTop" data-nav="settings" aria-label="Impostazioni">⚙</button><button class="btn" id="addTop">＋ Registra</button></div></header><nav class="nav" id="nav" aria-label="Navigazione"></nav><main id="main"><div class="empty">Apertura del diario…</div></main></div><div class="modal" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="closeModal" aria-label="Chiudi">×</button></div><div id="dialogBody"></div></div></div><div class="toast" id="toast" hidden role="status"></div>
 <script src="cloud-sync.js"></script><script>
@@ -1811,7 +1816,7 @@ async function toggleBoarding(){
   const next={...profile,boarding:{place:profile.boarding.place,lastStartedAt:profile.boarding.startedAt,lastEndedAt:new Date().toISOString()}};
   await req('settings','put',next);await load();render();notify('Bentornata a casa!');return;
  }
- modal('Una vacanza per '+(profile.name||'Amara'),`<form id="boardingForm"><label>Dove soggiorna?<input name="place" required maxlength="45" placeholder="Es. Con Balù" value="${esc(profile.boarding?.place||'')}"></label><p class="muted">Durante la permanenza i promemoria delle cure restano silenziati. Puoi annotare pasti e bisogni; nessuna cura o attività verrà registrata automaticamente. Le terapie necessarie vanno comunque concordate con chi si occupa di lei.</p><button class="btn" type="submit">Inizia permanenza</button></form>`);
+ modal('Una vacanza per '+(profile.name||'Amara'),`<form id="boardingForm"><label>Dove soggiorna?<input name="place" required maxlength="45" placeholder="Es. dai nonni" value="${esc(profile.boarding?.place||'')}"></label><p class="muted">Durante la permanenza i promemoria delle cure restano silenziati. Puoi annotare pasti e bisogni; nessuna cura o attività verrà registrata automaticamente. Le terapie necessarie vanno comunque concordate con chi si occupa di lei.</p><button class="btn" type="submit">Inizia permanenza</button></form>`);
  $('#boardingForm').onsubmit=async e=>{e.preventDefault();const place=e.target.elements.place.value.trim();if(!place)return;e.submitter.disabled=true;try{await req('settings','put',{...profile,boarding:{place,startedAt:new Date().toISOString()}});await load();closeModal();render();notify('Buona vacanza!');}catch(err){fail(err);e.submitter.disabled=false;}};
 }
 function registerCounter(type,details=false){
