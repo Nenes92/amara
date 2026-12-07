@@ -1,4 +1,7 @@
 # Registro modifiche
+## 2026-12-07 — Ranch della pensione (v190)
+- Casetta sostituita da ranch illustrato con staccionata, in basso a sinistra della Home, più distante dalla data. Stato attivo ancora evidenziato; comportamento invariato. Sintassi verificata, resa Android aperta.
+
 ## 2026-12-07 — Giro completo e modalità pensione (v189)
 - Scorciatoia separata dalla zampa: un evento passeggiata con cacca normale e pipì, annullabile in blocco.
 - Icona pensione nella Home; luogo personalizzabile, stato persistente nel profilo, promemoria e obiettivi cure sospesi fino al rientro. Nessuna dose o attività presunta viene registrata; programmi invariati.
