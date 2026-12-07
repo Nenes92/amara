@@ -1,4 +1,7 @@
 # Registro modifiche
+## 2026-12-08 — Riepilogo My Home (v195)
+- Riepilogo minimo in My Home (ultimo pasto, passeggiata, cure in scadenza), solo iframe same-origin verificato. Nessuna modifica agli archivi. Sintassi helper verificata, test Android aperto.
+
 ## 2026-12-07 — Gestione permanenze in pensione (v194)
 - Legenda dei grafici e guida del ranch aprono lo storico delle permanenze concluse con rimozione individuale e conferma. Rimozione anche dei campi legacy relativi all’intervallo eliminato; luogo, stato corrente e altri dati preservati. Sintassi e regressione legacy simulate; prova Android aperta.
 
