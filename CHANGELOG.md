@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-07 — Periodi in pensione nei grafici (v193)
+- Fasce verde salvia semitrasparenti dietro le curve nei grafici temporali, con legenda. Storico delle permanenze conservato nel profilo, recupero dell’ultimo intervallo precedente disponibile e visualizzazione della permanenza attiva. Conteggi invariati; grafico spese per singolo acquisto non alterato.
+- Sintassi e simulazione di migrazione, intervalli multipli e filtro verificati; resa Android aperta.
+
 ## 2026-12-07 — Pensione con un tocco (v192)
 - Configurazione e spiegazione solo se il luogo non è ancora salvato; poi attivazione e rientro immediati. Piccolo «?» accanto al ranch inattivo per rivedere la guida e cambiare il luogo.
 - Sintassi e sequenza primo avvio/rientro/riattivazione verificate in simulazione; prova Android aperta.
