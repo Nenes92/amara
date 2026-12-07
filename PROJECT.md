@@ -20,3 +20,5 @@ Questa mappa deriva da file e commit osservati, non da test funzionali. Consulta
 - Aggiornamento v182: foto interne in record cloud separati con impronta SHA-256 e payload limitato; la base locale conserva solo impronte delle foto. Video esclusi dal cloud, backup JSON completo resta disponibile. Tema sincronizzato; primo recupero del profilo in archivio senza eventi o piante consentito.
 
 - v183: video brevi ottimizzati localmente con MediaRecorder se disponibile (480p, 24 fps, 900 kbps video + 48 kbps audio); manifesto con hash e blocchi binari 512 KiB nella raccolta amara-video-chunks. Limite 8 MiB per clip e 250 MiB di video attivi per account. Originale mantenuto se compressione fallisce; backup completo resta disponibile. Quote progetto condivise; blocchi non referenziati non ancora raccolti.
+
+- v193: il profilo conserva `boarding.history` con inizio/fine e luogo delle permanenze concluse; l’ultimo intervallo legacy viene recuperato senza duplicati. La permanenza attiva è rappresentata fino all’ora corrente. I grafici temporali riutilizzano gli intervalli senza aggiungere eventi o modificare i conteggi.
