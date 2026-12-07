@@ -52,3 +52,5 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] v182: verificare su Android caricamento foto preesistenti, nuova foto, modifica e rimozione, ricezione su tablet, tema, recupero su nuovo dispositivo e backup completo. Video rimangono locali; configurazione iniziale Firebase per un nuovo browser ancora richiesta.
 
 - [ ] v183: test Android codec/audio, video preesistenti e nuovi, video verticale, riproduzione su tablet, recupero e interruzioni; verificare quote effettive e pulizia blocchi non referenziati.
+
+- [ ] Verificare su Android la freccia di ritorno a My Home e la resa dell’intestazione.
