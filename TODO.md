@@ -58,3 +58,5 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] v189: verificare su Android giro completo (tre contatori, diario, annullamento), posizione delle due icone nei temi, persistenza pensione offline e su altro dispositivo, pausa promemoria e ripresa al rientro senza alterazione dei programmi.
 
 - [ ] v190: verificare su Android distanza ranch/data, leggibilità del luogo e assenza di sovrapposizione con il fumetto nei due temi.
+
+- [ ] v191: verificare su Android posizione inattiva e attiva, alone, assenza di sovrapposizioni con data e fumetto e riutilizzo dell’ultimo luogo.
