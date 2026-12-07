@@ -60,3 +60,5 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] v190: verificare su Android distanza ranch/data, leggibilità del luogo e assenza di sovrapposizione con il fumetto nei due temi.
 
 - [ ] v191: verificare su Android posizione inattiva e attiva, alone, assenza di sovrapposizioni con data e fumetto e riutilizzo dell’ultimo luogo.
+
+- [ ] v192: verificare popup iniziale, attivazione e rientro con un tocco, persistenza del luogo e pulsante «?» con modifica del luogo senza attivazione.
