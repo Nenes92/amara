@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-07 — Pensione con un tocco (v192)
+- Configurazione e spiegazione solo se il luogo non è ancora salvato; poi attivazione e rientro immediati. Piccolo «?» accanto al ranch inattivo per rivedere la guida e cambiare il luogo.
+- Sintassi e sequenza primo avvio/rientro/riattivazione verificate in simulazione; prova Android aperta.
+
 ## 2026-12-07 — Ranch in evidenza (v191)
 - Ranch inattivo più in basso a sinistra, in posizione assoluta; attivo al centro, più grande e con alone caldo. Esempio generico «dai nonni»; riutilizzo del luogo già salvato nel profilo invariato. Sintassi verificata; resa Android aperta.
 
