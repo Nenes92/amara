@@ -54,3 +54,5 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] v183: test Android codec/audio, video preesistenti e nuovi, video verticale, riproduzione su tablet, recupero e interruzioni; verificare quote effettive e pulizia blocchi non referenziati.
 
 - [ ] Verificare su Android la freccia di ritorno a My Home e la resa dell’intestazione.
+
+- [ ] v189: verificare su Android giro completo (tre contatori, diario, annullamento), posizione delle due icone nei temi, persistenza pensione offline e su altro dispositivo, pausa promemoria e ripresa al rientro senza alterazione dei programmi.
