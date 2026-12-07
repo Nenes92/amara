@@ -62,3 +62,5 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] v191: verificare su Android posizione inattiva e attiva, alone, assenza di sovrapposizioni con data e fumetto e riutilizzo dell’ultimo luogo.
 
 - [ ] v192: verificare popup iniziale, attivazione e rientro con un tocco, persistenza del luogo e pulsante «?» con modifica del luogo senza attivazione.
+
+- [ ] v193: verificare fasce di pensione nei grafici giornalieri, periodi lunghi, permanenza in corso, temi chiaro/scuro e ripristino/sincronizzazione dello storico.
