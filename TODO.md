@@ -64,3 +64,5 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] v192: verificare popup iniziale, attivazione e rientro con un tocco, persistenza del luogo e pulsante «?» con modifica del luogo senza attivazione.
 
 - [ ] v193: verificare fasce di pensione nei grafici giornalieri, periodi lunghi, permanenza in corso, temi chiaro/scuro e ripristino/sincronizzazione dello storico.
+
+- [ ] v194: verificare rimozione di una permanenza di prova dal grafico e dal suo storico, persistenza dopo riavvio, luogo e altre permanenze invariati.
