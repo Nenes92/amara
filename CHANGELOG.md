@@ -1,4 +1,7 @@
 # Registro modifiche
+## 2026-12-07 — Gestione permanenze in pensione (v194)
+- Legenda dei grafici e guida del ranch aprono lo storico delle permanenze concluse con rimozione individuale e conferma. Rimozione anche dei campi legacy relativi all’intervallo eliminato; luogo, stato corrente e altri dati preservati. Sintassi e regressione legacy simulate; prova Android aperta.
+
 ## 2026-12-07 — Periodi in pensione nei grafici (v193)
 - Fasce verde salvia semitrasparenti dietro le curve nei grafici temporali, con legenda. Storico delle permanenze conservato nel profilo, recupero dell’ultimo intervallo precedente disponibile e visualizzazione della permanenza attiva. Conteggi invariati; grafico spese per singolo acquisto non alterato.
 - Sintassi e simulazione di migrazione, intervalli multipli e filtro verificati; resa Android aperta.
