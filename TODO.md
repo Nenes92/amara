@@ -66,3 +66,5 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] v193: verificare fasce di pensione nei grafici giornalieri, periodi lunghi, permanenza in corso, temi chiaro/scuro e ripristino/sincronizzazione dello storico.
 
 - [ ] v194: verificare rimozione di una permanenza di prova dal grafico e dal suo storico, persistenza dopo riavvio, luogo e altre permanenze invariati.
+
+- [ ] Verificare riepilogo My Home su Android, aggiornamento dopo modifiche e cambio account. Riepilogo minimo in My Home (ultimo pasto, passeggiata, cure in scadenza), solo iframe same-origin verificato. Nessuna modifica agli archivi.
