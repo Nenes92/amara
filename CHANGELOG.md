@@ -1,4 +1,7 @@
 # Registro modifiche
+## 2026-12-07 — Ritorno My Home (v185)
+- Piccola freccia nell’intestazione verso My Home; dati e navigazione interna invariati. Prova Android aperta.
+
 ## 2026-12-06 — Dimensione backup (v184)
 - Indicatore del peso del backup e scelta conserva/non inserire se la compressione di un nuovo video fallisce; ottimizzazione automatica dei video esistenti mantenuta. Sintassi verificata; prova Android aperta.
 
