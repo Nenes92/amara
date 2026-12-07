@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-07 — Giro completo e modalità pensione (v189)
+- Scorciatoia separata dalla zampa: un evento passeggiata con cacca normale e pipì, annullabile in blocco.
+- Icona pensione nella Home; luogo personalizzabile, stato persistente nel profilo, promemoria e obiettivi cure sospesi fino al rientro. Nessuna dose o attività presunta viene registrata; programmi invariati.
+- Sintassi verificata; prova Android e sincronizzazione reale aperte.
+
 ## 2026-12-07 — Ritorno My Home (v185)
 - Piccola freccia nell’intestazione verso My Home; dati e navigazione interna invariati. Prova Android aperta.
 
