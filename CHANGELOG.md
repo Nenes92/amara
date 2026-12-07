@@ -1,4 +1,7 @@
 # Registro modifiche
+## 2026-12-07 — Ranch in evidenza (v191)
+- Ranch inattivo più in basso a sinistra, in posizione assoluta; attivo al centro, più grande e con alone caldo. Esempio generico «dai nonni»; riutilizzo del luogo già salvato nel profilo invariato. Sintassi verificata; resa Android aperta.
+
 ## 2026-12-07 — Ranch della pensione (v190)
 - Casetta sostituita da ranch illustrato con staccionata, in basso a sinistra della Home, più distante dalla data. Stato attivo ancora evidenziato; comportamento invariato. Sintassi verificata, resa Android aperta.
 
