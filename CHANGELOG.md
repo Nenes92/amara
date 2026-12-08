@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-08 — Ricordi e informazioni illustrate (v197)
+- Galleria a tre colonne iniziali, regolabile da due a quattro con pinch o pulsanti. Didascalie sfumate; foto aperta con zoom interno e swipe a scala normale. Zoom della pagina disabilitato; controlli espliciti per la griglia. Fumetti e schede complete degli eventi con icone e tessere colorate, dati invariati.
+- Sintassi e simulazione direzione/limiti del pinch verificate; grafica e gesti fisici Android/iOS da provare.
+
 ## 2026-12-08 — Giro completo con pasto (v196)
 - Un tocco registra passeggiata, cacca normale, pipì e pasto di crocchette standard. Passeggiata e pasto sono eventi distinti, salvati e annullati insieme in una transazione. Cure invariate; sintassi e simulazione salvataggio/annullamento verificate. Prova Android aperta.
 
