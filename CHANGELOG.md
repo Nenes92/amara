@@ -1,4 +1,7 @@
 # Registro modifiche
+## 2026-12-08 — Giro completo con pasto (v196)
+- Un tocco registra passeggiata, cacca normale, pipì e pasto di crocchette standard. Passeggiata e pasto sono eventi distinti, salvati e annullati insieme in una transazione. Cure invariate; sintassi e simulazione salvataggio/annullamento verificate. Prova Android aperta.
+
 ## 2026-12-08 — Riepilogo My Home (v195)
 - Riepilogo minimo in My Home (ultimo pasto, passeggiata, cure in scadenza), solo iframe same-origin verificato. Nessuna modifica agli archivi. Sintassi helper verificata, test Android aperto.
 
