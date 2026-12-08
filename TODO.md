@@ -68,3 +68,5 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] v194: verificare rimozione di una permanenza di prova dal grafico e dal suo storico, persistenza dopo riavvio, luogo e altre permanenze invariati.
 
 - [ ] Verificare riepilogo My Home su Android, aggiornamento dopo modifiche e cambio account. Riepilogo minimo in My Home (ultimo pasto, passeggiata, cure in scadenza), solo iframe same-origin verificato. Nessuna modifica agli archivi.
+
+- [ ] v196: verificare su Android i quattro contatori, il pasto nel Diario, le statistiche, l'annullamento di entrambi gli eventi e l'assenza di somministrazioni automatiche.
