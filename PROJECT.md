@@ -24,3 +24,7 @@ Questa mappa deriva da file e commit osservati, non da test funzionali. Consulta
 - v193: il profilo conserva `boarding.history` con inizio/fine e luogo delle permanenze concluse; l’ultimo intervallo legacy viene recuperato senza duplicati. La permanenza attiva è rappresentata fino all’ora corrente. I grafici temporali riutilizzano gli intervalli senza aggiungere eventi o modificare i conteggi.
 
 - Riepilogo minimo in My Home (ultimo pasto, passeggiata, cure in scadenza), solo iframe same-origin verificato. Nessuna modifica agli archivi.
+
+## Standard zoom My Home (08/12/2026)
+- Niente pinch-to-zoom globale nelle schermate controllate dall'app; mantenere scroll, navigazione e gesti del sistema. Zoom contestuale solo nei contenuti dedicati (Ricordi e foto Amara, foto My Plants, mappa 2D/3D Smart Home); Budgeting, My Home e Calendar non prevedono zoom globale. Calendar esterno Google non è controllabile da My Home. Future app devono rispettare lo standard; verificare su Android e iOS, preservando le impostazioni di accessibilità del sistema.
+- Amara v197 già implementa blocco pagina, griglia Ricordi e zoom foto; non modificare i gesti esistenti.
