@@ -70,3 +70,5 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] Verificare riepilogo My Home su Android, aggiornamento dopo modifiche e cambio account. Riepilogo minimo in My Home (ultimo pasto, passeggiata, cure in scadenza), solo iframe same-origin verificato. Nessuna modifica agli archivi.
 
 - [ ] v196: verificare su Android i quattro contatori, il pasto nel Diario, le statistiche, l'annullamento di entrambi gli eventi e l'assenza di somministrazioni automatiche.
+
+- [ ] v197: verificare Ricordi 2/3/4 colonne, pinch e pulsanti, scorrimento verticale, foto aperta zoom e swipe, assenza di zoom globale, tessere eventi nei due temi e su schermi stretti.
