@@ -53,7 +53,7 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 
 - [ ] v183: test Android codec/audio, video preesistenti e nuovi, video verticale, riproduzione su tablet, recupero e interruzioni; verificare quote effettive e pulizia blocchi non referenziati.
 
-- [ ] v198: verificare su Android freccia e doppio Indietro verso My Home, con Amara come prima app aperta e dopo un’altra app, con e senza navigazione interna, anche dopo ricarica e alla scadenza della conferma. Verificare inoltre pop-up, schede e aggiornamento della PWA.
+- [ ] v198 / My Home v83: prova reale v82/v198 fallita (09/12/2026, Indietro chiude ancora My Home). Correzione del contenitore con pagina modulo separata `?app=amara`; verificare su Android freccia e doppio Indietro verso My Home, con Amara come prima app aperta e dopo un’altra app, con e senza navigazione interna, anche dopo ricarica e alla scadenza della conferma. Verificare inoltre pop-up, schede e aggiornamento PWA.
 
 - [ ] v189: verificare su Android giro completo (tre contatori, diario, annullamento), posizione delle due icone nei temi, persistenza pensione offline e su altro dispositivo, pausa promemoria e ripresa al rientro senza alterazione dei programmi.
 
