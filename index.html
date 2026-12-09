@@ -1966,12 +1966,33 @@ function restoreView(view){
 }
 
 let myHomeExitUntil=0;
+const MY_HOME_URL='https://nenes92.github.io/my-home/';
+function myHomeParent(){
+ try{
+  return window.parent!==window&&window.parent.location.origin===location.origin&&/^\/my-home(?:\/|$)/.test(window.parent.location.pathname)?window.parent:null;
+ }catch{return null;}
+}
+function returnToMyHome(){
+ clearTimeout(exitTimer);myHomeExitUntil=0;
+ const host=myHomeParent();
+ if(host){host.postMessage({type:'myhome-exit-confirmed'},location.origin);return;}
+ location.replace(MY_HOME_URL);
+}
+// Handle the header before the host's document-level link interception.
+window.addEventListener('click',event=>{
+ if(!event.target.closest?.('.my-home-return'))return;
+ event.preventDefault();event.stopPropagation();returnToMyHome();
+},true);
 function ensureHistory(){
  const atExit=history.state?.amaraExit===viewSession&&!history.state.amaraStep;
  if(historyStep&&!atExit)return;
  clearTimeout(exitTimer);
  history.scrollRestoration='manual';
- if(!atExit)history.replaceState({...history.state,amaraExit:viewSession},'');
+ if(!atExit){
+  const root={...history.state,amaraExit:viewSession};
+  delete root.amaraStep;delete root.amaraView;delete root.amaraModal;
+  history.replaceState(root,'');
+ }
  historyStep=1;
  history.pushState({amaraView:viewSnapshot(),amaraStep:historyStep},'');
 }
@@ -2055,7 +2076,10 @@ function restoreModal(frame){
  (frame.focus?.isConnected?frame.focus:$('#closeModal')).focus({preventScroll:true});
 }
 document.addEventListener('click',()=>{
- if(currentAccount&&!accountSetup)ensureHistory();
+ if(currentAccount&&!accountSetup){
+  myHomeExitUntil=0;clearTimeout(exitTimer);
+  ensureHistory();
+ }
 },true);
 window.addEventListener('popstate',()=>{
  const state=history.state;
@@ -2078,15 +2102,16 @@ window.addEventListener('popstate',()=>{
  }
  modalClosing=false;
  if(state?.amaraExit===viewSession&&!state.amaraStep){
-  if(Date.now()<myHomeExitUntil){if(window.parent!==window)window.parent.postMessage({type:'myhome-exit-confirmed'},location.origin);else location.replace('https://nenes92.github.io/my-home/');return;}
+  if(Date.now()<myHomeExitUntil){returnToMyHome();return;}
   myHomeExitUntil=Date.now()+2500;
+  myHomeParent()?.postMessage({type:'myhome-exit-warning'},location.origin);
   notify('Tocca di nuovo Indietro per tornare a My Home');
   historyStep=1;history.pushState({amaraView:viewSnapshot(),amaraStep:historyStep},'');
   clearTimeout(exitTimer);exitTimer=setTimeout(()=>{myHomeExitUntil=0},2500);
   releaseModalUrls();
   return;
  }
- clearTimeout(exitTimer);
+ clearTimeout(exitTimer);myHomeExitUntil=0;
  historyStep=state?.amaraStep??historyStep;
  restoreView(state?.amaraView);
  const frame=state?.amaraModal&&modalHistory.get(historyStep);
