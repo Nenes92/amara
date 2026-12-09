@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-09 — Ritorno esplicito a My Home (v198)
+- Freccia dell’intestazione e secondo Indietro richiamano la stessa uscita: messaggio confermato al contenitore My Home same-origin oppure navigazione esplicita alla dashboard in apertura autonoma. Il primo Indietro a fine cronologia avvisa anche il contenitore, come My Plants. Corretto il marcatore di uscita dopo un ricaricamento e annullata la conferma in sospeso quando si riprende la navigazione interna.
+- Sintassi e percorsi simulati verificati (freccia, doppio Indietro, scadenza, stato precedente e ritorno interno); prova Android reale ancora aperta. Dati e grafica invariati.
+
 ## 2026-12-08 — Ricordi e informazioni illustrate (v197)
 - Galleria a tre colonne iniziali, regolabile da due a quattro con pinch o pulsanti. Didascalie sfumate; foto aperta con zoom interno e swipe a scala normale. Zoom della pagina disabilitato; controlli espliciti per la griglia. Fumetti e schede complete degli eventi con icone e tessere colorate, dati invariati.
 - Sintassi e simulazione direzione/limiti del pinch verificate; grafica e gesti fisici Android/iOS da provare.
