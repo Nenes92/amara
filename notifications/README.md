@@ -8,4 +8,6 @@ Con Node.js 22.13 o superiore, nella cartella `notifications`, eseguire `npm ci`
 
 In Vita di Amara aprire **Cure → Programmi di cura → Antiparassitario → Promemoria**. Incollare nel campo il collegamento privato mostrato dal setup e toccare **Attiva promemoria**. Quando si registra una nuova dose offline, riaprire l’app online per sincronizzare la nuova data. La notifica apre la sezione Cure.
 
+Un collegamento di attivazione monouso può essere emesso inserendo l’hash SHA-256 del codice e la scadenza nella tabella D1 `pairings`. Il dispositivo riceve una credenziale specifica e conserva quella per le sincronizzazioni successive.
+
 Il flusso invia al Worker l’iscrizione push, l’identificativo del dispositivo e la data della cura selezionata. Il collegamento privato resta sul dispositivo.

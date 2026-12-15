@@ -1,5 +1,5 @@
 import webpush from 'web-push';
-import { timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
 const ORIGIN='https://nenes92.github.io';
 const MAX_DEVICES=5,MAX_TASKS=1,DAY=86400000;
@@ -10,9 +10,14 @@ const reply=(data,status=200)=>Response.json(data,{status,headers:cors});
 class BadRequest extends Error{constructor(message,status=400){super(message);this.status=status}}
 const reject=(message,status)=>{throw new BadRequest(message,status)};
 function configured(env){return typeof env.AMARA_PAIRING==='string'&&/^[\w-]{43}$/.test(env.AMARA_PAIRING)&&env.VAPID_PUBLIC_KEY&&env.VAPID_PRIVATE_KEY&&env.DB}
-function authorize(request,env){
- const token=request.headers.get('Authorization')||'',expected='Bearer '+env.AMARA_PAIRING;
- const got=Buffer.from(token),want=Buffer.from(expected);return got.length===want.length&&timingSafeEqual(got,want);
+function matches(a,b){
+ const got=Buffer.from(a),want=Buffer.from(b);return got.length===want.length&&timingSafeEqual(got,want);
+}
+function deviceKey(device,env){
+ return createHmac('sha256',env.AMARA_PAIRING).update('amara-device:'+device).digest('base64url');
+}
+function authorize(token,device,env){
+ return matches(token,env.AMARA_PAIRING)||validId(device)&&matches(token,device+'.'+deviceKey(device,env));
 }
 export function validateSubscription(s){
  if(!s||typeof s.endpoint!=='string'||s.endpoint.length>2048||!s.keys||!['p256dh','auth'].every(k=>typeof s.keys[k]==='string'&&/^[\w-]{16,150}$/.test(s.keys[k])))reject('Iscrizione non valida');
@@ -52,13 +57,21 @@ async function api(request,env){
  if(new URL(request.url).pathname==='/health'&&request.method==='GET')return reply({ready:!!configured(env)});
  if(request.method!=='POST'||new URL(request.url).pathname!=='/')return reply({error:'Richiesta non valida'},405);
  if(!configured(env))return reply({error:'Servizio non configurato'},503);
- if(!authorize(request,env))return reply({error:'Codice di collegamento non valido'},401);
+ const token=(request.headers.get('Authorization')||'').replace(/^Bearer /,'');
  try{
   const length=Number(request.headers.get('Content-Length')||0);
   if(length>130000)reject('Richiesta troppo grande',413);
   const raw=await request.text();if(raw.length>130000)reject('Richiesta troppo grande',413);
   let d;try{d=JSON.parse(raw)}catch{reject('Richiesta non valida')}
   if(!d||typeof d!=='object')reject('Richiesta non valida');
+  if(d.op==='pair'){
+   if(!validId(d.device)||!/^[\w-]{43}$/.test(token))reject('Codice di collegamento non valido',401);
+   const hash=createHash('sha256').update(token).digest('hex');
+   const result=await env.DB.prepare('UPDATE pairings SET device=? WHERE code=? AND expires>? AND (device IS NULL OR device=?)').bind(d.device,hash,Date.now(),d.device).run();
+   if(!result.meta.changes)reject('Collegamento già usato o scaduto.',401);
+   return reply({credential:d.device+'.'+deviceKey(d.device,env)});
+  }
+  if(!authorize(token,d.device,env))reject('Codice di collegamento non valido',401);
   if(d.op==='config')return reply({publicKey:env.VAPID_PUBLIC_KEY});
   if(!validId(d.device))reject('Dispositivo non valido');
   if(d.op==='remove'){await removeDevice(env.DB,d.device);return reply({ok:true})}
@@ -106,7 +119,7 @@ async function tick(env,now){
  if(!configured(env))return;
  const db=env.DB,timestamp=now.getTime();
  // Delete expired subscriptions and deduplication records without reading their private details.
- await db.batch([db.prepare('DELETE FROM devices WHERE updated<?').bind(timestamp-90*DAY),db.prepare('DELETE FROM sent WHERE at<? OR device NOT IN (SELECT id FROM devices)').bind(timestamp-7*DAY)]);
+ await db.batch([db.prepare('DELETE FROM devices WHERE updated<?').bind(timestamp-90*DAY),db.prepare('DELETE FROM sent WHERE at<? OR device NOT IN (SELECT id FROM devices)').bind(timestamp-7*DAY),db.prepare('DELETE FROM pairings WHERE expires<?').bind(timestamp)]);
  const {results}=await db.prepare('SELECT id,updated,payload FROM devices ORDER BY id LIMIT 5').all();
  let attempts=0;
  for(const row of results){
@@ -133,3 +146,4 @@ async function tick(env,now){
  }
 }
 export default {fetch:api,scheduled(controller,env,ctx){ctx.waitUntil(tick(env,new Date(controller.scheduledTime)))}};
+

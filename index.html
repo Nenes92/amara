@@ -3697,7 +3697,7 @@ function editCarePush(id){
  modal('🔔 Promemoria antiparassitario',`<form id="carePushForm">
   <p>Un avviso alle 08:00 il giorno prima e uno il giorno della scadenza.</p>
   <p><b>Prossima scadenza</b> · ${esc(date)}</p>
-  ${active?'<p>Promemoria attivati su questo dispositivo.</p>':'<label>Collegamento privato di Vita di Amara<input name="link" type="password" autocomplete="off" required></label>'}
+  ${active?'<p>Promemoria attivati su questo dispositivo.</p>':'<label>Collegamento privato di Vita di Amara<input name="link" type="password" autocomplete="off" required value="'+esc(AmaraCarePush.pending()||'')+'"></label>'}
   <p id="carePushStatus" aria-live="polite">${esc(carePushStatus)}</p>
   <div class="form-actions"><button class="btn" type="submit">${active?'Disattiva promemoria':'Attiva promemoria'}</button></div>
  </form>`);
@@ -5303,6 +5303,10 @@ async function enterAccount(a){
  }else if(!profile.name){showOnboarding();return;}
  accountSetup=false;authShell(true);page='home';await loadAutoBackup();render();await handleSharedImport();
  if(a.dbName===LEGACY_DB){await handleCareImport();await handleRoutineImport();}void writeAutoBackup();
+ if(AmaraCarePush.pending()){
+  const plan=plans.find(p=>p.active&&doseGraphKind(p.name)==='parasite');
+  if(plan){go('care');editCarePush(plan.id)}
+ }
 }
 function logoutAccount(){setSession('');location.reload();}
 function changeAccountPassword(){
