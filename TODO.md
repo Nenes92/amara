@@ -1,7 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
-- [ ] Scorte di crocchette v199: provare su Android il link vuoto, la modifica e la riapertura del link salvato dopo il riavvio, anche da My Home.
+- [ ] Link crocchette v200: provare su Android la scorciatoia Home e il pulsante in «Scorte di crocchette», con indirizzo vuoto e dopo la modifica e il riavvio, anche da My Home.
 - [ ] Verificare indicatore peso backup, compressione video esistenti e scelta in caso di errore per nuovi video.
 - [ ] Controllare su telefono le sei tinte e la distinzione tra voci con e senza etichetta in «Tutti gli eventi», nei due temi, e l’aggiornamento della PWA a v173.
 - [ ] Controllare su telefono il titolo «Pasto» nelle liste, le etichette di «Tutti gli eventi» prima e dopo aver cambiato i Preferiti e l’aggiornamento della PWA a v170.

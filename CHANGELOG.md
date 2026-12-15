@@ -1,4 +1,7 @@
 # Registro modifiche
+## 2026-12-15 — Scorciatoia crocchette nella Home (v200)
+- Il sacchetto rosso e blu accanto al nome del cane apre direttamente lo stesso link impostato in «Scorte di crocchette».
+
 ## 2026-12-15 — Link per comprare crocchette (v199)
 - In «Scorte di crocchette», il pulsante «Compra crocchette» apre una pagina vuota finché non viene impostato un indirizzo. La matita apre il campo di modifica; il link viene salvato nel profilo e incluso nel backup.
 
