@@ -1,0 +1,4 @@
+.wrangler/
+node_modules/
+.amara-push.local.json
+.wrangler.local.json
