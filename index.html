@@ -1268,7 +1268,10 @@ body::before,#dialogBody::before{
 
 /* Warm, compact summaries for meals and croquette supplies. */
 .dialog[data-panel-scope] .story-details>.food-panel{padding:0;background:transparent}
-.food-panel .food-actions{display:flex;justify-content:flex-end;margin-bottom:8px}
+.food-panel .food-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-bottom:8px}
+.food-shop-actions{display:inline-flex;gap:4px}
+.food-shop-actions a{text-decoration:none}
+.food-shop-actions button{min-width:40px}
 .food-panel .food-last{margin-top:0}
 .food-panel .food-last .event-body{min-width:0;overflow-wrap:anywhere}
 .food-panel .supply-forecast strong{color:var(--ink)}
@@ -2071,6 +2074,8 @@ function restoreModal(frame){
   const current=themedShortcuts();
   if(choices.innerHTML!==current)choices.innerHTML=current;
  }
+ const shopLink=$('#dialogBody [data-kibble-shop-link]');
+ if(shopLink)shopLink.href=kibbleShopHref();
  setModalChrome(frame.title,frame.wide,frame.scope);
  $('#dialog').scrollTop=frame.scroll;
  (frame.focus?.isConnected?frame.focus:$('#closeModal')).focus({preventScroll:true});
@@ -2288,10 +2293,65 @@ function supplyHistory(rows){
  </div>`;
 }
 
+function kibbleShopUrl(value){
+ const input=typeof value==='string'?value.trim():'';
+ if(!input)return '';
+ if(!/^https?:\/\//i.test(input))return null;
+ try{
+  const url=new URL(input);
+  return url.hostname&&!url.username&&!url.password?url.href:null;
+ }catch{return null;}
+}
+function kibbleShopHref(){return kibbleShopUrl(profile.kibbleShopUrl)||'about:blank';}
+function saveKibbleShopUrl(source,url){
+ return new Promise((resolve,reject)=>{
+  const tx=source.transaction('settings','readwrite'),store=tx.objectStore('settings');
+  const current=store.get('profile');
+  current.onsuccess=()=>{store.put({...current.result,id:'profile',kibbleShopUrl:url});};
+  tx.oncomplete=()=>resolve();
+  tx.onerror=tx.onabort=()=>reject(tx.error||new Error('Salvataggio annullato'));
+ });
+}
+function editKibbleShopLink(){
+ modal('Link delle crocchette',`<form id="kibbleShopForm" novalidate>
+  <label>Indirizzo del negozio<input type="url" name="shopUrl" inputmode="url" placeholder="https://" value="${esc(kibbleShopUrl(profile.kibbleShopUrl)||'')}"></label>
+  <p class="muted" id="kibbleShopError" role="alert" hidden>Incolla un indirizzo valido che inizi con https:// o http://.</p>
+  <div class="form-actions"><button type="button" class="btn outline" data-action="close">Annulla</button><button type="submit" class="btn">Salva link</button></div>
+ </form>`);
+ const form=$('#kibbleShopForm'),input=form.elements.shopUrl,error=$('#kibbleShopError'),source=db;
+ input.setAttribute('aria-describedby',error.id);
+ input.focus();
+ input.oninput=()=>{error.hidden=true;input.removeAttribute('aria-invalid');};
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  const url=kibbleShopUrl(input.value);
+  if(url===null){
+   error.hidden=false;input.setAttribute('aria-invalid','true');input.focus();return;
+  }
+  const button=event.submitter;
+  button.disabled=true;
+  try{
+   await saveKibbleShopUrl(source,url);
+   if(db!==source)return;
+   await load();
+   if(db!==source)return;
+   if(form.isConnected)closeModal();
+   render();
+   notify(url?'Link delle crocchette salvato.':'Link delle crocchette rimosso.');
+  }catch(err){fail(err);}
+  finally{button.disabled=false;}
+ };
+}
 function foodPanel(list){
  const stock=supplyPeriods(list),t=foodTotals(list),last=t.rows.slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0];
  return `<section class="food-panel" aria-label="Dettagli degli acquisti">
-  <div class="food-actions"><button class="btn small" data-action="buy-kibble">＋ Acquisto</button></div>
+  <div class="food-actions">
+   <div class="food-shop-actions">
+    <a class="btn outline small" data-kibble-shop-link href="${esc(kibbleShopHref())}" target="_blank" rel="noopener noreferrer">Compra crocchette</a>
+    <button type="button" class="btn outline small" data-action="edit-kibble-shop" aria-label="Modifica link delle crocchette" title="Modifica link delle crocchette">✏️</button>
+   </div>
+   <button class="btn small" data-action="buy-kibble">＋ Acquisto</button>
+  </div>
   ${last?`<div class="food-comparison"><div class="food-last"><h3>Ultimo acquisto</h3>${eventRow(last)}</div>
    ${supplyForecastHTML(supplyForecast(stock))}</div>`:''}
   <div class="tagline">${t.rows.length} acquist${t.rows.length===1?'o':'i'} di crocchette nello storico · peso e prezzo medio calcolati sui dati disponibili.</div>
@@ -5079,7 +5139,7 @@ async function action(e){const help=document.querySelector('.routine-footer deta
  }else if(d.filterKind==='gallery'){
  const remember=galleryFilter!==d.filterValue&&saveView();
  galleryFilter=d.filterValue;if(remember)pushView();render();document.querySelector('.filter-gallery [aria-pressed="true"]')?.focus({preventScroll:true});
- }else if(d.homeCare)go('home',{careId:d.homeCare});else if(d.homeHint)highlightHomeHint(b);else if(d.statPoint){if(e.detail>0)b.classList.add('graph-pointer-focus');showGraphMini(b);}else if(d.pickPhoto)document.getElementById(d.pickPhoto)?.click();else if(d.action==='shared-open')openSharedDraft();else if(d.action==='shared-discard')await discardSharedImport();else if(d.mealExtra)toggleMealExtra(d.mealExtra,b);else if(d.action==='save-meal-extras'){b.disabled=true;await saveMealExtras();}else if(d.careHistoryClear!==undefined){const filter=b.closest('.care-history-filter');filter.querySelectorAll('input:checked').forEach(input=>{input.checked=false;});updateCareHealthHistory(filter);}else if(d.historyCollapse){const details=b.closest('details');details.open=false;const summary=details.querySelector('summary');summary.focus();summary.scrollIntoView({block:'nearest'});}else if(d.statLink)go('stats',{metric:d.statLink});else if(d.expensePrice){const costEvent=events.find(e=>e.id===d.expensePrice);if(costEvent){editEvent(costEvent.type,costEvent);const price=$('#eventForm')?.elements.cost;const section=price?.closest('details');if(section)section.open=true;price?.focus();}}else if(d.statMetric){const fromMenu=b.closest('.stats-metric-menu');chooseStatMetric(d.statMetric,b.classList.contains('stat-tile'));if(fromMenu)document.querySelector('.stats-metric-menu summary')?.focus({preventScroll:true});}else if(d.homeFold)toggleHomePanel(d.homeFold,d.foldScope);else if(d.careTap)await quickCare(d.careTap);else if(d.action==='standard-walk'){b.disabled=true;try{await standardWalk();}finally{if(b.isConnected)b.disabled=false;}}else if(d.action==='boarding'){b.disabled=true;try{await toggleBoarding();}finally{if(b.isConnected)b.disabled=false;}}else if(d.action==='boarding-help')boardingInfo();else if(d.action==='boarding-history')boardingHistory();else if(d.boardingDelete){b.disabled=true;try{await deleteBoarding(d.boardingDelete);}finally{if(b.isConnected)b.disabled=false;}}else if(d.countEvent)await registerCounter(d.countEvent);else if(d.undoCounter){b.disabled=true;await undoCounter(d.undoCounter,d.undoMeal);}else if(d.nav)go(d.nav);else if(d.new)editEvent(d.new);else if(d.gallerySize)setGalleryColumns(Number(d.gallerySize));else if(d.mediaStep)stepMedia(Number(d.mediaStep));else if(d.view)viewMedia(d.view,Number(d.index),d.galleryMedia?'gallery':'event');else if(d.storyDetail)showStoryMetricBubble(b);else if(d.amaraGuide)showAmaraGuide(b);else if(d.eventBubbleClose)closeEventBubble(true);else if(d.eventDetail){closeEventBubble(true);showEvent(d.eventDetail);}else if(d.event){if(b.matches('article')||(activeFoldModal&&$('#dialogBody').contains(b)))showEventBubble(d.event,b);else showEvent(d.event);}else if(d.edit){const ev=events.find(x=>x.id===d.edit);if(ev)editEvent(ev.type,ev);}else if(d.delete){if(confirm('Eliminare questo evento e i suoi allegati?')){await req('events','delete',d.delete);await load();closeModal();render();notify('Evento eliminato.');}}else if(d.removeMedia!==undefined){mediaDraft.splice(Number(d.removeMedia),1);showDraft();}else if(d.careProgram){selectCareProgram(d.careProgram);}else if(d.plan){editPlan(plans.find(x=>x.id===d.plan));}else if(d.togglePlan){const p=plans.find(x=>x.id===d.togglePlan);if(p){await req('plans','put',{...p,active:!p.active});await load();render();}}else if(d.deletePlan){if(confirm('Eliminare il programma? Le somministrazioni già registrate rimarranno nello storico.')){await req('plans','delete',d.deletePlan);await load();closeModal();render();}}else if(d.dose)registerDose(d.dose,d.slot);else if(d.download){const m=events.find(x=>x.id===d.download)?.media?.[Number(d.index)];if(m)download(m.blob,m.name||'allegato');}else if(d.range){const inDialog=b.closest('#dialogBody'),remember=statsFilter.range!==d.range&&saveView();statsFilter.range=d.range;if(remember)pushView();render();(inDialog||$('#main')).querySelector('[data-range="'+d.range+'"]')?.focus({preventScroll:true});}else if(d.action==='buy-kibble')startKibblePurchase();else if(d.foodFilter&&Object.hasOwn(foodFilters,d.foodFilter)){foodFilter=d.foodFilter;updateFoodPreview();}else if(d.action==='meal-history'){const type=['meal','snack'].includes(foodFilter)?foodFilter:'meal';go('history',{historyView:{q:'',type,subtype:foodFilter===type?'':foodFilter,from:statsFilter.from,to:statsFilter.to,routineDay:true}});}else if(d.action==='kibble-history'||d.action==='purchase-history'){go('history',{historyView:{...defaultHistoryFilter(),type:'purchase',kibble:d.action==='kibble-history'}});}else if(d.action==='favorites')favoriteEditor();else if(d.action==='reset-favorites')await saveFavorites(defaultShortcuts,['walk','poop','pee','snack','meal']);else if(d.action==='history-add')addHistoryEvent();else if(d.action==='choose')choose();else if(d.action==='close')closeModal();else if(d.action==='new-plan')editPlan();else if(d.action==='edit-profile')editProfile();else if(d.action==='share-app')shareAppDialog();else if(d.action==='share-app-native')await shareAppNative();else if(d.action==='copy-app-invite')await copyAppText(appInvite+'\n\n'+publicAppURL);else if(d.action==='copy-app-link')await copyAppText(publicAppURL);else if(d.action==='install-app')await installApp();else if(d.action==='account-password')changeAccountPassword();else if(d.action==='account-logout')logoutAccount();else if(d.action==='account-delete')await deleteAccount();else if(d.action==='reset-history'){const remember=saveView(),previous=JSON.stringify(historyFilter);historyFilter=defaultHistoryFilter();if(remember&&previous!==JSON.stringify(historyFilter))pushView();render();}else if(d.action==='protect-storage'){await protectStorage(true);notify(storageProtectionLabel());}else if(d.action==='auto-backup-select')await selectAutoBackup();else if(d.action==='auto-backup-now')await writeAutoBackup(true,true);else if(d.action==='auto-backup-off')await stopAutoBackup();else if(d.action==='optimize-existing-photos')await optimizeExistingDiaryPhotos();else if(d.action==='export')backup();else if(d.action==='import')$('#importFile')?.click();else if(d.action==='csv')csv();}catch(err){fail(err);}}
+ }else if(d.homeCare)go('home',{careId:d.homeCare});else if(d.homeHint)highlightHomeHint(b);else if(d.statPoint){if(e.detail>0)b.classList.add('graph-pointer-focus');showGraphMini(b);}else if(d.pickPhoto)document.getElementById(d.pickPhoto)?.click();else if(d.action==='shared-open')openSharedDraft();else if(d.action==='shared-discard')await discardSharedImport();else if(d.mealExtra)toggleMealExtra(d.mealExtra,b);else if(d.action==='save-meal-extras'){b.disabled=true;await saveMealExtras();}else if(d.careHistoryClear!==undefined){const filter=b.closest('.care-history-filter');filter.querySelectorAll('input:checked').forEach(input=>{input.checked=false;});updateCareHealthHistory(filter);}else if(d.historyCollapse){const details=b.closest('details');details.open=false;const summary=details.querySelector('summary');summary.focus();summary.scrollIntoView({block:'nearest'});}else if(d.statLink)go('stats',{metric:d.statLink});else if(d.expensePrice){const costEvent=events.find(e=>e.id===d.expensePrice);if(costEvent){editEvent(costEvent.type,costEvent);const price=$('#eventForm')?.elements.cost;const section=price?.closest('details');if(section)section.open=true;price?.focus();}}else if(d.statMetric){const fromMenu=b.closest('.stats-metric-menu');chooseStatMetric(d.statMetric,b.classList.contains('stat-tile'));if(fromMenu)document.querySelector('.stats-metric-menu summary')?.focus({preventScroll:true});}else if(d.homeFold)toggleHomePanel(d.homeFold,d.foldScope);else if(d.careTap)await quickCare(d.careTap);else if(d.action==='standard-walk'){b.disabled=true;try{await standardWalk();}finally{if(b.isConnected)b.disabled=false;}}else if(d.action==='boarding'){b.disabled=true;try{await toggleBoarding();}finally{if(b.isConnected)b.disabled=false;}}else if(d.action==='boarding-help')boardingInfo();else if(d.action==='boarding-history')boardingHistory();else if(d.boardingDelete){b.disabled=true;try{await deleteBoarding(d.boardingDelete);}finally{if(b.isConnected)b.disabled=false;}}else if(d.countEvent)await registerCounter(d.countEvent);else if(d.undoCounter){b.disabled=true;await undoCounter(d.undoCounter,d.undoMeal);}else if(d.nav)go(d.nav);else if(d.new)editEvent(d.new);else if(d.gallerySize)setGalleryColumns(Number(d.gallerySize));else if(d.mediaStep)stepMedia(Number(d.mediaStep));else if(d.view)viewMedia(d.view,Number(d.index),d.galleryMedia?'gallery':'event');else if(d.storyDetail)showStoryMetricBubble(b);else if(d.amaraGuide)showAmaraGuide(b);else if(d.eventBubbleClose)closeEventBubble(true);else if(d.eventDetail){closeEventBubble(true);showEvent(d.eventDetail);}else if(d.event){if(b.matches('article')||(activeFoldModal&&$('#dialogBody').contains(b)))showEventBubble(d.event,b);else showEvent(d.event);}else if(d.edit){const ev=events.find(x=>x.id===d.edit);if(ev)editEvent(ev.type,ev);}else if(d.delete){if(confirm('Eliminare questo evento e i suoi allegati?')){await req('events','delete',d.delete);await load();closeModal();render();notify('Evento eliminato.');}}else if(d.removeMedia!==undefined){mediaDraft.splice(Number(d.removeMedia),1);showDraft();}else if(d.careProgram){selectCareProgram(d.careProgram);}else if(d.plan){editPlan(plans.find(x=>x.id===d.plan));}else if(d.togglePlan){const p=plans.find(x=>x.id===d.togglePlan);if(p){await req('plans','put',{...p,active:!p.active});await load();render();}}else if(d.deletePlan){if(confirm('Eliminare il programma? Le somministrazioni già registrate rimarranno nello storico.')){await req('plans','delete',d.deletePlan);await load();closeModal();render();}}else if(d.dose)registerDose(d.dose,d.slot);else if(d.download){const m=events.find(x=>x.id===d.download)?.media?.[Number(d.index)];if(m)download(m.blob,m.name||'allegato');}else if(d.range){const inDialog=b.closest('#dialogBody'),remember=statsFilter.range!==d.range&&saveView();statsFilter.range=d.range;if(remember)pushView();render();(inDialog||$('#main')).querySelector('[data-range="'+d.range+'"]')?.focus({preventScroll:true});}else if(d.action==='buy-kibble')startKibblePurchase();else if(d.action==='edit-kibble-shop')editKibbleShopLink();else if(d.foodFilter&&Object.hasOwn(foodFilters,d.foodFilter)){foodFilter=d.foodFilter;updateFoodPreview();}else if(d.action==='meal-history'){const type=['meal','snack'].includes(foodFilter)?foodFilter:'meal';go('history',{historyView:{q:'',type,subtype:foodFilter===type?'':foodFilter,from:statsFilter.from,to:statsFilter.to,routineDay:true}});}else if(d.action==='kibble-history'||d.action==='purchase-history'){go('history',{historyView:{...defaultHistoryFilter(),type:'purchase',kibble:d.action==='kibble-history'}});}else if(d.action==='favorites')favoriteEditor();else if(d.action==='reset-favorites')await saveFavorites(defaultShortcuts,['walk','poop','pee','snack','meal']);else if(d.action==='history-add')addHistoryEvent();else if(d.action==='choose')choose();else if(d.action==='close')closeModal();else if(d.action==='new-plan')editPlan();else if(d.action==='edit-profile')editProfile();else if(d.action==='share-app')shareAppDialog();else if(d.action==='share-app-native')await shareAppNative();else if(d.action==='copy-app-invite')await copyAppText(appInvite+'\n\n'+publicAppURL);else if(d.action==='copy-app-link')await copyAppText(publicAppURL);else if(d.action==='install-app')await installApp();else if(d.action==='account-password')changeAccountPassword();else if(d.action==='account-logout')logoutAccount();else if(d.action==='account-delete')await deleteAccount();else if(d.action==='reset-history'){const remember=saveView(),previous=JSON.stringify(historyFilter);historyFilter=defaultHistoryFilter();if(remember&&previous!==JSON.stringify(historyFilter))pushView();render();}else if(d.action==='protect-storage'){await protectStorage(true);notify(storageProtectionLabel());}else if(d.action==='auto-backup-select')await selectAutoBackup();else if(d.action==='auto-backup-now')await writeAutoBackup(true,true);else if(d.action==='auto-backup-off')await stopAutoBackup();else if(d.action==='optimize-existing-photos')await optimizeExistingDiaryPhotos();else if(d.action==='export')backup();else if(d.action==='import')$('#importFile')?.click();else if(d.action==='csv')csv();}catch(err){fail(err);}}
 
 const LEGACY_DB='amara-life-diary-v1',ACCOUNT_DB='amara-local-accounts-v1',SESSION_KEY='amara-local-session-v1';
 let accountDB,currentAccount=null,accountSetup=false,legacyAvailable=false;
