@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] v202: verificare su Android il feedback delle categorie, salvataggi rapidi, Giro completo, prima dose, movimento ridotto, preferiti 4+3 e scorciatoie in alto; controllare moduli e scelta delle cadenze nei due temi e aggiornamento della PWA. Test Node mirati superati; browser reale non disponibile nel collaudo.
 - [ ] v201 / My Home v145: verificare Home → sezione → dettaglio → Home (freccia e tasto Indietro) → altra sezione → Home → uscita, in PWA autonoma e da My Home. Test Node mirati superati; dispositivo reale ancora da verificare.
 - [ ] Link crocchette v200: provare su Android la scorciatoia Home e il pulsante in «Scorte di crocchette», con indirizzo vuoto e dopo la modifica e il riavvio, anche da My Home.
 - [ ] Verificare indicatore peso backup, compressione video esistenti e scelta in caso di errore per nuovi video.
@@ -74,3 +75,4 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] v196: verificare su Android i quattro contatori, il pasto nel Diario, le statistiche, l'annullamento di entrambi gli eventi e l'assenza di somministrazioni automatiche.
 
 - [ ] v197: verificare Ricordi 2/3/4 colonne, pinch e pulsanti, scorrimento verticale, foto aperta zoom e swipe, assenza di zoom globale, tessere eventi nei due temi e su schermi stretti.
+

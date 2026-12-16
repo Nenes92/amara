@@ -1,4 +1,10 @@
 # Registro modifiche
+## 2026-12-16 — Conferme animate, scorciatoie e moduli (v202)
+- Conferma illustrata di 1,4 secondi per tutte le categorie dopo la riuscita della transazione locale, comprese registrazioni rapide, Giro completo e prima somministrazione già effettuata. Sincronizzazione e ripristini non generano celebrazioni. Supporto movimento ridotto.
+- Acquisto e Gioco in alto nella zampa, Medicina / cura tra i Preferiti nel gruppo rosa; disposizione 4+3 per sei cure e un altro preferito. Tutti gli eventi a colori e accessibili; preferenze modificabili.
+- Modifica/Nuovo programma con sezioni illustrate e spiegazione scadenze espandibile; stile dei campi condiviso nei moduli. Logica di salvataggio e campi invariati.
+- Test Node mirati e sintassi verificati; resa e funzionamento su Android da confermare.
+
 ## 2026-12-16 — Navigazione ad albero (v201)
 - La Home è la radice della cronologia; selezionare una scheda principale riporta prima alla radice e sostituisce il ramo precedente. Dialoghi e collegamenti contestuali mantengono i livelli. Quando aperta da My Home, delega i soli stati di navigazione al contenitore same-origin; niente guardia con doppio Indietro, nessuna modifica a dati o archivi.
 - Sintassi e test mirati Node sui cambi di scheda e sul reset della radice superati; prova reale Android da confermare.
