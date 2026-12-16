@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const html=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');
+const code=html.slice(html.indexOf('function go(p,options={})'),html.indexOf('function renderNav()'));
+assert(code.startsWith('function go('));
+const calls=[];
+const c={page:'home',historyStep:3,rootJump:null,standaloneExit:false,modalHistoryToken:null,foldOpen:{},historyFilter:{},statsFilter:{},galleryFilter:'image',homeCarePreviewId:'',historyView:null,navHistory:{go:n=>calls.push(['go',n])},saveView:()=>true,pushView:()=>calls.push(['push']),render(){},defaultHistoryFilter:()=>({}),defaultStatsFilter:()=>({}),window:{scrollTo(){}},document:{querySelector(){return null}},CSS:{escape:x=>x},Object};
+vm.createContext(c);vm.runInContext(code,c);
+vm.runInContext("go('home')",c);assert.deepEqual(calls,[['go',-3]]);assert.equal(c.rootJump.p,'home');
+c.rootJump=null;c.historyStep=0;calls.length=0;vm.runInContext("go('home')",c);assert.deepEqual(calls,[]);
+vm.runInContext("go('care',{branch:true})",c);assert.deepEqual(calls,[['push']]);assert.equal(c.page,'care');
+c.historyStep=1;calls.length=0;vm.runInContext("go('history',{branch:true})",c);assert.deepEqual(calls,[['go',-1]]);
+assert(html.includes('if(state?.amaraStep===0&&(rootJump||standaloneExit))'));
+assert(!html.includes("Tocca di nuovo Indietro per tornare a My Home"));
+console.log('OK: Home resets, new sections use one step, siblings rewind, no duplicate exit guard.');

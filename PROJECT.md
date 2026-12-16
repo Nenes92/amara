@@ -28,3 +28,6 @@ Questa mappa deriva da file e commit osservati, non da test funzionali. Consulta
 ## Standard zoom My Home (08/12/2026)
 - Niente pinch-to-zoom globale nelle schermate controllate dall'app; mantenere scroll, navigazione e gesti del sistema. Zoom contestuale solo nei contenuti dedicati (Ricordi e foto Amara, foto My Plants, mappa 2D/3D Smart Home); Budgeting, My Home e Calendar non prevedono zoom globale. Calendar esterno Google non è controllabile da My Home. Future app devono rispettare lo standard; verificare su Android e iOS, preservando le impostazioni di accessibilità del sistema.
 - Amara v197 già implementa blocco pagina, griglia Ricordi e zoom foto; non modificare i gesti esistenti.
+
+## Navigazione ad albero (v201)
+- La Home è la radice della cronologia; selezionare una scheda principale riporta prima alla radice e sostituisce il ramo precedente. Dialoghi e collegamenti contestuali mantengono i livelli. Quando aperta da My Home, delega i soli stati di navigazione al contenitore same-origin; niente guardia con doppio Indietro, nessuna modifica a dati o archivi. La radice non genera un livello fittizio; l’uscita autonoma segue la normale cronologia. Il contenitore con versione precedente continua a ricevere il messaggio di uscita esplicita, ma l’aggiornamento coordinato alla v145 è richiesto. Collaudo Android ancora aperto.

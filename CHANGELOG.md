@@ -1,4 +1,8 @@
 # Registro modifiche
+## 2026-12-16 — Navigazione ad albero (v201)
+- La Home è la radice della cronologia; selezionare una scheda principale riporta prima alla radice e sostituisce il ramo precedente. Dialoghi e collegamenti contestuali mantengono i livelli. Quando aperta da My Home, delega i soli stati di navigazione al contenitore same-origin; niente guardia con doppio Indietro, nessuna modifica a dati o archivi.
+- Sintassi e test mirati Node sui cambi di scheda e sul reset della radice superati; prova reale Android da confermare.
+
 ## 2026-12-15 — Scorciatoia crocchette nella Home (v200)
 - Il sacchetto rosso e blu accanto al nome del cane apre direttamente lo stesso link impostato in «Scorte di crocchette».
 

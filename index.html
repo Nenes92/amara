@@ -1949,7 +1949,18 @@ function fail(e){console.error(e);notify('Operazione non riuscita. Controlla lo 
 let eventBubble=null;
 let activeFoldModal=null,modalHistoryToken=null,modalReturnFocus=null,modalClosing=false;
 const modalHistory=new Map();
-let historyStep=0,exitTimer,returningFromPopover=false;
+let historyStep=0,historyInitialized=false,rootJump=null,returningFromPopover=false,standaloneExit=false;
+// Internal history is hosted in My Home when embedded; summary frames never touch real history.
+function createAppNavigationHistory(){
+ if(new URLSearchParams(location.search).get('myhome-summary')==='1'&&parent!==window){
+   let states=[null],position=0;
+   return {get state(){return states[position]},replaceState(s){states[position]=s},pushState(s){states.splice(++position,Infinity,s)},go(delta){const n=position+delta;if(n>=0&&n<states.length){position=n;queueMicrotask(()=>window.dispatchEvent(new PopStateEvent('popstate',{state:states[position]}))) }},back(){this.go(-1)},forward(){this.go(1)}};
+ }
+ try{const host=myHomeParent();const bridge=host?.myHomeBranchHistory?.connect(window);if(bridge)return bridge}catch{}
+ return history;
+}
+const navHistory=createAppNavigationHistory();
+
 let homeCarePreviewId='',viewSequence=0,activeViewId=0;
 const viewSession=String(Date.now())+'-'+Math.random();
 function viewSnapshot(){
@@ -1958,7 +1969,7 @@ function viewSnapshot(){
 function saveView(){
  if(!currentAccount||accountSetup||!$('#modal').hidden)return false;
  ensureHistory();
- history.replaceState({...history.state,amaraView:viewSnapshot()},'');
+ navHistory.replaceState({...navHistory.state,amaraView:viewSnapshot()},'');
  return true;
 }
 function pushView(){
@@ -1973,36 +1984,26 @@ function restoreView(view){
  window.scrollTo({top:view.scrollY,behavior:'instant'});
 }
 
-let myHomeExitUntil=0;
 const MY_HOME_URL='https://nenes92.github.io/my-home/';
 function myHomeParent(){
- try{
-  return window.parent!==window&&window.parent.location.origin===location.origin&&/^\/my-home(?:\/|$)/.test(window.parent.location.pathname)?window.parent:null;
- }catch{return null;}
+ try{return window.parent!==window&&window.parent.location.origin===location.origin&&/^\/my-home(?:\/|$)/.test(window.parent.location.pathname)?window.parent:null}catch{return null}
 }
 function returnToMyHome(){
- clearTimeout(exitTimer);myHomeExitUntil=0;
  const host=myHomeParent();
- if(host){host.postMessage({type:'myhome-exit-confirmed'},location.origin);return;}
+ if(host){host.postMessage({type:'myhome-exit-confirmed',steps:historyStep},location.origin);return}
+ if(historyStep>0){standaloneExit=true;navHistory.go(-historyStep);return}
  location.replace(MY_HOME_URL);
 }
-// Handle the header before the host's document-level link interception.
 window.addEventListener('click',event=>{
  if(!event.target.closest?.('.my-home-return'))return;
  event.preventDefault();event.stopPropagation();returnToMyHome();
 },true);
 function ensureHistory(){
- const atExit=history.state?.amaraExit===viewSession&&!history.state.amaraStep;
- if(historyStep&&!atExit)return;
- clearTimeout(exitTimer);
+ if(historyInitialized)return;
+ historyInitialized=true;
  history.scrollRestoration='manual';
- if(!atExit){
-  const root={...history.state,amaraExit:viewSession};
-  delete root.amaraStep;delete root.amaraView;delete root.amaraModal;
-  history.replaceState(root,'');
- }
- historyStep=1;
- history.pushState({amaraView:viewSnapshot(),amaraStep:historyStep},'');
+ historyStep=0;
+ navHistory.replaceState({amaraView:viewSnapshot(),amaraStep:0},'');
 }
 function releaseModalUrls(){
  const used=new Set();
@@ -2024,7 +2025,7 @@ function releaseModalUrls(){
 function pushHistory(state){
  ensureHistory();
  for(const [step] of modalHistory)if(step>historyStep)modalHistory.delete(step);
- history.pushState({...state,amaraStep:++historyStep},'');
+ navHistory.pushState({...state,amaraStep:++historyStep},'');
  releaseModalUrls();
 }
 function rememberModal(){
@@ -2054,7 +2055,7 @@ function modal(title,html,wide=false,panelScope='',replace=false){
  $('#dialogBody').innerHTML=html;
  setModalChrome(title,wide,panelScope);
  if(opening||!replace){
-  pushHistory({...history.state,amaraModal:true});
+  pushHistory({...navHistory.state,amaraModal:true});
   modalHistoryToken=historyStep;
  }else releaseModalUrls();
  $('#dialog').scrollTop=0;$('#closeModal').focus({preventScroll:true});
@@ -2068,7 +2069,7 @@ function hideModal(){
 function closeModal(){
  if($('#modal').hidden||modalClosing)return;
  modalClosing=true;
- history.back();
+ navHistory.back();
 }
 function restoreModal(frame){
  ({activeFoldModal,mediaViewer,mediaDraft,formPlanLink,mealExtraTarget,mealExtraSelection,modalReturnFocus}=frame);
@@ -2087,19 +2088,25 @@ function restoreModal(frame){
 }
 document.addEventListener('click',()=>{
  if(currentAccount&&!accountSetup){
-  myHomeExitUntil=0;clearTimeout(exitTimer);
   ensureHistory();
  }
 },true);
 window.addEventListener('popstate',()=>{
- const state=history.state;
+ const state=navHistory.state;
+ if(state?.amaraStep===0&&(rootJump||standaloneExit)){
+  const jump=rootJump;rootJump=null;historyStep=0;modalClosing=false;returningFromPopover=false;
+  if(!$('#modal').hidden)hideModal();else{closeEventBubble();if(activeEntry)closeEntryEditor(false,false)}
+  modalHistory.clear();releaseModalUrls();
+  if(standaloneExit){standaloneExit=false;location.replace(MY_HOME_URL);return}
+  restoreView(state.amaraView);go(jump.p,jump.options);return;
+ }
  if(returningFromPopover){returningFromPopover=false;return;}
  const goingBack=(state?.amaraStep??0)<historyStep;
  if(goingBack&&!modalClosing&&(activeEntry||eventBubble)){
   if(activeEntry)closeEntryEditor(false);
   else closeEventBubble(true);
   returningFromPopover=true;
-  history.forward();
+  navHistory.forward();
   return;
  }
  const wasOpen=!$('#modal').hidden;
@@ -2111,17 +2118,6 @@ window.addEventListener('popstate',()=>{
   hideModal();
  }
  modalClosing=false;
- if(state?.amaraExit===viewSession&&!state.amaraStep){
-  if(Date.now()<myHomeExitUntil){returnToMyHome();return;}
-  myHomeExitUntil=Date.now()+2500;
-  myHomeParent()?.postMessage({type:'myhome-exit-warning'},location.origin);
-  notify('Tocca di nuovo Indietro per tornare a My Home');
-  historyStep=1;history.pushState({amaraView:viewSnapshot(),amaraStep:historyStep},'');
-  clearTimeout(exitTimer);exitTimer=setTimeout(()=>{myHomeExitUntil=0},2500);
-  releaseModalUrls();
-  return;
- }
- clearTimeout(exitTimer);myHomeExitUntil=0;
  historyStep=state?.amaraStep??historyStep;
  restoreView(state?.amaraView);
  const frame=state?.amaraModal&&modalHistory.get(historyStep);
@@ -2146,7 +2142,10 @@ window.addEventListener('popstate',()=>{
  }
 });
 $('#closeModal').onclick=closeModal;$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))closeModal()});document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(eventBubble){e.preventDefault();closeEventBubble(true);return;}if(!$('#modal').hidden){closeModal();return;}const help=document.querySelector('.routine-footer details[open]');if(help){help.open=false;help.querySelector('summary').focus();}});
-function go(p,{careId='',historyView,metric}={}){
+function go(p,options={}){
+ const {careId='',historyView,metric,branch=false}=options;
+ if(rootJump||standaloneExit)return;
+ if((p==='home'||branch)&&historyStep>0){rootJump={p,options};navHistory.go(-historyStep);return;}
  const changed=page!==p||Boolean(careId||historyView||metric);
  const remember=changed&&(modalHistoryToken!==null||saveView());
  if(modalHistoryToken!==null){
@@ -2165,7 +2164,7 @@ function go(p,{careId='',historyView,metric}={}){
  if(metric)statsFilter.metric=metric;
  page=p;
  homeCarePreviewId=p==='home'?careId:'';
- if(remember)pushView();
+ if(remember&&!(p==='home'&&historyStep===0))pushView();
  render();
  const showDestination=()=>{
   if(page!==p||homeCarePreviewId!==(p==='home'?careId:''))return;
@@ -2178,7 +2177,7 @@ function go(p,{careId='',historyView,metric}={}){
   else window.scrollTo({top:0,behavior:'instant'});
  };
  showDestination();
- if(remember)saveView();
+ if(remember||p==='home')saveView();
 }
 function renderNav(){ $('#settingsTop').innerHTML=cuteEventArt('profile');$('#nav').innerHTML=tabs.map(([id,i,l])=>`<button data-nav="${id}" class="${page===id?'active':''}" ${page===id?'aria-current="page"':''}><span class="ni">${cuteEventArt(({home:'home',history:'book',care:'dose',stats:'chart',gallery:'memory',settings:'profile'})[id]||'walk')}</span>${l}</button>`).join('');}
 function avatar(){return `<div class="avatar">${profile.photo?`<img alt="Foto del cane" src="${objectURL(profile.photo)}">`:'🐕'}</div>`;}
@@ -5144,7 +5143,7 @@ async function action(e){const help=document.querySelector('.routine-footer deta
  }else if(d.filterKind==='gallery'){
  const remember=galleryFilter!==d.filterValue&&saveView();
  galleryFilter=d.filterValue;if(remember)pushView();render();document.querySelector('.filter-gallery [aria-pressed="true"]')?.focus({preventScroll:true});
- }else if(d.homeCare)go('home',{careId:d.homeCare});else if(d.homeHint)highlightHomeHint(b);else if(d.statPoint){if(e.detail>0)b.classList.add('graph-pointer-focus');showGraphMini(b);}else if(d.pickPhoto)document.getElementById(d.pickPhoto)?.click();else if(d.action==='shared-open')openSharedDraft();else if(d.action==='shared-discard')await discardSharedImport();else if(d.mealExtra)toggleMealExtra(d.mealExtra,b);else if(d.action==='save-meal-extras'){b.disabled=true;await saveMealExtras();}else if(d.careHistoryClear!==undefined){const filter=b.closest('.care-history-filter');filter.querySelectorAll('input:checked').forEach(input=>{input.checked=false;});updateCareHealthHistory(filter);}else if(d.historyCollapse){const details=b.closest('details');details.open=false;const summary=details.querySelector('summary');summary.focus();summary.scrollIntoView({block:'nearest'});}else if(d.statLink)go('stats',{metric:d.statLink});else if(d.expensePrice){const costEvent=events.find(e=>e.id===d.expensePrice);if(costEvent){editEvent(costEvent.type,costEvent);const price=$('#eventForm')?.elements.cost;const section=price?.closest('details');if(section)section.open=true;price?.focus();}}else if(d.statMetric){const fromMenu=b.closest('.stats-metric-menu');chooseStatMetric(d.statMetric,b.classList.contains('stat-tile'));if(fromMenu)document.querySelector('.stats-metric-menu summary')?.focus({preventScroll:true});}else if(d.homeFold)toggleHomePanel(d.homeFold,d.foldScope);else if(d.careTap)await quickCare(d.careTap);else if(d.action==='standard-walk'){b.disabled=true;try{await standardWalk();}finally{if(b.isConnected)b.disabled=false;}}else if(d.action==='boarding'){b.disabled=true;try{await toggleBoarding();}finally{if(b.isConnected)b.disabled=false;}}else if(d.action==='boarding-help')boardingInfo();else if(d.action==='boarding-history')boardingHistory();else if(d.boardingDelete){b.disabled=true;try{await deleteBoarding(d.boardingDelete);}finally{if(b.isConnected)b.disabled=false;}}else if(d.countEvent)await registerCounter(d.countEvent);else if(d.undoCounter){b.disabled=true;await undoCounter(d.undoCounter,d.undoMeal);}else if(d.nav)go(d.nav);else if(d.new)editEvent(d.new);else if(d.gallerySize)setGalleryColumns(Number(d.gallerySize));else if(d.mediaStep)stepMedia(Number(d.mediaStep));else if(d.view)viewMedia(d.view,Number(d.index),d.galleryMedia?'gallery':'event');else if(d.storyDetail)showStoryMetricBubble(b);else if(d.amaraGuide)showAmaraGuide(b);else if(d.eventBubbleClose)closeEventBubble(true);else if(d.eventDetail){closeEventBubble(true);showEvent(d.eventDetail);}else if(d.event){if(b.matches('article')||(activeFoldModal&&$('#dialogBody').contains(b)))showEventBubble(d.event,b);else showEvent(d.event);}else if(d.edit){const ev=events.find(x=>x.id===d.edit);if(ev)editEvent(ev.type,ev);}else if(d.delete){if(confirm('Eliminare questo evento e i suoi allegati?')){await req('events','delete',d.delete);await load();closeModal();render();notify('Evento eliminato.');}}else if(d.removeMedia!==undefined){mediaDraft.splice(Number(d.removeMedia),1);showDraft();}else if(d.careProgram){selectCareProgram(d.careProgram);}else if(d.plan){editPlan(plans.find(x=>x.id===d.plan));}else if(d.togglePlan){const p=plans.find(x=>x.id===d.togglePlan);if(p){await req('plans','put',{...p,active:!p.active});await load();render();}}else if(d.deletePlan){if(confirm('Eliminare il programma? Le somministrazioni già registrate rimarranno nello storico.')){await req('plans','delete',d.deletePlan);await load();closeModal();render();}}else if(d.dose)registerDose(d.dose,d.slot);else if(d.download){const m=events.find(x=>x.id===d.download)?.media?.[Number(d.index)];if(m)download(m.blob,m.name||'allegato');}else if(d.range){const inDialog=b.closest('#dialogBody'),remember=statsFilter.range!==d.range&&saveView();statsFilter.range=d.range;if(remember)pushView();render();(inDialog||$('#main')).querySelector('[data-range="'+d.range+'"]')?.focus({preventScroll:true});}else if(d.action==='buy-kibble')startKibblePurchase();else if(d.action==='edit-kibble-shop')editKibbleShopLink();else if(d.foodFilter&&Object.hasOwn(foodFilters,d.foodFilter)){foodFilter=d.foodFilter;updateFoodPreview();}else if(d.action==='meal-history'){const type=['meal','snack'].includes(foodFilter)?foodFilter:'meal';go('history',{historyView:{q:'',type,subtype:foodFilter===type?'':foodFilter,from:statsFilter.from,to:statsFilter.to,routineDay:true}});}else if(d.action==='kibble-history'||d.action==='purchase-history'){go('history',{historyView:{...defaultHistoryFilter(),type:'purchase',kibble:d.action==='kibble-history'}});}else if(d.action==='favorites')favoriteEditor();else if(d.action==='reset-favorites')await saveFavorites(defaultShortcuts,['walk','poop','pee','snack','meal']);else if(d.action==='history-add')addHistoryEvent();else if(d.action==='choose')choose();else if(d.action==='close')closeModal();else if(d.action==='new-plan')editPlan();else if(d.action==='edit-profile')editProfile();else if(d.action==='share-app')shareAppDialog();else if(d.action==='share-app-native')await shareAppNative();else if(d.action==='copy-app-invite')await copyAppText(appInvite+'\n\n'+publicAppURL);else if(d.action==='copy-app-link')await copyAppText(publicAppURL);else if(d.action==='install-app')await installApp();else if(d.action==='account-password')changeAccountPassword();else if(d.action==='account-logout')logoutAccount();else if(d.action==='account-delete')await deleteAccount();else if(d.action==='reset-history'){const remember=saveView(),previous=JSON.stringify(historyFilter);historyFilter=defaultHistoryFilter();if(remember&&previous!==JSON.stringify(historyFilter))pushView();render();}else if(d.action==='protect-storage'){await protectStorage(true);notify(storageProtectionLabel());}else if(d.action==='auto-backup-select')await selectAutoBackup();else if(d.action==='auto-backup-now')await writeAutoBackup(true,true);else if(d.action==='auto-backup-off')await stopAutoBackup();else if(d.action==='optimize-existing-photos')await optimizeExistingDiaryPhotos();else if(d.action==='export')backup();else if(d.action==='import')$('#importFile')?.click();else if(d.action==='csv')csv();}catch(err){fail(err);}}
+ }else if(d.homeCare)go('home',{careId:d.homeCare});else if(d.homeHint)highlightHomeHint(b);else if(d.statPoint){if(e.detail>0)b.classList.add('graph-pointer-focus');showGraphMini(b);}else if(d.pickPhoto)document.getElementById(d.pickPhoto)?.click();else if(d.action==='shared-open')openSharedDraft();else if(d.action==='shared-discard')await discardSharedImport();else if(d.mealExtra)toggleMealExtra(d.mealExtra,b);else if(d.action==='save-meal-extras'){b.disabled=true;await saveMealExtras();}else if(d.careHistoryClear!==undefined){const filter=b.closest('.care-history-filter');filter.querySelectorAll('input:checked').forEach(input=>{input.checked=false;});updateCareHealthHistory(filter);}else if(d.historyCollapse){const details=b.closest('details');details.open=false;const summary=details.querySelector('summary');summary.focus();summary.scrollIntoView({block:'nearest'});}else if(d.statLink)go('stats',{metric:d.statLink});else if(d.expensePrice){const costEvent=events.find(e=>e.id===d.expensePrice);if(costEvent){editEvent(costEvent.type,costEvent);const price=$('#eventForm')?.elements.cost;const section=price?.closest('details');if(section)section.open=true;price?.focus();}}else if(d.statMetric){const fromMenu=b.closest('.stats-metric-menu');chooseStatMetric(d.statMetric,b.classList.contains('stat-tile'));if(fromMenu)document.querySelector('.stats-metric-menu summary')?.focus({preventScroll:true});}else if(d.homeFold)toggleHomePanel(d.homeFold,d.foldScope);else if(d.careTap)await quickCare(d.careTap);else if(d.action==='standard-walk'){b.disabled=true;try{await standardWalk();}finally{if(b.isConnected)b.disabled=false;}}else if(d.action==='boarding'){b.disabled=true;try{await toggleBoarding();}finally{if(b.isConnected)b.disabled=false;}}else if(d.action==='boarding-help')boardingInfo();else if(d.action==='boarding-history')boardingHistory();else if(d.boardingDelete){b.disabled=true;try{await deleteBoarding(d.boardingDelete);}finally{if(b.isConnected)b.disabled=false;}}else if(d.countEvent)await registerCounter(d.countEvent);else if(d.undoCounter){b.disabled=true;await undoCounter(d.undoCounter,d.undoMeal);}else if(d.nav)go(d.nav,{branch:true});else if(d.new)editEvent(d.new);else if(d.gallerySize)setGalleryColumns(Number(d.gallerySize));else if(d.mediaStep)stepMedia(Number(d.mediaStep));else if(d.view)viewMedia(d.view,Number(d.index),d.galleryMedia?'gallery':'event');else if(d.storyDetail)showStoryMetricBubble(b);else if(d.amaraGuide)showAmaraGuide(b);else if(d.eventBubbleClose)closeEventBubble(true);else if(d.eventDetail){closeEventBubble(true);showEvent(d.eventDetail);}else if(d.event){if(b.matches('article')||(activeFoldModal&&$('#dialogBody').contains(b)))showEventBubble(d.event,b);else showEvent(d.event);}else if(d.edit){const ev=events.find(x=>x.id===d.edit);if(ev)editEvent(ev.type,ev);}else if(d.delete){if(confirm('Eliminare questo evento e i suoi allegati?')){await req('events','delete',d.delete);await load();closeModal();render();notify('Evento eliminato.');}}else if(d.removeMedia!==undefined){mediaDraft.splice(Number(d.removeMedia),1);showDraft();}else if(d.careProgram){selectCareProgram(d.careProgram);}else if(d.plan){editPlan(plans.find(x=>x.id===d.plan));}else if(d.togglePlan){const p=plans.find(x=>x.id===d.togglePlan);if(p){await req('plans','put',{...p,active:!p.active});await load();render();}}else if(d.deletePlan){if(confirm('Eliminare il programma? Le somministrazioni già registrate rimarranno nello storico.')){await req('plans','delete',d.deletePlan);await load();closeModal();render();}}else if(d.dose)registerDose(d.dose,d.slot);else if(d.download){const m=events.find(x=>x.id===d.download)?.media?.[Number(d.index)];if(m)download(m.blob,m.name||'allegato');}else if(d.range){const inDialog=b.closest('#dialogBody'),remember=statsFilter.range!==d.range&&saveView();statsFilter.range=d.range;if(remember)pushView();render();(inDialog||$('#main')).querySelector('[data-range="'+d.range+'"]')?.focus({preventScroll:true});}else if(d.action==='buy-kibble')startKibblePurchase();else if(d.action==='edit-kibble-shop')editKibbleShopLink();else if(d.foodFilter&&Object.hasOwn(foodFilters,d.foodFilter)){foodFilter=d.foodFilter;updateFoodPreview();}else if(d.action==='meal-history'){const type=['meal','snack'].includes(foodFilter)?foodFilter:'meal';go('history',{historyView:{q:'',type,subtype:foodFilter===type?'':foodFilter,from:statsFilter.from,to:statsFilter.to,routineDay:true}});}else if(d.action==='kibble-history'||d.action==='purchase-history'){go('history',{historyView:{...defaultHistoryFilter(),type:'purchase',kibble:d.action==='kibble-history'}});}else if(d.action==='favorites')favoriteEditor();else if(d.action==='reset-favorites')await saveFavorites(defaultShortcuts,['walk','poop','pee','snack','meal']);else if(d.action==='history-add')addHistoryEvent();else if(d.action==='choose')choose();else if(d.action==='close')closeModal();else if(d.action==='new-plan')editPlan();else if(d.action==='edit-profile')editProfile();else if(d.action==='share-app')shareAppDialog();else if(d.action==='share-app-native')await shareAppNative();else if(d.action==='copy-app-invite')await copyAppText(appInvite+'\n\n'+publicAppURL);else if(d.action==='copy-app-link')await copyAppText(publicAppURL);else if(d.action==='install-app')await installApp();else if(d.action==='account-password')changeAccountPassword();else if(d.action==='account-logout')logoutAccount();else if(d.action==='account-delete')await deleteAccount();else if(d.action==='reset-history'){const remember=saveView(),previous=JSON.stringify(historyFilter);historyFilter=defaultHistoryFilter();if(remember&&previous!==JSON.stringify(historyFilter))pushView();render();}else if(d.action==='protect-storage'){await protectStorage(true);notify(storageProtectionLabel());}else if(d.action==='auto-backup-select')await selectAutoBackup();else if(d.action==='auto-backup-now')await writeAutoBackup(true,true);else if(d.action==='auto-backup-off')await stopAutoBackup();else if(d.action==='optimize-existing-photos')await optimizeExistingDiaryPhotos();else if(d.action==='export')backup();else if(d.action==='import')$('#importFile')?.click();else if(d.action==='csv')csv();}catch(err){fail(err);}}
 
 const LEGACY_DB='amara-life-diary-v1',ACCOUNT_DB='amara-local-accounts-v1',SESSION_KEY='amara-local-session-v1';
 let accountDB,currentAccount=null,accountSetup=false,legacyAvailable=false;

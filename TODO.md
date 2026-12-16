@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] v201 / My Home v145: verificare Home → sezione → dettaglio → Home (freccia e tasto Indietro) → altra sezione → Home → uscita, in PWA autonoma e da My Home. Test Node mirati superati; dispositivo reale ancora da verificare.
 - [ ] Link crocchette v200: provare su Android la scorciatoia Home e il pulsante in «Scorte di crocchette», con indirizzo vuoto e dopo la modifica e il riavvio, anche da My Home.
 - [ ] Verificare indicatore peso backup, compressione video esistenti e scelta in caso di errore per nuovi video.
 - [ ] Controllare su telefono le sei tinte e la distinzione tra voci con e senza etichetta in «Tutti gli eventi», nei due temi, e l’aggiornamento della PWA a v173.
