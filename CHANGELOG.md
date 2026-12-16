@@ -1,4 +1,9 @@
 # Registro modifiche
+## 2026-12-16 — Programmi più leggibili, scorciatoie al bordo (v205)
+- Acquisto e Gioco ancorati al margine destro dell'intera sezione, indipendenti dalla larghezza della zampa; conservati simboli e azioni.
+- Programma: righe illustrate compatte con altezza naturale, nome/dose insieme, inizio e frequenza in evidenza, fine e note affiancate; aperture richiudibili senza coprire i comandi. Calendario diretto conservato, frequenze rapide più chiare e opzione 12 ore. Eliminazione con icona accessibile e conferma invariata.
+- Test Node e sintassi verificati; collaudo visivo Android aperto.
+
 ## 2026-12-16 — Programmi e calendario a meno tocchi (v204)
 - Nome e dose del programma riuniti in una tessera; frequenza riunita in una sola tessera con scelte rapide e intervallo personalizzabile. Campi e logica di salvataggio conservati.
 - Calendario condiviso: selezione immediata del giorno e dell’ora (quando prevista), mese e anno navigabili, possibilità di annullare o svuotare le date facoltative. Rimosso il passaggio intermedio della data negli eventi.

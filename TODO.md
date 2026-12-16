@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] v205: controllare in Android che Acquisto e Gioco siano sul bordo destro, che il programma non abbia spazi vuoti/sovrapposizioni e che frequenza, calendario, note, pulsanti e tema chiaro/scuro funzionino. Test Node e sintassi superati; browser reale non disponibile nel collaudo.
 - [ ] v204: provare nome/dose insieme, frequenze rapide e personalizzate (inclusi pasti), calendario con ora nei programmi e negli eventi, date facoltative e profilo, e scorciatoie a destra. Collaudo visivo Android aperto.
 - [ ] v203: provare animazioni 2,6 s, due icone isolate sul bordo destro, tessere compatte, apertura e salvataggio dei valori, selezione frequenza e orari pasti, e i due temi. Test Node mirati superati; collaudo visivo Android aperto.
 - [ ] v202: verificare su Android il feedback delle categorie, salvataggi rapidi, Giro completo, prima dose, movimento ridotto, preferiti 4+3 e scorciatoie in alto; controllare moduli e scelta delle cadenze nei due temi e aggiornamento della PWA. Test Node mirati superati; browser reale non disponibile nel collaudo.

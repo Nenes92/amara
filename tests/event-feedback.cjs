@@ -71,6 +71,16 @@ class Element {
  assert.doesNotMatch(plan,/editor-hero|editor-section/);
  assert.match(plan,/class="plan-group plan-product[^>]*>[\s\S]*?name="name"[\s\S]*?name="dose"[\s\S]*?<\/details>/);
  assert.match(plan,/class="plan-group plan-repeat[^>]*>[\s\S]*?data-plan-unit[\s\S]*?name="intervalAmount"[\s\S]*?name="intervalUnit"[\s\S]*?<\/details>/);
+ // Program rows have intrinsic heights, and quick actions use the full-width section as anchor.
+ assert.match(html,/class="home-routine-counters"><div class="daily-counters [\s\S]*?<\/button><\/div>\$\{homeInstantShortcuts\(\)\}<\/div>/);
+ assert.match(html,/\.home-routine-counters:has\(>\.paw-menu\)>\.home-instant-shortcuts\{[^}]*right:0/);
+ assert.doesNotMatch(html,/\.daily-counters\.paw-menu \.home-instant-shortcuts\{[^}]*right:/);
+ assert.match(html,/#planForm \.plan-tiles \.entry-visual-tile>\.entry-field-trigger\{[^}]*height:auto/);
+ assert.match(html,/#planForm \.plan-group:not\(\[open\]\)>:not\(summary\)\{display:none!important\}/);
+ assert.match(plan,/data-plan-amount="\$\{n\}"/);
+ assert.match(plan,/amountInput\.value=button\.dataset\.planAmount/);
+ assert.match(plan,/\['hours',12,'Ogni 12 ore'\]/);
+ assert.match(plan,/aria-label="Elimina programma"/);
  vm.runInContext(range('function planCadenceText(','function editPlan(')+range('const entryMonthNames=','function createEntryCalendar('),context);
  assert.equal(run("planCadenceText(1,'months')"),'1 mese');
  assert.equal(run("planCadenceText(2,'months')"),'2 mesi');

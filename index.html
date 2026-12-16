@@ -1617,14 +1617,15 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.event-save-art,.event-save-celebration::before,.event-save-art::before,.event-save-art::after{animation:none}.event-save-art::before,.event-save-art::after{display:none}}
 /* Detached icon-only shortcut trail at the right edge, outside the paw pads. */
 .home-instant-shortcuts{display:flex;align-items:center;justify-content:flex-end;gap:7px;grid-column:1/-1}
-.daily-counters.paw-menu .home-instant-shortcuts{position:absolute;top:0;right:-12px;width:48px;height:auto;flex-direction:column;justify-content:flex-start;gap:4px;z-index:2}
+.home-routine-counters{position:relative}
+.home-routine-counters:has(>.paw-menu)>.home-instant-shortcuts{position:absolute;top:0;right:0;width:44px;height:auto;flex-direction:column;align-items:flex-end;justify-content:flex-start;gap:5px;z-index:2}
 .home-instant-shortcuts button{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);border-radius:16px;background:color-mix(in srgb,var(--soft) 23%,transparent);color:var(--ink);padding:4px;line-height:1}
 .home-instant-shortcuts button svg{width:30px;height:30px;filter:drop-shadow(0 2px 3px #0002)}
 .home-instant-shortcuts button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--soft) 65%,transparent);border-color:var(--accent)}
 .home-instant-shortcuts button:active svg{transform:scale(.91)}
-.daily-counters.paw-menu .home-instant-shortcuts button:first-child{align-self:flex-end;rotate:4deg}
-.daily-counters.paw-menu .home-instant-shortcuts button:last-child{align-self:flex-end;rotate:-5deg}
-@media(max-width:350px){.daily-counters.paw-menu .home-instant-shortcuts{right:-11px;width:44px;gap:2px}.home-instant-shortcuts button svg{width:27px;height:27px}}
+.home-instant-shortcuts button:first-child svg{rotate:4deg}
+.home-instant-shortcuts button:last-child svg{rotate:-5deg}
+@media(max-width:350px){.home-instant-shortcuts button svg{width:27px;height:27px}}
 /* At most four shortcuts per row, centered inside the care halo. */
 .favorite-care-halo button{flex-basis:calc((100% - 15px)/4)}
 .favorite-other button{flex-basis:calc((100% - 15px)/4)}
@@ -1689,32 +1690,44 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 .entry-choice-fold[open] .entry-field-plus{rotate:45deg}
 .entry-choice-fold .entry-choice-grid{padding:3px 0}
 .entry-choice-fold .entry-choice-grid .entry-choice{min-height:53px}
-#planForm .plan-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch;margin:4px 0}
-#planForm .plan-tiles>.entry-visual-tile{grid-column:auto}
-#planForm .plan-tiles>.entry-visual-tile:has(>.entry-field-trigger[aria-expanded=true]),#planForm .plan-tiles>.entry-visual-tile:has(.entry-choice-fold[open]){grid-column:1/-1}
-#planForm .plan-tiles>.check,#planForm .plan-tiles>.meal-schedule-fields{grid-column:1/-1}
-#planForm .plan-tiles>.editor-help{grid-column:span 2;align-self:stretch;display:flex;flex-direction:column;justify-content:center;margin:0;padding:9px}
-#planForm .plan-tiles>.editor-help[open]{grid-column:1/-1}
-#planForm .plan-tiles>.editor-help summary svg{width:26px;height:26px;flex:none}
-#planForm .plan-tiles>.editor-help summary{gap:7px;font-size:11px}
-#planForm .plan-tiles>.editor-help summary span{flex:1}
-#planForm .meal-schedule-fields{margin:0;padding:7px;border-radius:16px}
-#planForm .meal-schedule-times{gap:6px}
-#planForm .meal-schedule-fields>p{margin:4px 0 0;font-size:11px}
-#planForm .form-actions{margin-top:9px}
-#planForm .plan-tiles>.plan-product{grid-column:span 2}
-#planForm .plan-tiles>.plan-group[open]{grid-column:1/-1}
-#planForm .plan-group{min-width:0;margin:0}
+/* Program editor: summaries stay compact; expanded fields stay in normal flow. */
+#planForm .plan-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:start;margin:4px 0}
+#planForm .plan-tiles>*{min-width:0;grid-column:1/-1;align-self:start;margin:0}
+#planForm .plan-tiles>.entry-visual-tile{grid-column:1/-1;align-self:start}
+#planForm .plan-tiles>.entry-visual-tile:is([data-entry-field="end"],[data-entry-field="notes"]):not(:has(>.entry-field-trigger[aria-expanded=true])){grid-column:auto}
+#planForm .plan-tiles>.entry-visual-tile:has(>.entry-field-trigger[aria-expanded=true]),#planForm .plan-tiles>.plan-group[open]{grid-column:1/-1}
+#planForm .plan-group:not([open])>:not(summary){display:none!important}
 #planForm .plan-group summary{list-style:none}
 #planForm .plan-group summary::-webkit-details-marker{display:none}
-#planForm .plan-product:not([open])>summary{flex-direction:row;align-items:center;text-align:left;gap:9px;padding:9px;min-height:82px}
-#planForm .plan-product>summary .entry-field-copy{min-width:0;width:auto;flex:1}
-#planForm .plan-product>summary .entry-field-copy strong{font-size:13px;color:var(--ink);overflow-wrap:anywhere}
-#planForm .plan-product>summary .entry-field-value{font-size:12px;font-weight:500;color:var(--muted)}
-#planForm .plan-group[open]>summary{height:auto;min-height:48px;flex-direction:row;text-align:left;align-items:center;padding:7px 10px;gap:9px}
-#planForm .plan-group[open]>summary .entry-field-copy{flex:1;width:auto}
-#planForm .plan-group[open]>summary .entry-field-plus{rotate:45deg}
-.plan-direct-fields{display:grid;gap:8px;margin:6px 0;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+#planForm .plan-tiles>.plan-product{--tile-tint:#8cad88}
+#planForm .plan-tiles>.plan-repeat{--tile-tint:#bd9dcb}
+#planForm .plan-tiles .entry-visual-tile>.entry-field-trigger{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;min-height:58px;height:auto;width:100%;padding:7px 10px;text-align:left;border-radius:17px 20px 17px 15px}
+#planForm .plan-tiles .entry-visual-tile>.entry-field-trigger .entry-field-icon{width:37px;height:37px;position:relative}
+#planForm .plan-tiles .entry-visual-tile>.entry-field-trigger .entry-field-icon svg{width:31px;height:31px}
+#planForm .plan-tiles .entry-visual-tile>.entry-field-trigger .entry-field-copy{min-width:0;width:auto;flex:1}
+#planForm .plan-tiles .entry-visual-tile>.entry-field-trigger .entry-field-copy strong{font-size:11px;font-weight:600;color:var(--muted);line-height:1.2}
+#planForm .plan-tiles .entry-visual-tile>.entry-field-trigger .entry-field-value{font-size:13px;font-weight:700;color:var(--ink);line-height:1.25;margin-top:3px}
+#planForm .plan-tiles .plan-product>summary .entry-field-copy strong{font-size:15px;font-weight:750;color:var(--ink);overflow-wrap:anywhere}
+#planForm .plan-tiles .plan-product>summary .entry-field-value{font-size:12px;font-weight:500;color:var(--muted)}
+#planForm .plan-tiles .entry-visual-tile>.entry-field-trigger .entry-field-plus{position:static;flex:none;width:12px;font-size:0;opacity:.65;transform:none;rotate:none}
+#planForm .plan-tiles .entry-field-plus::before{content:"›";display:block;font:600 24px/1 system-ui;text-align:center}
+#planForm .plan-tiles .plan-group[open]>summary .entry-field-plus::before,#planForm .plan-tiles [aria-expanded=true]>.entry-field-plus::before{transform:rotate(90deg)}
+#planForm .plan-repeat .entry-field-icon::after{content:"↻";position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;font:700 15px/1 system-ui;background:var(--paper);color:var(--accent);border:1px solid var(--line)}
+#planForm .plan-tiles>.entry-visual-tile:is([data-entry-field="end"],[data-entry-field="notes"]):not(:has(>.entry-field-trigger[aria-expanded=true]))>.entry-field-trigger{gap:6px;padding:7px;min-height:60px}
+#planForm .plan-tiles>.entry-visual-tile:is([data-entry-field="end"],[data-entry-field="notes"]):not(:has(>.entry-field-trigger[aria-expanded=true])) .entry-field-icon{width:30px;height:30px}
+#planForm .plan-tiles>.entry-visual-tile:is([data-entry-field="end"],[data-entry-field="notes"]):not(:has(>.entry-field-trigger[aria-expanded=true])) .entry-field-icon svg{width:25px;height:25px}
+#planForm .plan-tiles>.entry-visual-tile:is([data-entry-field="end"],[data-entry-field="notes"]):not(:has(>.entry-field-trigger[aria-expanded=true])) .entry-field-value{font-size:11px}
+#planForm .entry-edit-bubble.entry-bubble-closing{display:none}
+#planForm .plan-tiles>.check{padding:5px 3px;font-size:12px}
+#planForm .plan-tiles>.editor-help{padding:5px 9px;border-radius:12px}
+#planForm .plan-tiles>.editor-help summary svg{width:22px;height:22px;flex:none}
+#planForm .plan-tiles>.editor-help summary{gap:7px;font-size:11px}
+#planForm .plan-tiles>.editor-help summary span{flex:1}
+#planForm .meal-schedule-fields{margin:0;padding:9px;border-radius:16px}
+#planForm .meal-schedule-times{gap:6px}
+#planForm .meal-schedule-fields>p{margin:4px 0 0;font-size:11px}
+#planForm .form-actions{margin-top:10px}
+.plan-direct-fields{display:grid;gap:8px;margin:6px 0 0;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
 .plan-direct-fields label{min-width:0}
 .plan-direct-fields input,.plan-direct-fields select{width:100%;min-width:0;font-size:16px}
 .plan-cadence-inputs{display:flex;gap:8px;align-items:end}
@@ -1722,9 +1735,8 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 .plan-cadence-inputs>label:first-child{flex:0 0 32%}
 .plan-cadence-inputs>label[hidden]{display:none}
 .plan-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.plan-presets .entry-choice{font-size:12px;min-height:40px;padding:5px;line-height:1.15}
+.plan-presets .entry-choice{font-size:12px;min-height:43px;padding:5px;line-height:1.2}
 .plan-group-done{justify-self:end}
-#planForm .plan-tiles>.editor-help{grid-column:1/-1}
 .entry-field[data-calendar-entry]:has(>.entry-field-trigger[aria-expanded=true]){grid-column:1/-1}
 .entry-calendar-bubble{width:100%}
 .entry-edit-bubble input[hidden]{display:none!important}
@@ -1760,9 +1772,10 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 .editor-help summary::-webkit-details-marker{display:none}
 .editor-help summary::after{content:"+";margin-left:auto}.editor-help[open] summary::after{content:"−"}
 .editor-help p{font-size:12px;line-height:1.5;margin:8px 0 0}
-#planForm .form-actions{justify-content:space-between;align-items:center}
-#planForm .form-actions .btn[type=submit]{flex:1;min-width:0}
-#planForm .form-actions .btn.danger{background:transparent;border:1px solid color-mix(in srgb,#c57f79 62%,var(--line));color:var(--ink)}
+#planForm .form-actions{justify-content:space-between;align-items:stretch;flex-wrap:nowrap}
+#planForm .form-actions .btn[type=submit]{flex:1;min-width:0;min-height:44px;border-radius:15px}
+#planForm .form-actions .btn.danger{flex:none;width:46px;min-height:44px;padding:5px;background:transparent;border:1px solid color-mix(in srgb,#c57f79 62%,var(--line));color:var(--ink);border-radius:14px}
+#planForm .form-actions .btn.danger svg{width:25px;height:25px;display:block;margin:auto}
 .dialog:has(.event-entry) .entry-guide{justify-content:center;margin:0 0 7px;padding:3px 0;border:0;background:none;gap:6px}
 .dialog:has(.event-entry) .entry-guide>span{width:42px;height:42px;transform:rotate(-5deg);background:color-mix(in srgb,var(--editor-tint,var(--accent)) 14%,var(--paper))}
 .dialog:has(.event-entry) .entry-guide>span svg{width:35px;height:35px}
@@ -3620,7 +3633,7 @@ function homeFollowup(up,today=dayKey()){
   ${cuteEventArt('calendar')}<span>${esc(eventTitle(event))} · ${timing}</span><span class="home-followup-arrow" aria-hidden="true">›</span>
  </button>`;
 }
-function renderHome(){const t=events.filter(e=>statisticsDay(e)===careDayKey()),m=metrics(t),yesterdayPoops=yesterdayPoopCount(events),due=dueToday(),up=reminders(),active=due.filter(s=>s.started||s.p.id===homeCarePreviewId),selected=favoriteCounters();return `<section class="hero" data-sky="${homeSky()}"><div><div class="eyebrow">${esc(profile.greeting??"La mia compagna di avventure")}</div><div class="hero-title"><h1>${esc(profile.name||'Il mio cane')}</h1><a class="hero-kibble-link" href="${esc(kibbleShopHref())}" target="_blank" rel="noopener noreferrer" aria-label="Compra crocchette" title="Compra crocchette">${cuteEventArt('kibblebag')}</a></div><p>${esc(dateText(careDayStart()))}</p></div><button style="padding:0;border-radius:50%" data-nav="settings" aria-label="Profilo">${avatar()}</button>${boardingButton()}${homeCompanion(m,due,up)}</section>${homeProgress(m,due)}<section class="section home-routine"><div class="section-head"><h2 class="home-color-heading palette-home"><span aria-hidden="true">🐾</span> Oggi, in breve</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Personalizza contatori">Personalizza</button><button class="btn outline small" data-nav="stats">Statistiche</button></div></div><div class="daily-counters ${selected.length===5?'paw-menu':''}" style="--daily-count:${Math.max(1,selected.length)}">${selected.map((k,i)=>quickMetric(k,C[k].icon,m[counterKeys[k]],counterLabels[k],yesterdayPoops,m.probablePoops,selected.length===5?homePawBounds[i]:null)).join('')}${selected.length===5?pawPrint('home',pawCounterTypes,selected.map(k=>dailyRoutineState(k,m[counterKeys[k]],yesterdayPoops))):''}<button type="button" class="standard-walk" data-action="standard-walk" aria-label="Giro completo: una passeggiata, una cacca normale, una pipì e un pasto" title="Passeggiata, cacca, pipì e pasto">${cuteEventArt('walk')}<small>Giro<br>completo</small><span aria-hidden="true">✓</span></button>${homeInstantShortcuts()}</div>${routineTapGuide(selected)}</section>${homeCarePanel(active)}${homeFollowup(up)}<section class="section"><div class="section-head"><h2 class="home-color-heading palette-stats"><span aria-hidden="true">⭐</span> Registra dai preferiti</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Modifica preferiti">Modifica</button><button class="btn outline small" data-action="choose">Tutti gli eventi</button>${amaraGuideButton('favorites')}</div></div><div class="quick home-favorites">${favoriteIconGroups()}</div>${favorites().length?'':'<p class="muted">Aggiungi i tipi di evento che registri più spesso con Modifica.</p>'}</section>${homeRecentEvents()}`;}
+function renderHome(){const t=events.filter(e=>statisticsDay(e)===careDayKey()),m=metrics(t),yesterdayPoops=yesterdayPoopCount(events),due=dueToday(),up=reminders(),active=due.filter(s=>s.started||s.p.id===homeCarePreviewId),selected=favoriteCounters();return `<section class="hero" data-sky="${homeSky()}"><div><div class="eyebrow">${esc(profile.greeting??"La mia compagna di avventure")}</div><div class="hero-title"><h1>${esc(profile.name||'Il mio cane')}</h1><a class="hero-kibble-link" href="${esc(kibbleShopHref())}" target="_blank" rel="noopener noreferrer" aria-label="Compra crocchette" title="Compra crocchette">${cuteEventArt('kibblebag')}</a></div><p>${esc(dateText(careDayStart()))}</p></div><button style="padding:0;border-radius:50%" data-nav="settings" aria-label="Profilo">${avatar()}</button>${boardingButton()}${homeCompanion(m,due,up)}</section>${homeProgress(m,due)}<section class="section home-routine"><div class="section-head"><h2 class="home-color-heading palette-home"><span aria-hidden="true">🐾</span> Oggi, in breve</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Personalizza contatori">Personalizza</button><button class="btn outline small" data-nav="stats">Statistiche</button></div></div><div class="home-routine-counters"><div class="daily-counters ${selected.length===5?'paw-menu':''}" style="--daily-count:${Math.max(1,selected.length)}">${selected.map((k,i)=>quickMetric(k,C[k].icon,m[counterKeys[k]],counterLabels[k],yesterdayPoops,m.probablePoops,selected.length===5?homePawBounds[i]:null)).join('')}${selected.length===5?pawPrint('home',pawCounterTypes,selected.map(k=>dailyRoutineState(k,m[counterKeys[k]],yesterdayPoops))):''}<button type="button" class="standard-walk" data-action="standard-walk" aria-label="Giro completo: una passeggiata, una cacca normale, una pipì e un pasto" title="Passeggiata, cacca, pipì e pasto">${cuteEventArt('walk')}<small>Giro<br>completo</small><span aria-hidden="true">✓</span></button></div>${homeInstantShortcuts()}</div>${routineTapGuide(selected)}</section>${homeCarePanel(active)}${homeFollowup(up)}<section class="section"><div class="section-head"><h2 class="home-color-heading palette-stats"><span aria-hidden="true">⭐</span> Registra dai preferiti</h2><div class="section-actions"><button class="btn outline small" data-action="favorites" aria-label="Modifica preferiti">Modifica</button><button class="btn outline small" data-action="choose">Tutti gli eventi</button>${amaraGuideButton('favorites')}</div></div><div class="quick home-favorites">${favoriteIconGroups()}</div>${favorites().length?'':'<p class="muted">Aggiungi i tipi di evento che registri più spesso con Modifica.</p>'}</section>${homeRecentEvents()}`;}
 function inRange(e,f,t){const k=dayKey(new Date(e.at));return (!f||k>=f)&&(!t||k<=t);}
 function statisticsDay(e){const at=Date.parse(e.at);if(!Number.isFinite(at))return '';return (['walk','poop','pee','snack','meal'].includes(e.type)||isDoseEvent(e))?careDayKey(at):dayKey(new Date(at));}
 function statsInRange(e,f,t){const k=statisticsDay(e);return !!k&&(!f||k>=f)&&(!t||k<=t);}
@@ -4836,7 +4849,7 @@ function refreshEntry({control,trigger,answers,value,compact,choiceSummary,choic
   }
   return;
  }
- value.textContent=compact?compactEntryValue(control):entryValue(control);
+ value.textContent=(compact?compactEntryValue(control):entryValue(control))||(control.form?.id==='planForm'?({end:'Senza fine',notes:'Aggiungi'}[control.name]||''):'');
  if(compact)trigger.setAttribute('aria-label',label+(control.value?': '+entryValue(control):''));
  updateSlidingLabels(trigger);
  trigger.disabled=control.disabled;
@@ -5311,7 +5324,7 @@ function editPlan(p=null){
   const unit=q?.unit||'hours',amount=q?.amount||24,times=validMealTimes(p?.mealTimes)||DEFAULT_MEAL_TIMES;
   modal(p?'Modifica programma':'Nuovo programma di cura',`<form id="planForm">
   <div class="fields plan-tiles">
-    <details class="plan-group plan-product entry-visual-tile">
+    <details class="plan-group plan-product entry-visual-tile" name="planEditorGroup" ${p?'':'open'}>
       <summary class="entry-field-trigger"><span class="entry-field-icon" id="planProductIcon" aria-hidden="true">${p?.name?careIcon(p.name):cuteEventArt('dose')}</span><span class="entry-field-copy"><strong id="planProductName">${esc(p?.name||'Cura / prodotto')}</strong><small class="entry-field-value" id="planProductDose">${esc(p?.dose||'Dose')}</small></span><span class="entry-field-plus" aria-hidden="true">+</span></summary>
       <div class="plan-direct-fields" data-direct-fields>
         <label>Nome della cura / prodotto<input name="name" required placeholder="Es. Antiparassitario" value="${esc(p?.name||'')}"></label>
@@ -5320,10 +5333,10 @@ function editPlan(p=null){
     </details>
     <label class="full">Prima somministrazione<input type="datetime-local" name="start" required value="${esc(p?.start||localDT())}"></label>
     ${!p?`<label class="check full"><input type="checkbox" name="alreadyDone"> Ho già effettuato la somministrazione nella data indicata</label>`:''}
-    <details class="plan-group plan-repeat entry-visual-tile">
-      <summary class="entry-field-trigger"><span class="entry-field-icon" aria-hidden="true">${cuteEventArt('calendar')}</span><span class="entry-field-copy"><strong>Ripeti</strong><small class="entry-field-value" id="planCadenceValue">${esc(planCadenceText(amount,unit))}</small></span><span class="entry-field-plus" aria-hidden="true">+</span></summary>
+    <details class="plan-group plan-repeat entry-visual-tile" name="planEditorGroup">
+      <summary class="entry-field-trigger"><span class="entry-field-icon" aria-hidden="true">${cuteEventArt('calendar')}</span><span class="entry-field-copy"><strong>Frequenza</strong><small class="entry-field-value" id="planCadenceValue">${esc(planCadenceText(amount,unit))}</small></span><span class="entry-field-plus" aria-hidden="true">+</span></summary>
       <div class="plan-direct-fields" data-direct-fields>
-        <div class="plan-presets">${['hours','days','weeks','months','meals'].map(v=>`<button type="button" class="entry-choice" data-plan-unit="${v}" aria-pressed="${v===unit&&(v==='meals'||amount===1)}">${esc(planCadenceText(1,v))}</button>`).join('')}</div>
+        <div class="plan-presets">${[['hours',1,'Ogni ora'],['hours',12,'Ogni 12 ore'],['days',1,'Ogni giorno'],['weeks',1,'Ogni settimana'],['months',1,'Ogni mese'],['meals',1,'Ai pasti']].map(([v,n,label])=>`<button type="button" class="entry-choice" data-plan-unit="${v}" data-plan-amount="${n}" aria-pressed="${v===unit&&(v==='meals'||amount===n)}">${esc(label)}</button>`).join('')}</div>
         <div class="plan-cadence-inputs"><label id="planAmountLabel">Ogni<input name="intervalAmount" type="number" min="${unit==='hours'?'.25':'1'}" step="${unit==='hours'?'.25':'1'}" required value="${esc(amount)}"></label>
         <label>Unità<select name="intervalUnit">${[['hours','Ore'],['days','Giorni'],['weeks','Settimane'],['months','Mesi'],['meals','Ai pasti']].map(([v,l])=>`<option value="${v}" ${v===unit?'selected':''}>${l}</option>`).join('')}</select></label></div>
         <button type="button" class="btn small plan-group-done">Fatto</button>
@@ -5331,19 +5344,26 @@ function editPlan(p=null){
     </details>
     <div class="full meal-schedule-fields" id="mealScheduleFields" ${unit==='meals'?'':'hidden'}><b>Orari dei pasti</b><div class="meal-schedule-times" data-direct-fields><label>Pranzo<input name="mealLunch" type="time" value="${esc(times[0])}"></label><label>Cena<input name="mealDinner" type="time" value="${esc(times[1])}"></label></div><p class="muted">Gli orari si ripetono ogni giorno, anche quando registri un pasto in ritardo.</p></div><label class="full">Data fine (facoltativa)<input name="end" type="date" value="${esc(p?.end||'')}"></label>
     <label class="full">Note / istruzioni<textarea name="notes">${esc(p?.notes||'')}</textarea></label>
-  <details class="editor-help"><summary>${cuteEventArt('calendar')}<span>Scadenze</span></summary><p>Con la cadenza ai pasti, gli orari rimangono fissi e non vengono rinviati dalla registrazione. Per le altre cadenze la prossima scadenza si calcola dall'ultima somministrazione effettiva. Se scegli mesi, viene usato il mese di calendario (non 30 giorni fissi). Per i mesi più corti si usa l'ultimo giorno disponibile. Lascia la data fine vuota per un programma continuativo. Rispetta gli intervalli indicati per il prodotto.</p></details></div><div class="form-actions">${p?`<button type="button" class="btn danger" data-delete-plan="${esc(p.id)}">Elimina programma</button>`:''}<button class="btn" type="submit">Salva programma</button></div></form>`);
+  <details class="editor-help"><summary>${cuteEventArt('calendar')}<span>Scadenze</span></summary><p>Con la cadenza ai pasti, gli orari rimangono fissi e non vengono rinviati dalla registrazione. Per le altre cadenze la prossima scadenza si calcola dall'ultima somministrazione effettiva. Se scegli mesi, viene usato il mese di calendario (non 30 giorni fissi). Per i mesi più corti si usa l'ultimo giorno disponibile. Lascia la data fine vuota per un programma continuativo. Rispetta gli intervalli indicati per il prodotto.</p></details></div><div class="form-actions">${p?`<button type="button" class="btn danger" data-delete-plan="${esc(p.id)}" aria-label="Elimina programma" title="Elimina programma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6m4-6v6"/></svg></button>`:''}<button class="btn" type="submit">Salva programma</button></div></form>`);
   const form=$('#planForm'),amountInput=form.elements.intervalAmount,unitInput=form.elements.intervalUnit;
   let cadenceTouched=!!p;
   const refreshPlan=()=>{
     const name=form.elements.name.value.trim(),dose=form.elements.dose.value.trim();
     $('#planProductName').textContent=name||'Cura / prodotto';$('#planProductDose').textContent=dose||'Dose';$('#planProductIcon').innerHTML=name?careIcon(name):cuteEventArt('dose');
     $('#planCadenceValue').textContent=planCadenceText(amountInput.value,unitInput.value);
-    form.querySelectorAll('[data-plan-unit]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.planUnit===unitInput.value&&(unitInput.value==='meals'||Number(amountInput.value)===1))));
+    form.querySelectorAll('[data-plan-unit]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.planUnit===unitInput.value&&(unitInput.value==='meals'||Number(amountInput.value)===Number(button.dataset.planAmount)))));
   };
   const syncSchedule=()=>{const meals=unitInput.value==='meals';$('#mealScheduleFields').hidden=!meals;$('#planAmountLabel').hidden=meals;amountInput.disabled=meals;amountInput.required=!meals;amountInput.min=unitInput.value==='hours'?'.25':'1';amountInput.step=unitInput.value==='hours'?'.25':'1';form.elements.mealLunch.required=meals;form.elements.mealDinner.required=meals;refreshPlan();};
   unitInput.onchange=()=>{cadenceTouched=true;if(unitInput.value!=='meals'&&(!Number(amountInput.value)||unitInput.value!=='hours'&&!Number.isInteger(Number(amountInput.value))))amountInput.value='1';syncSchedule();};
+  // Keep the plan compact: opening a different section collapses the previous one.
+  form.addEventListener('click',ev=>{
+    const summary=ev.target.closest('.plan-group>summary,.editor-help>summary');
+    if(summary&&activeEntry?.control.form===form&&!closeEntryEditor(true,false)){ev.preventDefault();return;}
+    if(ev.target.closest('.plan-tiles>.entry-field>.entry-field-trigger'))form.querySelectorAll('.plan-group[open],.editor-help[open]').forEach(group=>group.open=false);
+    if(summary)form.querySelectorAll('.plan-group[open],.editor-help[open]').forEach(group=>{if(group!==summary.parentElement)group.open=false;});
+  },true);
   form.addEventListener('input',refreshPlan);
-  form.querySelectorAll('[data-plan-unit]').forEach(button=>button.onclick=()=>{cadenceTouched=true;unitInput.value=button.dataset.planUnit;amountInput.value='1';syncSchedule();form.querySelector('.plan-repeat').open=false;});
+  form.querySelectorAll('[data-plan-unit]').forEach(button=>button.onclick=()=>{cadenceTouched=true;unitInput.value=button.dataset.planUnit;amountInput.value=button.dataset.planAmount;syncSchedule();form.querySelector('.plan-repeat').open=false;});
   form.querySelector('.plan-group-done').onclick=()=>{if(amountInput.disabled||amountInput.reportValidity())form.querySelector('.plan-repeat').open=false;};
   form.addEventListener('invalid',ev=>{const group=ev.target.closest('.plan-group');if(group)group.open=true;},true);
   form.elements.name.oninput=()=>{if(!cadenceTouched&&mealCareName(form.elements.name.value)){unitInput.value='meals';syncSchedule();}};
