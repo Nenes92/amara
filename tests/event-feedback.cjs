@@ -44,7 +44,7 @@ class Element {
  for(const timer of timers)timer.fn();
  assert.equal(body.children.length,0,'cleanup');
  run("celebrateEventSave([{type:'training'}])");
- assert.equal(body.children[0].children[0].innerHTML,'<svg>ball</svg>');
+ assert.equal(body.children[0].children[0].innerHTML,'<svg>training</svg>');
  assert.deepEqual(Array.from(run('favorites()')),['dose','vaccine','vet','health','weight','groom','memory']);
  context.profile={homeFavorites:['vaccine','vet','health','weight','groom','purchase','training','memory']};
  assert.deepEqual(Array.from(run('favorites()')),['dose','vaccine','vet','health','weight','groom','memory']);
@@ -53,7 +53,7 @@ class Element {
  assert.match(run('homeInstantShortcuts()'),/data-new="purchase".*data-new="training"/);
  assert.doesNotMatch(run('homeInstantShortcuts()'),/<small>|<span>Acquisto|<span>Gioco/);
  assert.match(run('homeInstantShortcuts()'),/aria-label="Acquisto".*aria-label="Educazione \/ gioco"/);
- assert.match(run('homeInstantShortcuts()'),/<svg>ball<\/svg>/);
+ assert.match(run('homeInstantShortcuts()'),/<svg>training<\/svg>/);
  assert.match(html,/animation:event-save-pop 2\.6s/);
 
  context.profile={homeFavorites:['memory'],homeFavoritesLayout:2};
@@ -69,6 +69,21 @@ class Element {
  assert.match(plan,/class="editor-help"/);
  assert.match(plan,/class="fields plan-tiles"/);
  assert.doesNotMatch(plan,/editor-hero|editor-section/);
+ assert.match(plan,/class="plan-group plan-product[^>]*>[\s\S]*?name="name"[\s\S]*?name="dose"[\s\S]*?<\/details>/);
+ assert.match(plan,/class="plan-group plan-repeat[^>]*>[\s\S]*?data-plan-unit[\s\S]*?name="intervalAmount"[\s\S]*?name="intervalUnit"[\s\S]*?<\/details>/);
+ vm.runInContext(range('function planCadenceText(','function editPlan(')+range('const entryMonthNames=','function createEntryCalendar('),context);
+ assert.equal(run("planCadenceText(1,'months')"),'1 mese');
+ assert.equal(run("planCadenceText(2,'months')"),'2 mesi');
+ assert.equal(run("planCadenceText(1,'meals')"),'Ai pasti');
+ assert.equal(run('entryCalendarMonth(2028,1).days'),29);
+ assert.equal(run('entryCalendarMonth(2026,1).days'),28);
+ assert.equal(run('entryCalendarMonth(2026,11).offset'),1);
+ assert.equal(run('entryCalendarMonth(2026,12).year'),2027);
+ assert.match(html,/class="entry-options entry-date date-direct"><label>Data e ora/);
+ assert.doesNotMatch(html,/data-entry-date-label/);
+ assert.match(html,/panel.append\(draft,calendar.box,actions\)/);
+ assert.match(html,/state.calendar\?state.calendar.validate\(\):draft.reportValidity\(\)/);
+
  Object.assign(context,{choices:{},timeText:()=> '12:00',dateText:()=> '14 agosto 2026',updateSlidingLabels(){}});
  vm.runInContext(range('const entryChoiceIcons=','function commitEntryChoice('),context);
  assert.equal(run("compactEntryLabel({form:{id:'planForm'},name:'name'},'Nome della cura / prodotto')"),'Cura');

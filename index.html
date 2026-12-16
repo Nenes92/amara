@@ -1617,14 +1617,14 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.event-save-art,.event-save-celebration::before,.event-save-art::before,.event-save-art::after{animation:none}.event-save-art::before,.event-save-art::after{display:none}}
 /* Detached icon-only shortcut trail at the right edge, outside the paw pads. */
 .home-instant-shortcuts{display:flex;align-items:center;justify-content:flex-end;gap:7px;grid-column:1/-1}
-.daily-counters.paw-menu .home-instant-shortcuts{position:absolute;top:0;right:-4px;width:48px;height:auto;flex-direction:column;justify-content:flex-start;gap:4px;z-index:2}
+.daily-counters.paw-menu .home-instant-shortcuts{position:absolute;top:0;right:-12px;width:48px;height:auto;flex-direction:column;justify-content:flex-start;gap:4px;z-index:2}
 .home-instant-shortcuts button{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);border-radius:16px;background:color-mix(in srgb,var(--soft) 23%,transparent);color:var(--ink);padding:4px;line-height:1}
 .home-instant-shortcuts button svg{width:30px;height:30px;filter:drop-shadow(0 2px 3px #0002)}
 .home-instant-shortcuts button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--soft) 65%,transparent);border-color:var(--accent)}
 .home-instant-shortcuts button:active svg{transform:scale(.91)}
 .daily-counters.paw-menu .home-instant-shortcuts button:first-child{align-self:flex-end;rotate:4deg}
-.daily-counters.paw-menu .home-instant-shortcuts button:last-child{align-self:flex-start;rotate:-5deg}
-@media(max-width:350px){.daily-counters.paw-menu .home-instant-shortcuts{right:-5px;width:44px;gap:2px}.home-instant-shortcuts button svg{width:27px;height:27px}}
+.daily-counters.paw-menu .home-instant-shortcuts button:last-child{align-self:flex-end;rotate:-5deg}
+@media(max-width:350px){.daily-counters.paw-menu .home-instant-shortcuts{right:-11px;width:44px;gap:2px}.home-instant-shortcuts button svg{width:27px;height:27px}}
 /* At most four shortcuts per row, centered inside the care halo. */
 .favorite-care-halo button{flex-basis:calc((100% - 15px)/4)}
 .favorite-other button{flex-basis:calc((100% - 15px)/4)}
@@ -1702,6 +1702,58 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 #planForm .meal-schedule-times{gap:6px}
 #planForm .meal-schedule-fields>p{margin:4px 0 0;font-size:11px}
 #planForm .form-actions{margin-top:9px}
+#planForm .plan-tiles>.plan-product{grid-column:span 2}
+#planForm .plan-tiles>.plan-group[open]{grid-column:1/-1}
+#planForm .plan-group{min-width:0;margin:0}
+#planForm .plan-group summary{list-style:none}
+#planForm .plan-group summary::-webkit-details-marker{display:none}
+#planForm .plan-product:not([open])>summary{flex-direction:row;align-items:center;text-align:left;gap:9px;padding:9px;min-height:82px}
+#planForm .plan-product>summary .entry-field-copy{min-width:0;width:auto;flex:1}
+#planForm .plan-product>summary .entry-field-copy strong{font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+#planForm .plan-product>summary .entry-field-value{font-size:12px;font-weight:500;color:var(--muted)}
+#planForm .plan-group[open]>summary{height:auto;min-height:48px;flex-direction:row;text-align:left;align-items:center;padding:7px 10px;gap:9px}
+#planForm .plan-group[open]>summary .entry-field-copy{flex:1;width:auto}
+#planForm .plan-group[open]>summary .entry-field-plus{rotate:45deg}
+.plan-direct-fields{display:grid;gap:8px;margin:6px 0;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.plan-direct-fields label{min-width:0}
+.plan-direct-fields input,.plan-direct-fields select{width:100%;min-width:0;font-size:16px}
+.plan-cadence-inputs{display:flex;gap:8px;align-items:end}
+.plan-cadence-inputs>label{flex:1}
+.plan-cadence-inputs>label:first-child{flex:0 0 32%}
+.plan-cadence-inputs>label[hidden]{display:none}
+.plan-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.plan-presets .entry-choice{font-size:12px;min-height:40px;padding:5px;line-height:1.15}
+.plan-group-done{justify-self:end}
+#planForm .plan-tiles>.editor-help{grid-column:1/-1}
+.entry-field[data-calendar-entry]:has(>.entry-field-trigger[aria-expanded=true]){grid-column:1/-1}
+.entry-calendar-bubble{width:100%}
+.entry-edit-bubble input[hidden]{display:none!important}
+.entry-calendar{display:grid;gap:7px}
+.entry-calendar-nav{display:grid;grid-template-columns:30px minmax(0,1fr) 68px 30px;gap:4px;align-items:center}
+.entry-calendar-nav select,.entry-calendar-nav input{font-size:14px;width:100%;min-width:0;padding:5px;min-height:36px}
+.entry-calendar-arrow,.entry-calendar-day{color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:11px;font-size:14px;cursor:pointer;min-height:35px;padding:0}
+.entry-calendar-arrow{font-size:23px}
+.entry-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.entry-calendar-weekday{font-size:11px;color:var(--muted);padding:3px 0}
+.entry-calendar-day.is-today{border-color:var(--accent)}
+.entry-calendar-day[aria-pressed=true]{background:var(--accent);color:var(--paper);font-weight:750;border-color:var(--accent)}
+.entry-calendar-day:disabled,.entry-calendar-arrow:disabled{opacity:.35;cursor:default}
+.entry-calendar-time{display:flex!important;gap:10px;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink)}
+.entry-calendar-time input{width:auto;flex:1;min-width:0}
+.entry-calendar-clear{justify-self:start}
+.entry-calendar-status{color:var(--muted);font-size:12px}
+.entry-calendar-status:empty{display:none}
+.event-entry .entry-toolbox>.date-direct{flex:1 1 32%;min-width:100px;border:0;padding:0}
+.event-entry .entry-toolbox>.date-direct:has([aria-expanded=true]){flex-basis:100%}
+.event-entry .date-direct>.entry-field{margin:0}
+#eventForm .date-direct .entry-field-trigger{min-height:44px;padding:5px 6px;gap:5px;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;height:auto;border-radius:13px}
+#eventForm .date-direct .entry-field-icon{width:25px;height:25px}
+#eventForm .date-direct .entry-field-icon svg{width:23px;height:23px}
+#eventForm .date-direct .entry-field-copy{width:auto;flex:1}
+#eventForm .date-direct .entry-field-copy strong{display:none}
+#eventForm .date-direct .entry-field-plus{position:static}
+#eventForm .date-direct .entry-field-value{font-size:10px;margin:0}
+.event-entry .date-direct .entry-calendar-bubble{width:100%;margin:7px 0}
 @media(max-width:340px){.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-trigger{padding-inline:3px}.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-icon{width:35px;height:35px}.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-icon svg{width:29px;height:29px}}
 .editor-help{margin:10px 0;color:var(--muted);border:1px dashed var(--line);border-radius:16px;padding:8px 10px;background:color-mix(in srgb,var(--paper) 70%,var(--soft))}
 .editor-help summary{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:650;cursor:pointer;list-style:none}
@@ -1796,7 +1848,7 @@ function celebrateEventSave(rows){
   if(!shell){shell=document.createElement('div');shell.className='event-save-celebration';shell.setAttribute('aria-hidden','true');document.body.append(shell);}
   for(const type of types){
    const item=document.createElement('span');item.className='event-save-art';item.dataset.eventType=type;
-   item.innerHTML=type==='meal'?kibbleIcon():cuteEventArt(type==='training'?'ball':type);
+   item.innerHTML=type==='meal'?kibbleIcon():cuteEventArt(type);
    shell.append(item);
    setTimeout(()=>{item.remove();if(!shell.children.length)shell.remove();else shell.toggleAttribute('data-multiple',shell.children.length>1);},2600);
   }
@@ -3469,7 +3521,7 @@ function homeProgress(m,due){
  return '<div class="home-progress-wrap" aria-label="Progresso della giornata"><div class="home-progress-compact"><span class="home-progress-caption">La nostra giornata</span><div class="companion-track" role="progressbar" aria-label="Riferimenti giornalieri raggiunti" aria-valuenow="'+p.percent+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+p.percent+'%"></span></div><b>'+p.completed+'/'+p.goals.length+'</b></div><div class="progress-mini-row">'+mini+'</div></div>';
 }
 function homeInstantShortcuts(){
- return '<div class="home-instant-shortcuts" role="group" aria-label="Registrazioni rapide">'+instantShortcutTypes.map(type=>'<button type="button" data-new="'+type+'" aria-label="'+esc(C[type].label)+'" title="'+esc(C[type].label)+'">'+cuteEventArt(type==='training'?'ball':type)+'</button>').join('')+'</div>';
+ return '<div class="home-instant-shortcuts" role="group" aria-label="Registrazioni rapide">'+instantShortcutTypes.map(type=>'<button type="button" data-new="'+type+'" aria-label="'+esc(C[type].label)+'" title="'+esc(C[type].label)+'">'+cuteEventArt(type)+'</button>').join('')+'</div>';
 }
 function routineTapGuide(selected){
  return `${selected.length?'':'<p class="muted">Scegli i contatori con Personalizza.</p>'}<div class="routine-footer">${selected.length?amaraGuideButton('routine','Tocchi'):''}<details class="routine-day-help"><summary>🕒 Giornata 02:00 – 02:00</summary><div class="tap-guide routine-day-bubble"><strong>Quando inizia la giornata?</strong><p>La giornata dell’app inizia alle 02:00. A quell’ora ripartono i contatori di attività e cure. Un pasto o una dose registrati all’01:30 contano ancora per il giorno prima.</p></div></details></div>`;
@@ -4799,7 +4851,7 @@ function commitEntryChoice(state,value){
 function closeEntryEditor(save,restoreFocus=true){
  if(!activeEntry)return true;
  const state=activeEntry,{control,trigger,panel,draft}=state;
- if(save&&control.isConnected&&!draft.reportValidity())return false;
+ if(save&&control.isConnected&&!(state.calendar?state.calendar.validate():draft.reportValidity()))return false;
  activeEntry=null;trigger.setAttribute('aria-expanded','false');
  draft.disabled=true;panel.inert=true;panel.removeAttribute('id');panel.classList.add('entry-bubble-closing');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)panel.remove();
@@ -4807,6 +4859,62 @@ function closeEntryEditor(save,restoreFocus=true){
  if(save&&control.isConnected){commitEntryChoice(state,draft.value);refreshEntry(state);}
  if(restoreFocus&&trigger.isConnected)trigger.focus({preventScroll:true});
  return true;
+}
+const entryMonthNames=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+function entryCalendarMonth(year,month){
+ const first=new Date(2000,0,1,12);first.setFullYear(year,month,1);
+ const last=new Date(first);last.setMonth(first.getMonth()+1,0);
+ return {year:first.getFullYear(),month:first.getMonth(),offset:(first.getDay()+6)%7,days:last.getDate()};
+}
+function entryCalendarDay(year,month,day){return String(year).padStart(4,'0')+'-'+pad(month+1)+'-'+pad(day);}
+function createEntryCalendar(draft){
+ const withTime=draft.type==='datetime-local',today=dayKey();
+ let selected=draft.value.slice(0,10),view=new Date((selected||today)+'T12:00:00');
+ let year=view.getFullYear(),month=view.getMonth();
+ const box=document.createElement('div'),nav=document.createElement('div'),grid=document.createElement('div'),status=document.createElement('small');
+ box.className='entry-calendar';nav.className='entry-calendar-nav';grid.className='entry-calendar-grid';
+ status.className='entry-calendar-status';status.setAttribute('role','status');
+ const prev=entryButton('‹','entry-calendar-arrow'),next=entryButton('›','entry-calendar-arrow');
+ prev.setAttribute('aria-label','Mese precedente');next.setAttribute('aria-label','Mese successivo');
+ const monthSelect=document.createElement('select'),yearInput=document.createElement('input');
+ monthSelect.setAttribute('aria-label','Mese');yearInput.type='number';yearInput.min='1';yearInput.max='9999';yearInput.setAttribute('aria-label','Anno');
+ entryMonthNames.forEach((name,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=name;monthSelect.append(option);});
+ nav.append(prev,monthSelect,yearInput,next);box.append(nav,grid);
+ const time=document.createElement('input');time.type='time';if(draft.step)time.step=draft.step;time.value=draft.value.split('T')[1]||localDT().slice(11);time.setAttribute('aria-label','Ora');
+ const sync=()=>{draft.value=selected?(selected+(withTime?'T'+time.value:'')):'';status.textContent='';};
+ const validate=()=>{
+  if(draft.checkValidity()&&(!withTime||!selected||time.value)){status.textContent='';return true;}
+  status.textContent=withTime&&selected&&!time.value?'Scegli un’ora valida.':draft.validationMessage||'Scegli una data valida.';
+  return false;
+ };
+ function render(){
+  const m=entryCalendarMonth(year,month);year=m.year;month=m.month;
+  monthSelect.value=String(month);yearInput.value=String(year);
+  prev.disabled=year===1&&month===0;next.disabled=year===9999&&month===11;
+  grid.replaceChildren();
+  for(const name of ['Lu','Ma','Me','Gi','Ve','Sa','Do']){const el=document.createElement('span');el.className='entry-calendar-weekday';el.textContent=name;grid.append(el);}
+  for(let i=0;i<m.offset;i++){const blank=document.createElement('span');blank.setAttribute('aria-hidden','true');grid.append(blank);}
+  for(let i=1;i<=m.days;i++){
+   const key=entryCalendarDay(year,month,i),button=entryButton(String(i),'entry-calendar-day');
+   button.setAttribute('aria-label',i+' '+entryMonthNames[month]+' '+year);button.setAttribute('aria-pressed',String(key===selected));
+   if(key===today)button.classList.add('is-today');
+   button.disabled=!!((draft.min&&key<draft.min.slice(0,10))||(draft.max&&key>draft.max.slice(0,10)));
+   button.onclick=()=>{selected=key;sync();if(!withTime){closeEntryEditor(true);return;}render();grid.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});};
+   grid.append(button);
+  }
+ }
+ const shift=delta=>{const m=entryCalendarMonth(year,month+delta);if(m.year>=1&&m.year<=9999){year=m.year;month=m.month;render();}};
+ prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);
+ monthSelect.onchange=()=>{month=Number(monthSelect.value);render();};
+ yearInput.onchange=()=>{const value=Number(yearInput.value);if(Number.isInteger(value)&&value>=1&&value<=9999)year=value;render();};
+ yearInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();yearInput.blur();}});
+ if(withTime){
+  const row=document.createElement('label');row.className='entry-calendar-time';row.append(document.createTextNode('Ora'),time);box.append(row);
+  time.oninput=()=>{if(!selected)selected=today;sync();render();};
+ }
+ if(!draft.required){const clear=entryButton('Nessuna data','btn outline small');clear.classList.add('entry-calendar-clear');clear.onclick=()=>{selected='';sync();closeEntryEditor(true);};box.append(clear);}
+ box.append(status);render();
+ return {box,validate,focus:()=>grid.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
 }
 function openEntryEditor(state){
  if(activeEntry?.control===state.control)return;
@@ -4820,24 +4928,29 @@ function openEntryEditor(state){
  const done=entryButton('Fatto','btn small'),cancel=entryButton('Annulla','btn outline small');
  const actions=document.createElement('div');actions.className='entry-bubble-actions';
  const heading=document.createElement('strong');heading.className='entry-edit-label';heading.textContent=label;
- actions.append(cancel,done);if(state.compact)panel.append(heading);panel.append(draft,actions);card.append(panel);
- trigger.setAttribute('aria-expanded','true');activeEntry={...state,panel,draft};
+ actions.append(cancel,done);if(state.compact)panel.append(heading);
+ const calendar=['date','datetime-local'].includes(draft.type)?createEntryCalendar(draft):null;
+ if(calendar){draft.hidden=true;panel.classList.add('entry-calendar-bubble');panel.append(draft,calendar.box,actions);}
+ else panel.append(draft,actions);
+ card.append(panel);
+ trigger.setAttribute('aria-expanded','true');activeEntry={...state,panel,draft,calendar};
  done.onclick=()=>closeEntryEditor(true);cancel.onclick=()=>closeEntryEditor(false);
  draft.addEventListener('keydown',event=>{
   if(event.key!=='Enter'||draft.tagName==='TEXTAREA'||event.isComposing)return;
   event.preventDefault();closeEntryEditor(true);
  });
- draft.focus();
+ if(calendar)calendar.focus();else draft.focus();
 }
 function compactEntryControls(root){
  for(const control of root.querySelectorAll(entryControlSelector)){
-  if(control.closest('.entry-edit-bubble,[hidden].hidden-input')||entryControls.has(control))continue;
+  if(control.closest('.entry-edit-bubble,[data-direct-fields],[hidden].hidden-input')||entryControls.has(control))continue;
   const oldLabel=control.closest('label');
   const label=control.getAttribute('aria-label')||[...(oldLabel?.childNodes||[])]
    .filter(node=>node!==control).map(node=>node.textContent).join('').trim()||'Aggiungi';
   const original=oldLabel||control;
   const card=document.createElement('div'),source=document.createElement('div');
   card.className='entry-field';source.className='entry-original';source.hidden=true;
+  if(['date','datetime-local'].includes(control.type))card.dataset.calendarEntry='';
   if(oldLabel?.classList.contains('full'))card.classList.add('full');
   original.before(card);card.append(source);source.append(original);
   const compact=compactEntryForms.has(control.form?.id)&&!!control.closest('#dialogBody');
@@ -4934,7 +5047,7 @@ document.addEventListener('invalid',event=>{
  if(invalidEntryPending)return;
  invalidEntryPending=true;
  for(let node=state.card.parentElement;node;node=node.parentElement){if(node.tagName==='DETAILS')node.open=true;}
- openEntryEditor(state);activeEntry?.draft.reportValidity();
+ openEntryEditor(state);if(activeEntry?.calendar)activeEntry.calendar.validate();else activeEntry?.draft.reportValidity();
  queueMicrotask(()=>{invalidEntryPending=false;});
 },true);
 
@@ -5014,8 +5127,7 @@ function eventEntryBody(type,e,data,shared){
  ${type==='walk'?'<div class="full notice">Lascia cacca o pipì vuote se non le hai osservate. Usa 0 se sai che non le ha fatte. Se le registri qui, evita di registrarle di nuovo separatamente.</div>':''}
  <label class="full">Note<textarea name="notes" placeholder="Aggiungi un’osservazione o un ricordo…">${esc(e?.notes||'')}</textarea></label>
  </div></details>
- <details class="entry-options entry-date"><summary>${cuteEventArt('calendar')}<span data-entry-date-label>${esc(e?dateText(at):'Oggi')} · ${esc(timeText(at))}</span></summary>
- <label>Data e ora<input type="datetime-local" name="at" required value="${esc(localDT(at))}"></label></details>
+ <div class="entry-options entry-date date-direct"><label>Data e ora<input type="datetime-local" name="at" required value="${esc(localDT(at))}"></label></div>
  </div>
  <div class="form-actions"><button type="button" class="btn outline" data-action="close">Annulla</button><button class="btn" type="submit">${esc(e?'Salva modifiche':guide.save||'Salva evento')}</button></div>
  </form>`;
@@ -5030,10 +5142,7 @@ function bindGameSuggestions(form){
 function editEvent(type,e=null,link=null,shared=null){const c=C[type];if(!c)return;const data=e?.data||(type==='meal'&&!e?{foodType:'Crocchette',product:'Crocchette'}:{});modal((e?'Modifica · ':'Nuovo · ')+c.label,eventEntryBody(type,e,data,shared));mediaDraft=[...(e?.media||[]),...(shared?.media||[])];formPlanLink=link||(e?.planId?{id:e.planId,at:e.scheduledAt}:null);const entryForm=$('#eventForm');
  if(type==='training')bindGameSuggestions(entryForm);
  entryForm.addEventListener('invalid',ev=>{const section=ev.target.closest('details');if(section)section.open=true;},true);
- entryForm.elements.at.addEventListener('change',ev=>{
-  const stamp=new Date(ev.target.value),summary=entryForm.querySelector('[data-entry-date-label]');
-  summary.textContent=Number.isFinite(stamp.getTime())?(dayKey(stamp)===dayKey()?'Oggi':dateText(stamp))+' · '+timeText(stamp):'Data e ora';
- });
+
  showDraft();if(type==='purchase'){const form=$('#eventForm');form.addEventListener('input',updatePurchaseFields);form.addEventListener('change',updatePurchaseFields);updatePurchaseFields();}const addMedia=ev=>{for(const f of ev.target.files){if(!/^(image|video)\//.test(f.type)){notify('Tipo di file non supportato');continue;}mediaDraft.push({id:uid(),name:f.name,kind:f.type.startsWith('video/')?'video':'image',blob:f});}ev.target.value='';showDraft();};$('#eventMediaGallery').onchange=addMedia;$('#eventMediaCamera').onchange=addMedia;$('#eventForm').onsubmit=async ev=>{ev.preventDefault();const b=ev.submitter;b.disabled=true;try{const fd=new FormData(ev.target),d={};for(const [k] of c.fields)d[k]=String(fd.get(k)||'');if(type==='meal')d.extras=Object.keys(mealExtras).filter(k=>fd.getAll('mealExtra').includes(k)).join(',');const row={id:e?.id||shared?.eventId||uid(),type,at:iso(fd.get('at')),title:String(fd.get('title')).trim(),notes:String(fd.get('notes')).trim(),data:d,media:await prepareDiaryMedia(mediaDraft,e?.media),...(e?.estimated?{estimated:true,estimateBatch:e.estimateBatch,acceptedHistory:!!e.acceptedHistory}:{}),...(formPlanLink?{planId:formPlanLink.id,scheduledAt:formPlanLink.at}:{}),...(e?.unscheduled?{unscheduled:true}:{})};if(formPlanLink?.at&&events.some(x=>x.id!==row.id&&x.planId===row.planId&&x.scheduledAt===row.scheduledAt)){notify('Dose già registrata.');b.disabled=false;return;}await saveDiaryEvent(row);if(shared){try{await clearSharedImport(shared.id);}catch(err){console.warn('Pulizia condivisione:',err);}forgetShareURL();pendingShared=null;}await load();closeModal();render();notify('Evento salvato.');}catch(err){b.disabled=false;fail(err);}};}
 
 function eventFacts(e){
@@ -5192,24 +5301,51 @@ document.addEventListener('keydown',event=>{
  if(!$('#mediaDateForm')?.hidden)return;event.preventDefault();stepMedia(event.key==='ArrowLeft'?-1:1);
 });
 
+function planCadenceText(amount,unit){
+ if(unit==='meals')return 'Ai pasti';
+ const names={hours:['ora','ore'],days:['giorno','giorni'],weeks:['settimana','settimane'],months:['mese','mesi']};
+ return (amount||'—')+' '+(names[unit]?.[Number(amount)===1?0:1]||'');
+}
 function editPlan(p=null){
   const q=p?careInterval(p):{unit:'hours',amount:24};
   const unit=q?.unit||'hours',amount=q?.amount||24,times=validMealTimes(p?.mealTimes)||DEFAULT_MEAL_TIMES;
   modal(p?'Modifica programma':'Nuovo programma di cura',`<form id="planForm">
   <div class="fields plan-tiles">
-    <label class="full">Nome della cura / prodotto<input name="name" required placeholder="Es. Antiparassitario" value="${esc(p?.name||'')}"></label>
-    <label class="full">Dose e modalità (come indicate)<input name="dose" placeholder="Es. quantità prescritta" value="${esc(p?.dose||'')}"></label>
+    <details class="plan-group plan-product entry-visual-tile">
+      <summary class="entry-field-trigger"><span class="entry-field-icon" id="planProductIcon" aria-hidden="true">${p?.name?careIcon(p.name):cuteEventArt('dose')}</span><span class="entry-field-copy"><strong id="planProductName">${esc(p?.name||'Cura / prodotto')}</strong><small class="entry-field-value" id="planProductDose">${esc(p?.dose||'Dose')}</small></span><span class="entry-field-plus" aria-hidden="true">+</span></summary>
+      <div class="plan-direct-fields" data-direct-fields>
+        <label>Nome della cura / prodotto<input name="name" required placeholder="Es. Antiparassitario" value="${esc(p?.name||'')}"></label>
+        <label>Dose e modalità (come indicate)<input name="dose" placeholder="Es. 1 pipetta" value="${esc(p?.dose||'')}"></label>
+      </div>
+    </details>
     <label class="full">Prima somministrazione<input type="datetime-local" name="start" required value="${esc(p?.start||localDT())}"></label>
     ${!p?`<label class="check full"><input type="checkbox" name="alreadyDone"> Ho già effettuato la somministrazione nella data indicata</label>`:''}
-    <label id="planAmountLabel">Ripeti ogni<input name="intervalAmount" type="number" min="${unit==='hours'?'.25':'1'}" step="${unit==='hours'?'.25':'1'}" required value="${esc(amount)}"></label>
-    <label>Unità<select name="intervalUnit">${[['hours','Ore'],['days','Giorni'],['weeks','Settimane'],['months','Mesi'],['meals','Ai pasti']].map(([v,l])=>`<option value="${v}" ${v===unit?'selected':''}>${l}</option>`).join('')}</select></label>
-    <div class="full meal-schedule-fields" id="mealScheduleFields" ${unit==='meals'?'':'hidden'}><b>Orari dei pasti</b><div class="meal-schedule-times"><label>Pranzo<input name="mealLunch" type="time" value="${esc(times[0])}"></label><label>Cena<input name="mealDinner" type="time" value="${esc(times[1])}"></label></div><p class="muted">Gli orari si ripetono ogni giorno, anche quando registri un pasto in ritardo.</p></div><label class="full">Data fine (facoltativa)<input name="end" type="date" value="${esc(p?.end||'')}"></label>
+    <details class="plan-group plan-repeat entry-visual-tile">
+      <summary class="entry-field-trigger"><span class="entry-field-icon" aria-hidden="true">${cuteEventArt('calendar')}</span><span class="entry-field-copy"><strong>Ripeti</strong><small class="entry-field-value" id="planCadenceValue">${esc(planCadenceText(amount,unit))}</small></span><span class="entry-field-plus" aria-hidden="true">+</span></summary>
+      <div class="plan-direct-fields" data-direct-fields>
+        <div class="plan-presets">${['hours','days','weeks','months','meals'].map(v=>`<button type="button" class="entry-choice" data-plan-unit="${v}" aria-pressed="${v===unit&&(v==='meals'||amount===1)}">${esc(planCadenceText(1,v))}</button>`).join('')}</div>
+        <div class="plan-cadence-inputs"><label id="planAmountLabel">Ogni<input name="intervalAmount" type="number" min="${unit==='hours'?'.25':'1'}" step="${unit==='hours'?'.25':'1'}" required value="${esc(amount)}"></label>
+        <label>Unità<select name="intervalUnit">${[['hours','Ore'],['days','Giorni'],['weeks','Settimane'],['months','Mesi'],['meals','Ai pasti']].map(([v,l])=>`<option value="${v}" ${v===unit?'selected':''}>${l}</option>`).join('')}</select></label></div>
+        <button type="button" class="btn small plan-group-done">Fatto</button>
+      </div>
+    </details>
+    <div class="full meal-schedule-fields" id="mealScheduleFields" ${unit==='meals'?'':'hidden'}><b>Orari dei pasti</b><div class="meal-schedule-times" data-direct-fields><label>Pranzo<input name="mealLunch" type="time" value="${esc(times[0])}"></label><label>Cena<input name="mealDinner" type="time" value="${esc(times[1])}"></label></div><p class="muted">Gli orari si ripetono ogni giorno, anche quando registri un pasto in ritardo.</p></div><label class="full">Data fine (facoltativa)<input name="end" type="date" value="${esc(p?.end||'')}"></label>
     <label class="full">Note / istruzioni<textarea name="notes">${esc(p?.notes||'')}</textarea></label>
   <details class="editor-help"><summary>${cuteEventArt('calendar')}<span>Scadenze</span></summary><p>Con la cadenza ai pasti, gli orari rimangono fissi e non vengono rinviati dalla registrazione. Per le altre cadenze la prossima scadenza si calcola dall'ultima somministrazione effettiva. Se scegli mesi, viene usato il mese di calendario (non 30 giorni fissi). Per i mesi più corti si usa l'ultimo giorno disponibile. Lascia la data fine vuota per un programma continuativo. Rispetta gli intervalli indicati per il prodotto.</p></details></div><div class="form-actions">${p?`<button type="button" class="btn danger" data-delete-plan="${esc(p.id)}">Elimina programma</button>`:''}<button class="btn" type="submit">Salva programma</button></div></form>`);
   const form=$('#planForm'),amountInput=form.elements.intervalAmount,unitInput=form.elements.intervalUnit;
   let cadenceTouched=!!p;
-  const syncSchedule=()=>{const meals=unitInput.value==='meals';$('#mealScheduleFields').hidden=!meals;$('#planAmountLabel').hidden=meals;amountInput.disabled=meals;amountInput.required=!meals;amountInput.min=unitInput.value==='hours'?'.25':'1';amountInput.step=unitInput.value==='hours'?'.25':'1';form.elements.mealLunch.required=meals;form.elements.mealDinner.required=meals;};
-  unitInput.onchange=()=>{cadenceTouched=true;amountInput.value='1';syncSchedule();};
+  const refreshPlan=()=>{
+    const name=form.elements.name.value.trim(),dose=form.elements.dose.value.trim();
+    $('#planProductName').textContent=name||'Cura / prodotto';$('#planProductDose').textContent=dose||'Dose';$('#planProductIcon').innerHTML=name?careIcon(name):cuteEventArt('dose');
+    $('#planCadenceValue').textContent=planCadenceText(amountInput.value,unitInput.value);
+    form.querySelectorAll('[data-plan-unit]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.planUnit===unitInput.value&&(unitInput.value==='meals'||Number(amountInput.value)===1))));
+  };
+  const syncSchedule=()=>{const meals=unitInput.value==='meals';$('#mealScheduleFields').hidden=!meals;$('#planAmountLabel').hidden=meals;amountInput.disabled=meals;amountInput.required=!meals;amountInput.min=unitInput.value==='hours'?'.25':'1';amountInput.step=unitInput.value==='hours'?'.25':'1';form.elements.mealLunch.required=meals;form.elements.mealDinner.required=meals;refreshPlan();};
+  unitInput.onchange=()=>{cadenceTouched=true;if(unitInput.value!=='meals'&&(!Number(amountInput.value)||unitInput.value!=='hours'&&!Number.isInteger(Number(amountInput.value))))amountInput.value='1';syncSchedule();};
+  form.addEventListener('input',refreshPlan);
+  form.querySelectorAll('[data-plan-unit]').forEach(button=>button.onclick=()=>{cadenceTouched=true;unitInput.value=button.dataset.planUnit;amountInput.value='1';syncSchedule();form.querySelector('.plan-repeat').open=false;});
+  form.querySelector('.plan-group-done').onclick=()=>{if(amountInput.disabled||amountInput.reportValidity())form.querySelector('.plan-repeat').open=false;};
+  form.addEventListener('invalid',ev=>{const group=ev.target.closest('.plan-group');if(group)group.open=true;},true);
   form.elements.name.oninput=()=>{if(!cadenceTouched&&mealCareName(form.elements.name.value)){unitInput.value='meals';syncSchedule();}};
   syncSchedule();
   form.onsubmit=async ev=>{

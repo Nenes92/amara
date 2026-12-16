@@ -1,4 +1,10 @@
 # Registro modifiche
+## 2026-12-16 — Programmi e calendario a meno tocchi (v204)
+- Nome e dose del programma riuniti in una tessera; frequenza riunita in una sola tessera con scelte rapide e intervallo personalizzabile. Campi e logica di salvataggio conservati.
+- Calendario condiviso: selezione immediata del giorno e dell’ora (quando prevista), mese e anno navigabili, possibilità di annullare o svuotare le date facoltative. Rimosso il passaggio intermedio della data negli eventi.
+- Scorciatoie Acquisto e Gioco allineate più a destra; ripristinata l’illustrazione Kong e corda, anche nella conferma.
+- Test Node e sintassi verificati; prova visiva Android da confermare.
+
 ## 2026-12-16 — Moduli più compatti e conferme più visibili (v203)
 - Conferme animate prolungate a 2,6 secondi, permanenza più lunga prima della dissolvenza; logica delle registrazioni invariata.
 - Acquisto e Gioco isolati sul bordo destro, senza didascalia visiva, con nomi accessibili e pallina illustrata.
