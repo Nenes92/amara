@@ -1,4 +1,10 @@
 # Registro modifiche
+## 2026-12-16 — Moduli più compatti e conferme più visibili (v203)
+- Conferme animate prolungate a 2,6 secondi, permanenza più lunga prima della dissolvenza; logica delle registrazioni invariata.
+- Acquisto e Gioco isolati sul bordo destro, senza didascalia visiva, con nomi accessibili e pallina illustrata.
+- Programmi di cura e moduli evento/profilo: tessere illustrate colorate con valori sintetici, campo e descrizione completa solo all’apertura. Cadenze e opzioni richiudibili, campi originali e validazione invariati.
+- Verificati sintassi e test Node; resa su Android da confermare.
+
 ## 2026-12-16 — Conferme animate, scorciatoie e moduli (v202)
 - Conferma illustrata di 1,4 secondi per tutte le categorie dopo la riuscita della transazione locale, comprese registrazioni rapide, Giro completo e prima somministrazione già effettuata. Sincronizzazione e ripristini non generano celebrazioni. Supporto movimento ridotto.
 - Acquisto e Gioco in alto nella zampa, Medicina / cura tra i Preferiti nel gruppo rosa; disposizione 4+3 per sei cure e un altro preferito. Tutti gli eventi a colori e accessibili; preferenze modificabili.

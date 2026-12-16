@@ -1605,27 +1605,26 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 
 /* A tiny, non-blocking confirmation, independent of the modal/navigation tree. */
 .event-save-celebration{position:fixed;z-index:90;top:calc(env(safe-area-inset-top,0px) + 62px);left:50%;transform:translateX(-50%);pointer-events:none;display:flex;align-items:center;justify-content:center;gap:7px;max-width:92vw;min-height:74px;padding:7px 12px;isolation:isolate}
-.event-save-celebration::before{content:"";position:absolute;inset:-8px -12px;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--gold) 50%,transparent),transparent 72%);animation:event-save-shine 1.4s ease both}
-.event-save-art{position:relative;display:grid;place-items:center;width:58px;height:58px;animation:event-save-pop 1.4s ease both;filter:drop-shadow(0 3px 4px #0003)}
+.event-save-celebration::before{content:"";position:absolute;inset:-8px -12px;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--gold) 50%,transparent),transparent 72%);animation:event-save-shine 2.6s ease both}
+.event-save-art{position:relative;display:grid;place-items:center;width:58px;height:58px;animation:event-save-pop 2.6s ease both;filter:drop-shadow(0 3px 4px #0003)}
 .event-save-art svg{width:100%;height:100%;overflow:visible}
 .event-save-celebration[data-multiple] .event-save-art{width:clamp(35px,12vw,50px);height:auto;aspect-ratio:1}
-.event-save-art::before,.event-save-art::after{content:"✦";position:absolute;color:#e8c879;font-size:15px;line-height:1;text-shadow:0 0 6px #f4d893;animation:event-save-spark 1.4s ease both}
+.event-save-art::before,.event-save-art::after{content:"✦";position:absolute;color:#e8c879;font-size:15px;line-height:1;text-shadow:0 0 6px #f4d893;animation:event-save-spark 2.6s ease both}
 .event-save-art::before{top:-3px;left:-4px}.event-save-art::after{bottom:0;right:-4px;font-size:11px}
-@keyframes event-save-pop{0%{opacity:0;transform:translateY(12px) scale(.5)}18%{opacity:1;transform:translateY(0) scale(1.13) rotate(-7deg)}33%{transform:translateY(-5px) scale(1.07) rotate(6deg);filter:drop-shadow(0 0 9px #f2d59499)}48%,65%{opacity:1;transform:translateY(0) scale(1.03) rotate(0)}100%{opacity:0;transform:translateY(-16px) scale(.92)}}
-@keyframes event-save-shine{0%,100%{opacity:0;scale:.7}28%,55%{opacity:.9;scale:1}}
-@keyframes event-save-spark{0%,13%,100%{opacity:0;scale:.6}35%,55%{opacity:1;scale:1.12}}
+@keyframes event-save-pop{0%{opacity:0;transform:translateY(12px) scale(.5)}12%{opacity:1;transform:translateY(0) scale(1.13) rotate(-7deg)}23%{transform:translateY(-5px) scale(1.07) rotate(6deg);filter:drop-shadow(0 0 9px #f2d59499)}36%,76%{opacity:1;transform:translateY(0) scale(1.03) rotate(0)}100%{opacity:0;transform:translateY(-16px) scale(.92)}}
+@keyframes event-save-shine{0%,100%{opacity:0;scale:.7}20%,70%{opacity:.9;scale:1}}
+@keyframes event-save-spark{0%,8%,100%{opacity:0;scale:.6}23%,68%{opacity:1;scale:1.12}}
 @media(prefers-reduced-motion:reduce){.event-save-art,.event-save-celebration::before,.event-save-art::before,.event-save-art::after{animation:none}.event-save-art::before,.event-save-art::after{display:none}}
-/* Use the free space on the upper-right of the paw, without changing its hit areas. */
-.home-instant-shortcuts{display:flex;align-items:center;justify-content:center;gap:6px;grid-column:1/-1}
-.daily-counters.paw-menu .home-instant-shortcuts{position:absolute;top:3%;right:0;width:22%;height:34%;flex-direction:column;justify-content:center;gap:0;z-index:2}
-.home-instant-shortcuts button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;border:0;border-radius:14px;background:transparent;color:var(--ink);padding:3px;min-width:44px;min-height:44px;line-height:1.1}
-.home-instant-shortcuts button svg{width:31px;height:31px;filter:drop-shadow(0 2px 2px #0002)}
-.home-instant-shortcuts button small{font-size:10px;font-weight:650}
-.home-instant-shortcuts button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--soft) 55%,transparent)}
+/* Detached icon-only shortcut trail at the right edge, outside the paw pads. */
+.home-instant-shortcuts{display:flex;align-items:center;justify-content:flex-end;gap:7px;grid-column:1/-1}
+.daily-counters.paw-menu .home-instant-shortcuts{position:absolute;top:0;right:-4px;width:48px;height:auto;flex-direction:column;justify-content:flex-start;gap:4px;z-index:2}
+.home-instant-shortcuts button{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);border-radius:16px;background:color-mix(in srgb,var(--soft) 23%,transparent);color:var(--ink);padding:4px;line-height:1}
+.home-instant-shortcuts button svg{width:30px;height:30px;filter:drop-shadow(0 2px 3px #0002)}
+.home-instant-shortcuts button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--soft) 65%,transparent);border-color:var(--accent)}
 .home-instant-shortcuts button:active svg{transform:scale(.91)}
-.daily-counters.paw-menu .home-instant-shortcuts button{flex-direction:row;width:100%;gap:3px;padding:2px;justify-content:flex-start}
-.daily-counters.paw-menu .home-instant-shortcuts button svg{width:clamp(23px,6.6vw,31px);height:auto;flex:none}
-@media(max-width:370px){.daily-counters.paw-menu .home-instant-shortcuts button small{font-size:9px}.daily-counters.paw-menu .home-instant-shortcuts button{gap:1px}}
+.daily-counters.paw-menu .home-instant-shortcuts button:first-child{align-self:flex-end;rotate:4deg}
+.daily-counters.paw-menu .home-instant-shortcuts button:last-child{align-self:flex-start;rotate:-5deg}
+@media(max-width:350px){.daily-counters.paw-menu .home-instant-shortcuts{right:-5px;width:44px;gap:2px}.home-instant-shortcuts button svg{width:27px;height:27px}}
 /* At most four shortcuts per row, centered inside the care halo. */
 .favorite-care-halo button{flex-basis:calc((100% - 15px)/4)}
 .favorite-other button{flex-basis:calc((100% - 15px)/4)}
@@ -1655,15 +1654,55 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 .dialog:has(form) .entry-field-icon svg{width:29px;height:29px}
 .dialog:has(form) .entry-choice[aria-pressed=true]{border-color:var(--editor-tint,var(--accent));background:color-mix(in srgb,var(--editor-tint,var(--accent)) 19%,var(--paper))}
 .dialog:has(form) .entry-edit-bubble{border-color:color-mix(in srgb,var(--editor-tint,var(--accent)) 50%,var(--line))}
-.editor-hero{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid color-mix(in srgb,var(--editor-tint,var(--accent)) 45%,var(--line));border-radius:24px 24px 24px 10px;background:linear-gradient(125deg,color-mix(in srgb,var(--editor-tint,var(--accent)) 20%,var(--paper)),var(--paper));margin:4px 0 13px}
-.editor-hero-art{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--editor-tint,var(--accent)) 12%,var(--paper))}
-.editor-hero-art svg{width:43px;height:43px}
-.editor-hero strong,.editor-hero small{display:block;overflow-wrap:anywhere}
-.editor-hero small{font-size:12px;color:var(--muted);margin-top:3px}
-.editor-section{margin:9px 0;padding:9px 10px 10px;border:1px solid color-mix(in srgb,var(--editor-tint,var(--accent)) 20%,var(--line));border-radius:18px;background:color-mix(in srgb,var(--editor-tint,var(--accent)) 5%,var(--paper))}
-.editor-section h3{display:flex;align-items:center;gap:7px;margin:0 0 7px;font-size:13px;font-weight:700;color:var(--ink)}
-.editor-section h3 svg{width:23px;height:23px}
-.editor-section>.fields{margin:0;gap:7px}
+/* Illustrated edit tiles: values at a glance, complete labels only inside the editor. */
+.dialog :is(#planForm,#eventForm,#profileForm) .fields{gap:7px;margin:6px 0}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile{--tile-tint:var(--editor-tint,var(--accent));min-width:0;align-self:stretch}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile:is([data-entry-field="start"],[data-entry-field="end"],[data-entry-field="intervalAmount"],[data-entry-field="intervalUnit"],[data-entry-field="at"],[data-entry-field="followup"],[data-entry-field="birth"],[data-entry-field="adoption"],[data-entry-field="mealLunch"],[data-entry-field="mealDinner"]){--tile-tint:#c1a369}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile:is([data-entry-field="notes"],[data-entry-field="note"],[data-entry-field="title"],[data-entry-field="greeting"]){--tile-tint:#ab94bd}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile:not(.entry-primary){grid-column:auto}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile:has(>.entry-field-trigger[aria-expanded=true]),.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile:has(.entry-choice-fold[open]){grid-column:1/-1}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-trigger{
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;position:relative;
+ min-height:82px;height:100%;padding:6px 5px 7px;text-align:center;border-radius:20px 17px 19px 15px;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--tile-tint) 18%,var(--paper)),color-mix(in srgb,var(--tile-tint) 5%,var(--paper)));
+ border-color:color-mix(in srgb,var(--tile-tint) 24%,var(--line));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 50%,transparent),0 2px 8px #0000000a
+}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-icon{width:39px;height:39px;border-radius:44% 53% 46% 52%;background:color-mix(in srgb,var(--tile-tint) 24%,var(--paper));flex:none;box-shadow:0 2px 4px #0000000c}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-icon svg{width:32px;height:32px;filter:drop-shadow(0 2px 1px #0001)}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-copy{min-width:0;width:100%;flex:none}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-copy strong{font-size:10px;font-weight:650;color:var(--muted);line-height:1.15}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-value{font-size:11px;font-weight:700;color:var(--ink);line-height:1.2;margin-top:3px}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .sliding-label{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .sliding-label>span{display:inline;animation:none}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-plus{position:absolute;top:5px;right:7px;font-size:13px;opacity:.65}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-trigger:active .entry-field-icon{scale:.93}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-trigger[aria-expanded=true]{height:auto;min-height:48px;flex-direction:row;text-align:left;padding:7px 12px;gap:9px}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-trigger[aria-expanded=true] .entry-field-copy{width:auto;flex:1}
+.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-edit-bubble{width:100%;margin:6px 0}
+.entry-edit-label{display:block;color:var(--ink);font-size:13px;margin:0 0 7px;font-weight:650}
+.entry-choice-fold{min-width:0;height:100%}
+.entry-choice-fold>summary{list-style:none;cursor:pointer}
+.entry-choice-fold>summary::-webkit-details-marker{display:none}
+.entry-choice-fold[open]>.entry-field-trigger{min-height:48px!important;height:auto!important;flex-direction:row!important;text-align:left!important;padding:7px 12px!important;gap:9px!important}
+.entry-choice-fold[open]>.entry-field-trigger .entry-field-copy{width:auto!important;flex:1!important}
+.entry-choice-fold[open] .entry-choice-caption{margin-top:7px;font-weight:650}
+.entry-choice-fold[open] .entry-field-plus{rotate:45deg}
+.entry-choice-fold .entry-choice-grid{padding:3px 0}
+.entry-choice-fold .entry-choice-grid .entry-choice{min-height:53px}
+#planForm .plan-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch;margin:4px 0}
+#planForm .plan-tiles>.entry-visual-tile{grid-column:auto}
+#planForm .plan-tiles>.entry-visual-tile:has(>.entry-field-trigger[aria-expanded=true]),#planForm .plan-tiles>.entry-visual-tile:has(.entry-choice-fold[open]){grid-column:1/-1}
+#planForm .plan-tiles>.check,#planForm .plan-tiles>.meal-schedule-fields{grid-column:1/-1}
+#planForm .plan-tiles>.editor-help{grid-column:span 2;align-self:stretch;display:flex;flex-direction:column;justify-content:center;margin:0;padding:9px}
+#planForm .plan-tiles>.editor-help[open]{grid-column:1/-1}
+#planForm .plan-tiles>.editor-help summary svg{width:26px;height:26px;flex:none}
+#planForm .plan-tiles>.editor-help summary{gap:7px;font-size:11px}
+#planForm .plan-tiles>.editor-help summary span{flex:1}
+#planForm .meal-schedule-fields{margin:0;padding:7px;border-radius:16px}
+#planForm .meal-schedule-times{gap:6px}
+#planForm .meal-schedule-fields>p{margin:4px 0 0;font-size:11px}
+#planForm .form-actions{margin-top:9px}
+@media(max-width:340px){.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-trigger{padding-inline:3px}.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-icon{width:35px;height:35px}.dialog :is(#planForm,#eventForm,#profileForm) .entry-visual-tile .entry-field-icon svg{width:29px;height:29px}}
 .editor-help{margin:10px 0;color:var(--muted);border:1px dashed var(--line);border-radius:16px;padding:8px 10px;background:color-mix(in srgb,var(--paper) 70%,var(--soft))}
 .editor-help summary{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:650;cursor:pointer;list-style:none}
 .editor-help summary::-webkit-details-marker{display:none}
@@ -1672,7 +1711,17 @@ button.story-metric[aria-expanded="true"]{border-color:var(--accent)}
 #planForm .form-actions{justify-content:space-between;align-items:center}
 #planForm .form-actions .btn[type=submit]{flex:1;min-width:0}
 #planForm .form-actions .btn.danger{background:transparent;border:1px solid color-mix(in srgb,#c57f79 62%,var(--line));color:var(--ink)}
-.dialog:has(.event-entry) .entry-guide{padding:10px 12px;border-radius:22px 22px 22px 8px;background:color-mix(in srgb,var(--editor-tint,var(--accent)) 12%,var(--paper));border:1px solid color-mix(in srgb,var(--editor-tint,var(--accent)) 30%,var(--line))}
+.dialog:has(.event-entry) .entry-guide{justify-content:center;margin:0 0 7px;padding:3px 0;border:0;background:none;gap:6px}
+.dialog:has(.event-entry) .entry-guide>span{width:42px;height:42px;transform:rotate(-5deg);background:color-mix(in srgb,var(--editor-tint,var(--accent)) 14%,var(--paper))}
+.dialog:has(.event-entry) .entry-guide>span svg{width:35px;height:35px}
+.dialog:has(.event-entry) .entry-guide>strong{font-size:12px;max-width:70%;color:var(--muted);font-weight:600}
+.dialog :is(#eventForm,#profileForm) .fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dialog :is(#eventForm,#profileForm) .fields>.entry-primary{grid-column:1/-1}
+.dialog :is(#eventForm,#profileForm) .fields>.entry-visual-tile:only-child{grid-column:1/-1}
+.dialog :is(#eventForm,#profileForm) .fields>.entry-visual-tile:has(>.entry-field-trigger[aria-expanded=true]),.dialog :is(#eventForm,#profileForm) .fields>.entry-visual-tile:has(.entry-choice-fold[open]){grid-column:1/-1}
+.dialog :is(#eventForm,#profileForm) .fields>.entry-picks,.dialog :is(#eventForm,#profileForm) .fields>.full:not(.entry-field){grid-column:1/-1}
+.dialog :is(#eventForm,#profileForm) .entry-toolbox{margin-top:6px}
+.dialog :is(#eventForm,#profileForm) .form-actions{margin-top:8px}
 </style><style>.myhome-advanced:not([open]) > :not(summary){display:none!important}</style><style>[data-cloud-local-only][hidden],[data-cloud-account][hidden],[data-cloud-connect][hidden]{display:none!important}</style><style>header .my-home-return{display:inline-grid;place-items:center;width:25px;min-width:25px;height:34px;border-radius:9px;font:23px/1 system-ui;color:var(--ink);text-decoration:none;opacity:.65;flex:none}header .my-home-return:hover,header .my-home-return:focus-visible{opacity:1;background:var(--soft)}.standard-walk{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px;color:var(--accent);min-width:48px;min-height:48px;line-height:1.05;position:relative;border-radius:16px;background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .standard-walk svg{width:34px;height:34px}.standard-walk small{font-size:10px;font-weight:700}.standard-walk>span{position:absolute;top:0;right:1px;font-size:13px;color:var(--accent)}
 .daily-counters.paw-menu .standard-walk{position:absolute;left:1%;bottom:8%;width:22%;max-width:78px;z-index:2;background:transparent}
@@ -1749,7 +1798,7 @@ function celebrateEventSave(rows){
    const item=document.createElement('span');item.className='event-save-art';item.dataset.eventType=type;
    item.innerHTML=type==='meal'?kibbleIcon():cuteEventArt(type==='training'?'ball':type);
    shell.append(item);
-   setTimeout(()=>{item.remove();if(!shell.children.length)shell.remove();else shell.toggleAttribute('data-multiple',shell.children.length>1);},1400);
+   setTimeout(()=>{item.remove();if(!shell.children.length)shell.remove();else shell.toggleAttribute('data-multiple',shell.children.length>1);},2600);
   }
   // Rapid successive saves animate side-by-side rather than replacing each other.
   while(shell.children.length>5)shell.firstElementChild.remove();
@@ -3420,7 +3469,7 @@ function homeProgress(m,due){
  return '<div class="home-progress-wrap" aria-label="Progresso della giornata"><div class="home-progress-compact"><span class="home-progress-caption">La nostra giornata</span><div class="companion-track" role="progressbar" aria-label="Riferimenti giornalieri raggiunti" aria-valuenow="'+p.percent+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+p.percent+'%"></span></div><b>'+p.completed+'/'+p.goals.length+'</b></div><div class="progress-mini-row">'+mini+'</div></div>';
 }
 function homeInstantShortcuts(){
- return '<div class="home-instant-shortcuts" role="group" aria-label="Registrazioni rapide">'+instantShortcutTypes.map(type=>'<button type="button" data-new="'+type+'" aria-label="'+esc(C[type].label)+'">'+cuteEventArt(type)+'<small>'+(type==='purchase'?'Acquisto':'Gioco')+'</small></button>').join('')+'</div>';
+ return '<div class="home-instant-shortcuts" role="group" aria-label="Registrazioni rapide">'+instantShortcutTypes.map(type=>'<button type="button" data-new="'+type+'" aria-label="'+esc(C[type].label)+'" title="'+esc(C[type].label)+'">'+cuteEventArt(type==='training'?'ball':type)+'</button>').join('')+'</div>';
 }
 function routineTapGuide(selected){
  return `${selected.length?'':'<p class="muted">Scegli i contatori con Personalizza.</p>'}<div class="routine-footer">${selected.length?amaraGuideButton('routine','Tocchi'):''}<details class="routine-day-help"><summary>🕒 Giornata 02:00 – 02:00</summary><div class="tap-guide routine-day-bubble"><strong>Quando inizia la giornata?</strong><p>La giornata dell’app inizia alle 02:00. A quell’ora ripartono i contatori di attività e cure. Un pasto o una dose registrati all’01:30 contano ancora per il giorno prima.</p></div></details></div>`;
@@ -4689,7 +4738,23 @@ const entryChoiceIcons={
 function entryChoiceContent(label,icon){
  return `<span class="entry-choice-icon" aria-hidden="true">${/^[a-z]+$/.test(icon)?cuteEventArt(icon):esc(icon)}</span><span>${esc(label)}</span>`;
 }
-const entryIllustrations={name:'profile',dose:'dose',product:'dose',start:'calendar',end:'calendar',intervalAmount:'calendar',notes:'note',note:'note',title:'note',kg:'weight',symptom:'health',severity:'health',cost:'coin',activity:'training'};
+const entryIllustrations={name:'profile',dose:'dose',product:'dose',start:'calendar',end:'calendar',intervalAmount:'calendar',intervalUnit:'calendar',quantity:'dose',grams:'weight',distance:'walk',poop:'poop',pee:'pee',followup:'calendar',finished:'calendar',doctor:'vet',reaction:'health',birth:'calendar',adoption:'calendar',notes:'note',note:'note',title:'note',kg:'weight',symptom:'health',severity:'health',cost:'coin',activity:'training'};
+const compactEntryForms=new Set(['planForm','eventForm','profileForm']);
+const entryShortLabels={name:'Nome',dose:'Dose',product:'Prodotto',start:'Inizio',end:'Fine',intervalAmount:'Ogni',intervalUnit:'Frequenza',notes:'Note',note:'Note',title:'Titolo',kg:'Peso (kg)',symptom:'Sintomo',severity:'Intensità',cost:'Prezzo (€)',activity:'Attività',at:'Data e ora',birth:'Nascita',adoption:'Insieme dal',breed:'Razza',greeting:'Saluto',quantity:'Quantità',grams:'Grammi',distance:'Distanza',place:'Luogo',poop:'Cacche',pee:'Pipì',count:'Numero',certainty:'Certezza',stool:'Feci',color:'Colore',quality:'Aspetto',appetite:'Appetito',reaction:'Reazione',doctor:'Veterinario',followup:'Prossima data',reason:'Motivo',result:'Esito',kind:'Categoria',bags:'Sacchi',bagKg:'Kg / sacco',finished:'Fine scorta',shop:'Negozio',durationText:'Durata',mealLunch:'Pranzo',mealDinner:'Cena',mood:'Umore'};
+function compactEntryLabel(control,label){return control.form?.id==='planForm'&&control.name==='name'?'Cura':entryShortLabels[control.name]||label;}
+function compactEntryValue(control){
+ if(!control.value)return '';
+ if(control.type==='date'||control.type==='datetime-local'){
+  const d=new Date(control.type==='date'?control.value+'T12:00':control.value);
+  if(Number.isFinite(d.getTime()))return d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'2-digit'})+(control.type==='datetime-local'?' · '+timeText(d):'');
+ }
+ return entryValue(control);
+}
+function choiceSymbol(control,option){
+ const index=choices[control.name]?.indexOf(option?.value)??option?.index;
+ return entryChoiceIcons[control.name]?.[index]||entryIllustrations[control.name]||'note';
+}
+function choiceSymbolHTML(symbol){return /^[a-z]+$/.test(symbol)?cuteEventArt(symbol):esc(symbol);}
 const entryIcons={symptom:'💗',severity:'💗',notes:'✍️',note:'✍️',name:'🐾',title:'✏️',cost:'🪙',kg:'⚖️',place:'📍',activity:'🎾',hQ:'🔎'};
 function entryButton(label,className){
  const button=document.createElement('button');
@@ -4705,15 +4770,22 @@ function entryValue(control){
  }
  return control.value;
 }
-function refreshEntry({control,trigger,answers,value}){
+function refreshEntry({control,trigger,answers,value,compact,choiceSummary,choiceIcon,choiceValue,label}){
  if(answers){
   answers.querySelectorAll('button').forEach(button=>{
    button.setAttribute('aria-pressed',String(button.dataset.value===control.value));
    button.disabled=control.disabled;
   });
+  if(choiceSummary){
+   const option=control.selectedOptions[0];
+   choiceIcon.innerHTML=choiceSymbolHTML(choiceSymbol(control,option));
+   choiceValue.textContent=option?.value?option.label:'';
+   choiceSummary.setAttribute('aria-label',label+': '+(option?.label||'Non indicato'));
+  }
   return;
  }
- value.textContent=entryValue(control);
+ value.textContent=compact?compactEntryValue(control):entryValue(control);
+ if(compact)trigger.setAttribute('aria-label',label+(control.value?': '+entryValue(control):''));
  updateSlidingLabels(trigger);
  trigger.disabled=control.disabled;
 }
@@ -4747,7 +4819,8 @@ function openEntryEditor(state){
  draft.setAttribute('aria-label',label);draft.value=control.value;
  const done=entryButton('Fatto','btn small'),cancel=entryButton('Annulla','btn outline small');
  const actions=document.createElement('div');actions.className='entry-bubble-actions';
- actions.append(cancel,done);panel.append(draft,actions);card.append(panel);
+ const heading=document.createElement('strong');heading.className='entry-edit-label';heading.textContent=label;
+ actions.append(cancel,done);if(state.compact)panel.append(heading);panel.append(draft,actions);card.append(panel);
  trigger.setAttribute('aria-expanded','true');activeEntry={...state,panel,draft};
  done.onclick=()=>closeEntryEditor(true);cancel.onclick=()=>closeEntryEditor(false);
  draft.addEventListener('keydown',event=>{
@@ -4767,7 +4840,9 @@ function compactEntryControls(root){
   card.className='entry-field';source.className='entry-original';source.hidden=true;
   if(oldLabel?.classList.contains('full'))card.classList.add('full');
   original.before(card);card.append(source);source.append(original);
-  const state={control,card,label};
+  const compact=compactEntryForms.has(control.form?.id)&&!!control.closest('#dialogBody');
+  const state={control,card,label,compact};
+  if(compact){card.classList.add('entry-visual-tile');card.dataset.entryField=control.name;}
   entryControls.set(control,state);
   if(control.tagName==='SELECT'){
    const caption=document.createElement('span'),answers=document.createElement('div');
@@ -4781,23 +4856,28 @@ function compactEntryControls(root){
     const button=entryButton('','entry-choice');button.dataset.value=option.value;
     const index=choices[control.name]?.indexOf(option.value)??option.index;
     button.innerHTML=entryChoiceContent(option.label,entryChoiceIcons[control.name]?.[index]||'—');
-    button.onclick=()=>{if(closeEntryEditor(true,false)&&control.isConnected){commitEntryChoice(state,option.value);refreshEntry(state);}};
+    button.onclick=()=>{if(closeEntryEditor(true,false)&&control.isConnected){commitEntryChoice(state,option.value);refreshEntry(state);if(state.choiceFold){state.choiceFold.open=false;state.choiceSummary.focus({preventScroll:true});}}};
     answers.append(button);
    }
-   card.append(caption,answers);
+   if(compact){
+    const fold=document.createElement('details'),summary=document.createElement('summary'),icon=document.createElement('span'),copy=document.createElement('span'),title=document.createElement('strong'),value=document.createElement('small'),plus=document.createElement('span');
+    fold.className='entry-choice-fold';summary.className='entry-field-trigger';icon.className='entry-field-icon';icon.setAttribute('aria-hidden','true');copy.className='entry-field-copy';title.textContent=compactEntryLabel(control,label);value.className='entry-field-value';plus.className='entry-field-plus';plus.textContent='+';plus.setAttribute('aria-hidden','true');
+    copy.append(title,value);summary.append(icon,copy,plus);fold.append(summary,caption,answers);card.append(fold);
+    Object.assign(state,{choiceFold:fold,choiceSummary:summary,choiceIcon:icon,choiceValue:value});
+   }else card.append(caption,answers);
   }else{
    const guide=['kg','symptom'].includes(control.name)&&control.form?.querySelector('.entry-guide');
-   state.label=guide&&control.name==='symptom'?guide.querySelector('strong').textContent:label;
+   state.label=guide&&control.name==='symptom'?(guide.querySelector('strong').dataset.fullPrompt||guide.querySelector('strong').textContent):label;
    const trigger=entryButton('','entry-field-trigger'),icon=document.createElement('span');
    const copy=document.createElement('span'),title=document.createElement('strong'),value=document.createElement('small');
    icon.className='entry-field-icon';icon.setAttribute('aria-hidden','true');
    icon.textContent=entryIcons[control.id||control.name]||
     (control.type.includes('date')?'📅':control.type==='time'?'🕒':control.type==='password'?'🔒':control.type==='email'?'✉️':'✎');
    const artKey=control.form?.id==='planForm'&&control.name==='name'?'dose':control.name==='product'&&control.form?.dataset.entryType?control.form.dataset.entryType:entryIllustrations[control.name]||(control.type.includes('date')?'calendar':'');
-   if(artKey)icon.innerHTML=cuteEventArt(artKey);
+   if(artKey)icon.innerHTML=control.form?.id==='planForm'&&control.name==='name'&&control.value?careIcon(control.value):cuteEventArt(artKey);
    title.className='sliding-label';value.className='entry-field-value sliding-label';
    const labelText=document.createElement('span'),valueText=document.createElement('span');
-   labelText.textContent=state.label;title.append(labelText);value.append(valueText);
+   labelText.textContent=compact?compactEntryLabel(control,state.label):state.label;title.append(labelText);value.append(valueText);
    const plus=document.createElement('span');plus.className='entry-field-plus';plus.textContent='+';plus.setAttribute('aria-hidden','true');
    copy.className='entry-field-copy';copy.append(title,value);trigger.append(icon,copy,plus);
    trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','entryBubble'+(++entryBubbleIndex));
@@ -4922,7 +5002,7 @@ function eventEntryBody(type,e,data,shared){
  const mediaGroup=inlineMedia?'':`<details class="entry-options"><summary>${cuteEventArt('memory')}<span>Foto e video</span></summary>${media}</details>`;
  const games=type==='training'?`<div class="entry-picks entry-choice-grid entry-choices-paired game-picks" role="group" aria-label="Idee per il gioco">${gameSuggestions.map(([icon,value])=>`<button type="button" class="entry-choice" data-game-choice="${esc(value)}" aria-pressed="${value===data.activity}">${entryChoiceContent(value,icon)}</button>`).join('')}</div>`:'';
  return `<form id="eventForm" class="event-entry" data-entry-type="${type}">
- <div class="entry-guide"><span aria-hidden="true">${cuteEventArt(type)}</span><strong>${esc(prompt)}</strong></div>
+ <div class="entry-guide"><span aria-hidden="true">${cuteEventArt(type)}</span><strong data-full-prompt="${esc(prompt)}" ${['meal','memory'].includes(type)?'':'hidden'}>${esc(prompt)}</strong></div>
  ${mealData}${games}
  <div class="fields entry-main-fields">${mainFields.map(renderField).join('')}${type==='meal'?extrasFields(e):''}${type==='purchase'?'<div class="full notice" id="purchasePreview" hidden></div>':''}</div>
  ${inlineMedia?media:''}
@@ -5116,18 +5196,16 @@ function editPlan(p=null){
   const q=p?careInterval(p):{unit:'hours',amount:24};
   const unit=q?.unit||'hours',amount=q?.amount||24,times=validMealTimes(p?.mealTimes)||DEFAULT_MEAL_TIMES;
   modal(p?'Modifica programma':'Nuovo programma di cura',`<form id="planForm">
-  <div class="editor-hero"><span class="editor-hero-art">${p?careIcon(p.name):cuteEventArt('dose')}</span><div><strong>${esc(p?.name||'Una nuova cura')}</strong></div></div>
-  <section class="editor-section"><h3>${cuteEventArt('dose')} Cura e prodotto</h3><div class="fields">
+  <div class="fields plan-tiles">
     <label class="full">Nome della cura / prodotto<input name="name" required placeholder="Es. Antiparassitario" value="${esc(p?.name||'')}"></label>
     <label class="full">Dose e modalità (come indicate)<input name="dose" placeholder="Es. quantità prescritta" value="${esc(p?.dose||'')}"></label>
-    </div></section><section class="editor-section"><h3>${cuteEventArt('calendar')} Quando e quanto spesso</h3><div class="fields">
     <label class="full">Prima somministrazione<input type="datetime-local" name="start" required value="${esc(p?.start||localDT())}"></label>
     ${!p?`<label class="check full"><input type="checkbox" name="alreadyDone"> Ho già effettuato la somministrazione nella data indicata</label>`:''}
     <label id="planAmountLabel">Ripeti ogni<input name="intervalAmount" type="number" min="${unit==='hours'?'.25':'1'}" step="${unit==='hours'?'.25':'1'}" required value="${esc(amount)}"></label>
     <label>Unità<select name="intervalUnit">${[['hours','Ore'],['days','Giorni'],['weeks','Settimane'],['months','Mesi'],['meals','Ai pasti']].map(([v,l])=>`<option value="${v}" ${v===unit?'selected':''}>${l}</option>`).join('')}</select></label>
     <div class="full meal-schedule-fields" id="mealScheduleFields" ${unit==='meals'?'':'hidden'}><b>Orari dei pasti</b><div class="meal-schedule-times"><label>Pranzo<input name="mealLunch" type="time" value="${esc(times[0])}"></label><label>Cena<input name="mealDinner" type="time" value="${esc(times[1])}"></label></div><p class="muted">Gli orari si ripetono ogni giorno, anche quando registri un pasto in ritardo.</p></div><label class="full">Data fine (facoltativa)<input name="end" type="date" value="${esc(p?.end||'')}"></label>
-    </div></section><section class="editor-section"><h3>${cuteEventArt('note')} Istruzioni</h3><div class="fields"><label class="full">Note / istruzioni<textarea name="notes">${esc(p?.notes||'')}</textarea></label></div></section>
-  <details class="editor-help"><summary>Come vengono calcolate le scadenze?</summary><p>Con la cadenza ai pasti, gli orari rimangono fissi e non vengono rinviati dalla registrazione. Per le altre cadenze la prossima scadenza si calcola dall'ultima somministrazione effettiva. Se scegli mesi, viene usato il mese di calendario (non 30 giorni fissi). Per i mesi più corti si usa l'ultimo giorno disponibile. Lascia la data fine vuota per un programma continuativo. Rispetta gli intervalli indicati per il prodotto.</p></details><div class="form-actions">${p?`<button type="button" class="btn danger" data-delete-plan="${esc(p.id)}">Elimina programma</button>`:''}<button class="btn" type="submit">Salva programma</button></div></form>`);
+    <label class="full">Note / istruzioni<textarea name="notes">${esc(p?.notes||'')}</textarea></label>
+  <details class="editor-help"><summary>${cuteEventArt('calendar')}<span>Scadenze</span></summary><p>Con la cadenza ai pasti, gli orari rimangono fissi e non vengono rinviati dalla registrazione. Per le altre cadenze la prossima scadenza si calcola dall'ultima somministrazione effettiva. Se scegli mesi, viene usato il mese di calendario (non 30 giorni fissi). Per i mesi più corti si usa l'ultimo giorno disponibile. Lascia la data fine vuota per un programma continuativo. Rispetta gli intervalli indicati per il prodotto.</p></details></div><div class="form-actions">${p?`<button type="button" class="btn danger" data-delete-plan="${esc(p.id)}">Elimina programma</button>`:''}<button class="btn" type="submit">Salva programma</button></div></form>`);
   const form=$('#planForm'),amountInput=form.elements.intervalAmount,unitInput=form.elements.intervalUnit;
   let cadenceTouched=!!p;
   const syncSchedule=()=>{const meals=unitInput.value==='meals';$('#mealScheduleFields').hidden=!meals;$('#planAmountLabel').hidden=meals;amountInput.disabled=meals;amountInput.required=!meals;amountInput.min=unitInput.value==='hours'?'.25':'1';amountInput.step=unitInput.value==='hours'?'.25':'1';form.elements.mealLunch.required=meals;form.elements.mealDinner.required=meals;};

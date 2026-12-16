@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] v203: provare animazioni 2,6 s, due icone isolate sul bordo destro, tessere compatte, apertura e salvataggio dei valori, selezione frequenza e orari pasti, e i due temi. Test Node mirati superati; collaudo visivo Android aperto.
 - [ ] v202: verificare su Android il feedback delle categorie, salvataggi rapidi, Giro completo, prima dose, movimento ridotto, preferiti 4+3 e scorciatoie in alto; controllare moduli e scelta delle cadenze nei due temi e aggiornamento della PWA. Test Node mirati superati; browser reale non disponibile nel collaudo.
 - [ ] v201 / My Home v145: verificare Home → sezione → dettaglio → Home (freccia e tasto Indietro) → altra sezione → Home → uscita, in PWA autonoma e da My Home. Test Node mirati superati; dispositivo reale ancora da verificare.
 - [ ] Link crocchette v200: provare su Android la scorciatoia Home e il pulsante in «Scorte di crocchette», con indirizzo vuoto e dopo la modifica e il riavvio, anche da My Home.

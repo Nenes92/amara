@@ -34,7 +34,7 @@ class Element {
  assert.equal(body.children.length,0,'no confirmation before commit');
  transactions[0].oncomplete();assert.equal(await success,1);
  assert.equal(body.children[0].children[0].dataset.eventType,'pee');
- assert.equal(timers[0].delay,1400);
+ assert.equal(timers[0].delay,2600);
  const failure=run("saveDiaryEvent({type:'meal'})");
  transactions[1].onabort();
  await assert.rejects(failure);assert.equal(body.children[0].children.length,1,'abort adds no animation');
@@ -51,6 +51,11 @@ class Element {
  assert.match(run('favoriteIconGroups()'),/favorite-seven/);
  assert.doesNotMatch(run('favoriteIconGroups()'),/data-new="purchase"|data-new="training"/);
  assert.match(run('homeInstantShortcuts()'),/data-new="purchase".*data-new="training"/);
+ assert.doesNotMatch(run('homeInstantShortcuts()'),/<small>|<span>Acquisto|<span>Gioco/);
+ assert.match(run('homeInstantShortcuts()'),/aria-label="Acquisto".*aria-label="Educazione \/ gioco"/);
+ assert.match(run('homeInstantShortcuts()'),/<svg>ball<\/svg>/);
+ assert.match(html,/animation:event-save-pop 2\.6s/);
+
  context.profile={homeFavorites:['memory'],homeFavoritesLayout:2};
  assert.deepEqual(Array.from(run('favorites()')),['memory'],'customization after layout update is respected');
  // Compound and initial-dose commits precede visual confirmations.
@@ -62,5 +67,24 @@ class Element {
  const plan=range('function editPlan(','function registerDose(');
  for(const name of ['name','dose','start','alreadyDone','intervalAmount','intervalUnit','mealLunch','mealDinner','end','notes'])assert(plan.includes('name="'+name+'"'));
  assert.match(plan,/class="editor-help"/);
+ assert.match(plan,/class="fields plan-tiles"/);
+ assert.doesNotMatch(plan,/editor-hero|editor-section/);
+ Object.assign(context,{choices:{},timeText:()=> '12:00',dateText:()=> '14 agosto 2026',updateSlidingLabels(){}});
+ vm.runInContext(range('const entryChoiceIcons=','function commitEntryChoice('),context);
+ assert.equal(run("compactEntryLabel({form:{id:'planForm'},name:'name'},'Nome della cura / prodotto')"),'Cura');
+ assert.equal(run("compactEntryLabel({name:'start'},'Prima somministrazione')"),'Inizio');
+ assert.equal(run("compactEntryValue({type:'datetime-local',value:'2026-08-14T12:00'})"),'14/08/26 · 12:00');
+ assert.equal(run("compactEntryValue({type:'text',value:'1 pipetta'})"),'1 pipetta');
+ const selected={value:'months',label:'Mesi',index:3};
+ const summary=new Element(),icon={},value={},buttons=[new Element(),new Element()];
+ buttons[0].dataset.value='days';buttons[1].dataset.value='months';
+ context.testChoice={control:{name:'intervalUnit',value:'months',selectedOptions:[selected]},answers:{querySelectorAll:()=>buttons},choiceSummary:summary,choiceIcon:icon,choiceValue:value,label:'Unità'};
+ run('refreshEntry(testChoice)');
+ assert.equal(value.textContent,'Mesi');assert.equal(summary.attributes['aria-label'],'Unità: Mesi');
+ assert.equal(buttons[0].attributes['aria-pressed'],'false');assert.equal(buttons[1].attributes['aria-pressed'],'true');
+ assert.match(icon.innerHTML,/<svg>calendar<\/svg>/);
+ assert.match(html,/state\.choiceFold\.open=false/);
+ assert.match(html,/heading\.textContent=label/);
+
  console.log('OK: all categories, commit/abort, batch and rapid feedback, cleanup, favorite migration/customization, plan field preservation.');
 })().catch(err=>{console.error(err);process.exit(1)});
