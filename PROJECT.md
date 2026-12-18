@@ -31,3 +31,6 @@ Questa mappa deriva da file e commit osservati, non da test funzionali. Consulta
 
 ## Navigazione ad albero (v201)
 - La Home è la radice della cronologia; selezionare una scheda principale riporta prima alla radice e sostituisce il ramo precedente. Dialoghi e collegamenti contestuali mantengono i livelli. Quando aperta da My Home, delega i soli stati di navigazione al contenitore same-origin; niente guardia con doppio Indietro, nessuna modifica a dati o archivi. La radice non genera un livello fittizio; l’uscita autonoma segue la normale cronologia. Il contenitore con versione precedente continua a ricevere il messaggio di uscita esplicita, ma l’aggiornamento coordinato alla v145 è richiesto. Collaudo Android ancora aperto.
+
+## 2026-12-18 — Backup privato NAS
+- Copia JSON completa nel NAS, separata per app e archivio locale/dispositivo, una al giorno quando l’app è aperta, online e i dati disponibili. Conserva le copie precedenti; attivazione con chiave dedicata di sola scrittura. Nessun cambiamento a Firebase, archivi o recupero esistente. Installazione servizio e collaudo Android da completare.

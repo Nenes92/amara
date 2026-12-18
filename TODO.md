@@ -79,3 +79,5 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 
 - [ ] v197: verificare Ricordi 2/3/4 colonne, pinch e pulsanti, scorrimento verticale, foto aperta zoom e swipe, assenza di zoom globale, tessere eventi nei due temi e su schermi stretti.
 
+
+- [ ] v206: installazione backup NAS e collaudo su POCO/tablet, integrazione cloud già presente; verificare completezza e ripristino delle copie.

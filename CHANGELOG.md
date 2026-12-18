@@ -1,4 +1,8 @@
 # Registro modifiche
+
+## 2026-12-18 — Backup privato NAS (v206)
+- Copia JSON completa nel NAS, separata per app e archivio locale/dispositivo, una al giorno quando l’app è aperta, online e i dati disponibili. Conserva le copie precedenti; attivazione con chiave dedicata di sola scrittura. Nessun cambiamento a Firebase, archivi o recupero esistente. Installazione servizio e collaudo Android da completare.
+
 ## 2026-12-16 — Programmi più leggibili, scorciatoie al bordo (v205)
 - Acquisto e Gioco ancorati al margine destro dell'intera sezione, indipendenti dalla larghezza della zampa; conservati simboli e azioni.
 - Programma: righe illustrate compatte con altezza naturale, nome/dose insieme, inizio e frequenza in evidenza, fine e note affiancate; aperture richiudibili senza coprire i comandi. Calendario diretto conservato, frequenze rapide più chiare e opzione 12 ore. Eliminazione con icona accessibile e conferma invariata.
