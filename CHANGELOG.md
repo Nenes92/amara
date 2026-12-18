@@ -1,5 +1,8 @@
 # Registro modifiche
 
+## 2026-12-18 — Backup NAS condiviso (v208)
+- Una copia attuale e una precedente per app sul NAS, condivise tra dispositivi. Invio solo dopo una sincronizzazione completata; il NAS protegge i record mancanti e le scritture concorrenti.
+
 ## 2026-12-18 — Navigazione in basso anche su tablet (v207)
 - Le sei schede restano fisse in basso anche oltre 650 px e in orizzontale, con icone sopra le etichette, margine per l’area sicura e spazio al contenuto. Stile su telefono e comportamento delle schede, account, cloud e backup invariati.
 - Regole CSS verificate alle larghezze 360–1600 px con parser PostCSS; resa reale da confermare (browser locale indisponibile).
