@@ -57,6 +57,8 @@ html{background:var(--bg);min-height:100%;accent-color:var(--accent)}
 :root[data-theme="dark"] .nav button{color:#e0d2b8}
 :root[data-theme="dark"] .nav button.active{background:#c8d4a6;color:#354431}
 @media(max-width:650px){.nav{padding-bottom:calc(5px + env(safe-area-inset-bottom));}.nav .ni svg{width:21px;height:21px}}
+/* The main tabs stay at the bottom on tablet and wide screens too. */
+@media(min-width:651px){.shell{padding-bottom:calc(100px + env(safe-area-inset-bottom))}.nav{position:fixed;bottom:0;left:0;right:0;width:100%;max-width:1040px;z-index:5;margin:0 auto;border-radius:19px 19px 0 0;padding:5px 12px calc(5px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -5px 18px #514c3518}.nav button{display:flex;align-items:center;flex-direction:column;gap:2px;min-width:0;padding:8px 6px;font-size:12px}.nav .ni{margin:0}}
 
 /* Majella — faggeta, calcare, corteccia e acqua di torrente */
 :root{--stream:#4f7d80;--bark:#86684d;--hero:#e9dfc5;--hero-ink:#3e4533}

@@ -1,5 +1,9 @@
 # Registro modifiche
 
+## 2026-12-18 — Navigazione in basso anche su tablet (v207)
+- Le sei schede restano fisse in basso anche oltre 650 px e in orizzontale, con icone sopra le etichette, margine per l’area sicura e spazio al contenuto. Stile su telefono e comportamento delle schede, account, cloud e backup invariati.
+- Regole CSS verificate alle larghezze 360–1600 px con parser PostCSS; resa reale da confermare (browser locale indisponibile).
+
 ## 2026-12-18 — Backup privato NAS (v206)
 - Copia JSON completa nel NAS, separata per app e archivio locale/dispositivo, una al giorno quando l’app è aperta, online e i dati disponibili. Conserva le copie precedenti; attivazione con chiave dedicata di sola scrittura. Nessun cambiamento a Firebase, archivi o recupero esistente. Installazione servizio e collaudo Android da completare.
 
