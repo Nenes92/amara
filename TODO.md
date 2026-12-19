@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] Verificare su telefono e tablet il riepilogo aggiornato in My Home senza aprire l’app, anche al ritorno in primo piano e dopo perdita/ripristino della rete.
 - [ ] v207: verificare su Teclast in verticale/orizzontale e su POCO che barra e contenuti restino accessibili in entrambe le palette e durante le finestre modali.
 - [ ] v205: controllare in Android che Acquisto e Gioco siano sul bordo destro, che il programma non abbia spazi vuoti/sovrapposizioni e che frequenza, calendario, note, pulsanti e tema chiaro/scuro funzionino. Test Node e sintassi superati; browser reale non disponibile nel collaudo.
 - [ ] v204: provare nome/dose insieme, frequenze rapide e personalizzate (inclusi pasti), calendario con ora nei programmi e negli eventi, date facoltative e profilo, e scorciatoie a destra. Collaudo visivo Android aperto.
