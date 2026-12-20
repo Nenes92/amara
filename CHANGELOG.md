@@ -1,5 +1,9 @@
 # Registro modifiche
 
+## 2026-12-20 — Passeggiata completa (v213)
+- Uniformato il nome del pulsante, del feedback e della cronologia. Passeggiata e pasto restano record separati e atomici; vista unica quando entrambi sono nella stessa cronologia, dettagli con pasto associato e accesso alla sua scheda. Nuove registrazioni web esplicitamente collegate; widget e record legacy riconosciuti solo con un abbinamento univoco allo stesso istante. Nessuna riscrittura dello storico, nessun cambio dei conteggi.
+- Test Node e browser Chromium con dati fittizi superati; sincronizzazione effettiva e resa sul telefono da verificare.
+
 ## 2026-12-20 — Versione comune My Home (v210)
 - Numero di rilascio condiviso nel footer, controllo build locale e fallback offline. Cache shell aggiornata per il nuovo client; dati, sincronizzazione, backup e notifiche invariati. Test del contratto centralizzato eseguiti; verifica su dispositivo da completare.
 
