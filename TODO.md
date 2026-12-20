@@ -85,3 +85,5 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] v206: installazione backup NAS e collaudo su POCO/tablet, integrazione cloud già presente; verificare completezza e ripristino delle copie.
 
 - [ ] Verificare su telefono e tablet il backup NAS condiviso dopo aggiornamento del servizio (attuale/precedente, nessuna perdita di dati).
+
+- [ ] v210: verificare indicatore versione comune, aggiornamento incrociato e fallback offline su telefono e tablet.
