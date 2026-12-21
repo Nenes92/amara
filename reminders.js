@@ -14,7 +14,16 @@ function tasks(records,now,careState){
   if(parasite){const at=dateHour(c.next),before=dateHour(c.next,-1);add('due-'+p.id,'parasite',at,dateHour(c.next,1));add('before-'+p.id,'parasite-tomorrow',before,at)}
   else add('care-'+p.id,'care',c.next,Math.min(c.next+DAY,c.end+1));
  }
- for(const e of rows){const follow=e.data?.followup;if(typeof follow!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(follow))continue;const t=Date.parse(follow+'T12:00:00');if(!Number.isFinite(t))continue;const at=dateHour(t);add('visit-'+e.id,'followup',at,dateHour(t,1));add('beforevisit-'+e.id,'followup-tomorrow',dateHour(t,-1),at)}
+ const parasiteEvent=e=>e.type==='parasite'||e.type==='dose'&&/antiparass|advantix|frontline|bravecto|simparica|nexgard|zecc|pulci|seresto|pipett/i.test(e.data?.product||e.title||'');
+ const product=e=>String(e.data?.product||e.title||'').trim().toLowerCase();
+ for(const e of rows){const follow=e.data?.followup;if(typeof follow!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(follow))continue;const t=Date.parse(follow+'T12:00:00');if(!Number.isFinite(t))continue;
+  const parasite=parasiteEvent(e);if(parasite&&rows.some(x=>x.id!==e.id&&parasiteEvent(x)&&product(x)===product(e)&&Date.parse(x.at)>Date.parse(e.at)&&Date.parse(x.at)<=now))continue;
+  const at=dateHour(t);if(parasite){
+   if(!items.some(x=>x.kind==='parasite'&&x.at===at))add('eventdue-'+e.id,'parasite',at,dateHour(t,1));
+   if(!items.some(x=>x.kind==='parasite-tomorrow'&&x.at===dateHour(t,-1)))add('eventbefore-'+e.id,'parasite-tomorrow',dateHour(t,-1),at);
+  }else{add('visit-'+e.id,'followup',at,dateHour(t,1));add('beforevisit-'+e.id,'followup-tomorrow',dateHour(t,-1),at)}
+ }
+
  return items.sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id)).slice(0,200);
 }
 let job=null,previous='',checked=0;
