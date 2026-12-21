@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] v215: verificare su POCO e Teclast calendario Amara, promemoria antiparassitario, azioni notifica, sincronizzazione e modifica cure da altro dispositivo.
 - [ ] v213: verificare una Passeggiata completa dal widget e dall’app, raggruppamento nel diario, dettagli, filtri e conteggi su POCO e tablet. Test locali con dati fittizi superati; nessun evento reale creato.
 - [ ] Verificare su telefono e tablet il riepilogo aggiornato in My Home senza aprire l’app, anche al ritorno in primo piano e dopo perdita/ripristino della rete.
 - [ ] v207: verificare su Teclast in verticale/orizzontale e su POCO che barra e contenuti restino accessibili in entrambe le palette e durante le finestre modali.
@@ -88,3 +89,4 @@ Aggiungere solo richieste effettive dell'utente con priorità, stato, evidenza e
 - [ ] Verificare su telefono e tablet il backup NAS condiviso dopo aggiornamento del servizio (attuale/precedente, nessuna perdita di dati).
 
 - [ ] v210: verificare indicatore versione comune, aggiornamento incrociato e fallback offline su telefono e tablet.
+

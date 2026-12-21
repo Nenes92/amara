@@ -1,5 +1,8 @@
 # Registro modifiche
 
+## 2026-12-21 — Calendario notifiche condiviso (v215)
+- Scadenze essenziali confermate dal cloud, con identificatori opachi e orari; antiparassitario il giorno precedente e il giorno previsto, altri programmi alla scadenza, controlli con anticipo. Nessun nome, dose, foto o nota al servizio notifiche. Iscrizione condivisa di My Home/My Plants, dopo consenso del dispositivo. Test su Android ancora necessari.
+
 ## 2026-12-20 — Passeggiata completa (v213)
 - Uniformato il nome del pulsante, del feedback e della cronologia. Passeggiata e pasto restano record separati e atomici; vista unica quando entrambi sono nella stessa cronologia, dettagli con pasto associato e accesso alla sua scheda. Nuove registrazioni web esplicitamente collegate; widget e record legacy riconosciuti solo con un abbinamento univoco allo stesso istante. Nessuna riscrittura dello storico, nessun cambio dei conteggi.
 - Test Node e browser Chromium con dati fittizi superati; sincronizzazione effettiva e resa sul telefono da verificare.
@@ -575,3 +578,4 @@ Ultimi commit osservati (messaggi GitHub, non attestazione di test):
 - `7f827e3` Make icon menus and dialogs more illustrative with contextual summaries
 - Predisposta documentazione di continuità, senza modifiche al codice applicativo.
 Per lo storico completo consultare Git. Aggiungere nuove voci sintetiche con data, modifiche, file e test.
+

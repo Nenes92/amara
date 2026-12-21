@@ -39,3 +39,7 @@ Questa mappa deriva da file e commit osservati, non da test funzionali. Consulta
 
 ## Versione globale My Home (v210)
 Il footer confronta la build locale con il registro pubblico My Home e mostra il numero comune solo se la build coincide; offline segnala la verifica mancante. Nessuna modifica a dati, account, backup o notifiche. Vedi AGENTS.md.
+
+
+### v215: promemoria condivisi
+Dopo riconciliazione verificata delle cure, il calendario Amara invia soltanto scadenze e ID opachi al servizio privato My Home già collegato da My Plants (stesso account), con revisioni CAS. Nessun dettaglio sanitario trasmesso. Dipende da iscrizione push del dispositivo autorizzata.
