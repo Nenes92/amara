@@ -1,5 +1,9 @@
 # Registro modifiche
 
+## 2026-12-28 — Amara stilizzata nella scia (v217)
+- Ridisegnata l'illustrazione: sagoma canina più riconoscibile, mantello nero, petto e dita bianche, orecchie morbide e muso basso mentre annusa.
+- Le piccole figure sono inserite nel flusso della scia con posizioni orizzontali variate e spazi propri, così non si sovrappongono alle descrizioni degli eventi né restano fissate ai bordi.
+
 ## 2026-12-28 — Amara annusa lungo le scie (v216)
 - Piccole illustrazioni originali di Amara che annusa, distribuite con moderazione negli spazi delle scie del diario/Home e del riepilogo delle cure. Posa specchiata per alternare la direzione; nessuna modifica a eventi, dati o conteggi.
 - Verifica automatica e resa su Android ancora da completare.
