@@ -1,5 +1,9 @@
 # Registro modifiche
 
+## 2026-12-28 — Amara annusa lungo le scie (v216)
+- Piccole illustrazioni originali di Amara che annusa, distribuite con moderazione negli spazi delle scie del diario/Home e del riepilogo delle cure. Posa specchiata per alternare la direzione; nessuna modifica a eventi, dati o conteggi.
+- Verifica automatica e resa su Android ancora da completare.
+
 ## 2026-12-21 — Calendario notifiche condiviso (v215)
 - Scadenze essenziali confermate dal cloud, con identificatori opachi e orari; antiparassitario il giorno precedente e il giorno previsto, altri programmi alla scadenza, controlli con anticipo. Nessun nome, dose, foto o nota al servizio notifiche. Iscrizione condivisa di My Home/My Plants, dopo consenso del dispositivo. Test su Android ancora necessari.
 
