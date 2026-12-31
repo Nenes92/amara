@@ -61,11 +61,11 @@
     const dogs = [];
     // Use vertical bands, not row indices or fixed left/right lanes. Each band searches
     // the whole width, with a slight preference for open interior space.
-    const density = isCare ? 240 : 215;
+    const density = isCare ? 300 : 260;
     const count = rows.length >= 2 ? Math.max(1, Math.round(height / density)) : 0;
     const band = height / Math.max(count, 1);
-    const maxWidth = Math.min(isCare ? 112 : 126, Math.max(80, width * .32));
-    const minWidth = Math.min(maxWidth, isCare ? 62 : 67);
+    const maxWidth = .90 * Math.min(isCare ? 112 : 126, Math.max(80, width * .32));
+    const minWidth = Math.round(Math.min(maxWidth, .90 * (isCare ? 62 : 67)));
     const phase = Math.floor(rand() * art.length);
     let firstBlocker = 0;
     for (let i = 0; i < count; i++) {

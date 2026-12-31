@@ -1,5 +1,9 @@
 # Registro modifiche
 
+## 2026-12-31 — Amara più discreta nel prato (v248)
+- Su conferma positiva dell'utente della resa v247, ridotta la larghezza delle illustrazioni di circa il 10% e diradata la loro frequenza obiettivo del 17–20% (arrotondamento per cronologie brevi). Stesse tre pose e posizionamento libero senza sovrapposizioni; nessuna modifica ai dati.
+- Test geometrici simulati da 320 a 560 px, anche con 600 eventi, superati; nuova resa sul dispositivo da confermare.
+
 ## 2026-12-31 — Amara illustrata nel prato (v247)
 - Sostituite le sagome SVG con tre vere illustrazioni PNG ottimizzate in WebP trasparente, ispirate al rendering approvato: Amara annusa in pose diverse, con pelo nero, petto bianco e piccoli ciuffi d’erba.
 - Posizioni pseudo-casuali stabili negli spazi liberi di Home, Diario, Prossime scadenze e Storico salute; misura delle geometrie effettive e margine dai testi e dai comandi, nessuna riga aggiunta. Asset inclusi nella cache offline.
