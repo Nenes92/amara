@@ -1,5 +1,10 @@
 # Registro modifiche
 
+## 2026-12-31 — Amara illustrata nel prato (v247)
+- Sostituite le sagome SVG con tre vere illustrazioni PNG ottimizzate in WebP trasparente, ispirate al rendering approvato: Amara annusa in pose diverse, con pelo nero, petto bianco e piccoli ciuffi d’erba.
+- Posizioni pseudo-casuali stabili negli spazi liberi di Home, Diario, Prossime scadenze e Storico salute; misura delle geometrie effettive e margine dai testi e dai comandi, nessuna riga aggiunta. Asset inclusi nella cache offline.
+- Sintassi e test geometrici con scenari simulati da 320 a 560 px superati; browser locale indisponibile, prova visiva su Android da completare.
+
 ## 2026-12-28 — Amara stilizzata nella scia (v217)
 - Ridisegnata l'illustrazione: sagoma canina più riconoscibile, mantello nero, petto e dita bianche, orecchie morbide e muso basso mentre annusa.
 - Le piccole figure sono inserite nel flusso della scia con posizioni orizzontali variate e spazi propri, così non si sovrappongono alle descrizioni degli eventi né restano fissate ai bordi.

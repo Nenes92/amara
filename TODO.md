@@ -1,6 +1,7 @@
 # Attività e verifiche
 Nessuna nuova funzionalità autorizzata da questo documento. Le verifiche sono aperte, non bug accertati.
 ## Da verificare sul dispositivo
+- [ ] v247: verificare su POCO e Teclast aspetto, distribuzione e assenza di sovrapposizioni delle nuove illustrazioni di Amara in Home, Diario, Prossime scadenze e Storico salute, nei due temi, dopo filtri e aggiornamento offline. Test geometrici simulati superati; resa effettiva non ancora confermata.
 - [ ] v215: verificare su POCO e Teclast calendario Amara, promemoria antiparassitario, azioni notifica, sincronizzazione e modifica cure da altro dispositivo.
 - [ ] v213: verificare una Passeggiata completa dal widget e dall’app, raggruppamento nel diario, dettagli, filtri e conteggi su POCO e tablet. Test locali con dati fittizi superati; nessun evento reale creato.
 - [ ] Verificare su telefono e tablet il riepilogo aggiornato in My Home senza aprire l’app, anche al ritorno in primo piano e dopo perdita/ripristino della rete.
